@@ -209,7 +209,7 @@ Privacy pools can drop relayers if a spend's validation fits the public mempool'
    2^42-capacity accumulator needs 6.8M rows; the EIP's `MAX_PCS_VARIABLES = 32` would cover it.
 3. **A client-sized prover.** About 6 GiB at 2^22 and an estimated 12 GiB at 2^23 is beyond phones and beyond
    wasm32's 4 GiB address space. Either a memory-lean prover, or cheap support for many small proofs per spend: each
-   extra proof costs about 16k gas here, so splitting is affordable on-chain.
+   extra proof adds about 26.6k gas here (`(164,760 − 31,680) / 5`, on the floor), so splitting is affordable on-chain.
 4. **Binding to transactions under today's EIP-8141**, compatible with the validation prefix's rules (no storage reads,
    pure-context verifiers).
 5. **Public-mempool room for shared senders**: the one-pending-transaction rule and the 500k state-gas cap limit
