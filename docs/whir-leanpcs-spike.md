@@ -16,14 +16,14 @@ on the prototype:
 - Tint's largest shape (5 inputs, 5 outputs, 2 withdrawals) proves as six linked proofs and verifies for **164,760 gas**
   in total, less than today's Groth16 verifier alone (204,304).
 - Proving takes 0.8 to 3.2 seconds for proofs of 2^20 to 2^22 rows on a laptop, doubling with each size. The real
-  accumulator needs 2^23 rows, one step above the prototype's limit, which this spike raises.
+  accumulator needs 2^23 rows, one step above the prototype's limit, which this spike raises: that proof takes
+  **7.8 seconds and about 12 GiB** of memory.
 - Under the gas rules coming with Glamsterdam, a nullifier write costs about 110k gas, so storage, not proof
   verification, becomes the main cost of a private transfer. A leanPCS spend's checks fit inside EIP-8141's public
   mempool budget; a Groth16 spend's do not.
 
 The limits: the prototype's proofs are not zero-knowledge yet, it runs over GF(2^192) rather than the EIP's GF(2^128),
-the 2^23 size is outside the range its security analysis certifies, the clean 2^23 timing still has to be taken on a
-machine with more free memory, and leanPCS is not scheduled for any fork. Hegota does schedule frame transactions
+the 2^23 size is outside the range its security analysis certifies, and leanPCS is not scheduled for any fork. Hegota does schedule frame transactions
 (EIP-8141), which leanPCS builds on.
 
 ![Gas to verify hash-based spend proofs](img/verification-gas.png)
@@ -128,22 +128,22 @@ the start of the frame, so one transaction carrying six proofs would need a clai
 
 ### Proving (measured)
 
-Medians of three interleaved runs, each timing witness, reduction and openings (the index is committed once per
-circuit and excluded). These runs did not swap.
+Medians of three runs, each timing witness, reduction and openings (the index is committed once per circuit and
+excluded). None of these runs swapped; the 2^23 runs were taken with other applications closed.
 
 | Rows | Shape | Prover | Peak memory |
 |---|---|---|---|
 | 913,367 of 2^20 | 1×1×0, Merkle depth 2 | 0.82 s | 1.8 GiB |
 | 1,826,487 of 2^21 | 1×1×0, Merkle depth 10 | 1.59 s | 3.6 GiB |
-| 4,109,287 of 2^22 | 1×1×0, Merkle depth 30 | 3.16 s | 6.0 GiB (5.1 to 6.0) |
+| 4,109,287 of 2^22 | 1×1×0, Merkle depth 30 | 3.16 s | 6.0 GiB |
+| 6,957,755 of 2^23 | 1×1×1, skew-MMR | 7.80 s (8.52, 7.71, 7.80) | 9.5 GiB resident, 11.8 GiB peak footprint |
 
-Time and memory double with each size. At 2^23 (the skew-MMR spend) the trend gives about 6 seconds and 12 GiB, more
-than this machine had free beside its other applications: the three runs took 20.4, 22.4 and 32.2 seconds while
-macOS swapped 0.4M to 0.8M pages each, and the 5×5×2 split took 158 to 178 seconds the same way. Those are not clean
-numbers. A clean 2^23 run needs about 12 GiB of free memory. Every 2^23 proof's openings verified in Rust.
+Time and memory roughly double with each size. The full 5×5×2 split (five 2^23 proofs and one 2^21) took 53 seconds
+in one run, with some swapping in the later proofs; five clean 2^23 proofs and the balance proof would be about 41
+seconds. Every proof's openings verified in Rust.
 
-The proof calldata is 273 bytes, about the same as Groth16's 256. Earlier single runs on the same machine took 3.9 to
-5.1 seconds at 2^22 with 3.6 to 4.9 GiB peak; memory varies between sessions.
+The proof calldata is 273 bytes, about the same as Groth16's 256. Earlier single runs at 2^22 took 3.0 to 5.1 seconds
+with 3.6 to 6.0 GiB peak; memory varies between sessions.
 
 ### Reproduced from a fresh clone
 
@@ -207,7 +207,7 @@ Privacy pools can drop relayers if a spend's validation fits the public mempool'
    ZK-WHIR is the remaining gap, and its prover cost and parameters are unknown.
 2. **At least 2^23-row proofs (29 variables),** with verifier parameters and certificates to match. One input against a
    2^42-capacity accumulator needs 6.8M rows; the EIP's `MAX_PCS_VARIABLES = 32` would cover it.
-3. **A client-sized prover.** About 6 GiB at 2^22 and an estimated 12 GiB at 2^23 is beyond phones and beyond
+3. **A client-sized prover.** About 6 GiB at 2^22 and 11.8 GiB at 2^23 (measured peak footprint) is beyond phones and beyond
    wasm32's 4 GiB address space. Either a memory-lean prover, or cheap support for many small proofs per spend: each
    extra proof adds about 26.6k gas here (`(164,760 − 31,680) / 5`, on the floor), so splitting is affordable on-chain.
 4. **Binding to transactions under today's EIP-8141**, compatible with the validation prefix's rules (no storage reads,

@@ -1,25 +1,98 @@
 {
   "_note": "Inputs for charts.py. 'measured' rows are this spike's (leanPCS 38432076 + leanpcs.patch, Apple M1 Pro 16 GB); others cite their source.",
   "verification_gas": [
-    {"label": "Groth16 verify call, Tint today (BN254)", "gas": 204304, "highlight": false,
-     "source": "measured: forge --gas-report, TintVerifier.verify execution in TintBenchmark.t.sol"},
-    {"label": "One WHIR opening in Solidity (2^22, 100-bit)", "gas": 2972399, "highlight": false,
-     "source": "reported: ethereum/sol-whir-p3 README, KoalaBear quintic dense proof, transaction gas"},
-    {"label": "A leanVM proof in Solidity", "gas": 10666368, "highlight": false,
-     "source": "reported: ethereum/sol-whir-p3 README, LeanVM grouped terminal, transaction gas"},
-    {"label": "Topi settlement (two spends)", "gas": 16300000, "highlight": false,
-     "source": "reported: Naveen-6087/topi README, about 16.3M per settle"},
-    {"label": "leanPCS: Tint 1x1x1, real skew-MMR", "gas": 31680, "highlight": true,
-     "source": "measured: tint_gas, TINT_SHAPE=1,1,1,mmr (2^23 rows), EIP-draft accounting"},
-    {"label": "leanPCS: Tint 5x5x2, six proofs", "gas": 164760, "highlight": true,
-     "source": "measured: tint_gas, TINT_SHAPE=5,5,2,mmr TINT_PART=split, EIP-draft accounting"}
+    {
+      "label": "Groth16 verify call, Tint today (BN254)",
+      "gas": 204304,
+      "highlight": false,
+      "source": "measured: forge --gas-report, TintVerifier.verify execution in TintBenchmark.t.sol"
+    },
+    {
+      "label": "One WHIR opening in Solidity (2^22, 100-bit)",
+      "gas": 2972399,
+      "highlight": false,
+      "source": "reported: ethereum/sol-whir-p3 README, KoalaBear quintic dense proof, transaction gas"
+    },
+    {
+      "label": "A leanVM proof in Solidity",
+      "gas": 10666368,
+      "highlight": false,
+      "source": "reported: ethereum/sol-whir-p3 README, LeanVM grouped terminal, transaction gas"
+    },
+    {
+      "label": "Topi settlement (two spends)",
+      "gas": 16300000,
+      "highlight": false,
+      "source": "reported: Naveen-6087/topi README, about 16.3M per settle"
+    },
+    {
+      "label": "leanPCS: Tint 1x1x1, real skew-MMR",
+      "gas": 31680,
+      "highlight": true,
+      "source": "measured: tint_gas, TINT_SHAPE=1,1,1,mmr (2^23 rows), EIP-draft accounting"
+    },
+    {
+      "label": "leanPCS: Tint 5x5x2, six proofs",
+      "gas": 164760,
+      "highlight": true,
+      "source": "measured: tint_gas, TINT_SHAPE=5,5,2,mmr TINT_PART=split, EIP-draft accounting"
+    }
   ],
   "prover_scaling": [
-    {"log_rows": 20, "rows": 913367, "shape": "1,1,0,2", "prover_s": 0.824, "peak_gib": 1.77, "runs_s": [0.926, 0.819, 0.824]},
-    {"log_rows": 21, "rows": 1826487, "shape": "1,1,0,10", "prover_s": 1.585, "peak_gib": 3.64, "runs_s": [1.714, 1.585, 1.569]},
-    {"log_rows": 22, "rows": 4109287, "shape": "1,1,0,30", "prover_s": 3.158, "peak_gib": 5.95, "runs_s": [4.106, 3.158, 3.127]}
+    {
+      "log_rows": 20,
+      "rows": 913367,
+      "shape": "1,1,0,2",
+      "prover_s": 0.824,
+      "peak_gib": 1.77,
+      "runs_s": [
+        0.926,
+        0.819,
+        0.824
+      ]
+    },
+    {
+      "log_rows": 21,
+      "rows": 1826487,
+      "shape": "1,1,0,10",
+      "prover_s": 1.585,
+      "peak_gib": 3.64,
+      "runs_s": [
+        1.714,
+        1.585,
+        1.569
+      ]
+    },
+    {
+      "log_rows": 22,
+      "rows": 4109287,
+      "shape": "1,1,0,30",
+      "prover_s": 3.158,
+      "peak_gib": 5.95,
+      "runs_s": [
+        4.106,
+        3.158,
+        3.127
+      ]
+    },
+    {
+      "log_rows": 23,
+      "rows": 6957755,
+      "shape": "1,1,1,mmr",
+      "prover_s": 7.801,
+      "peak_gib": 9.45,
+      "runs_s": [
+        8.524,
+        7.705,
+        7.801
+      ],
+      "peak_footprint_gib": 11.84,
+      "note": "no swapping; macOS peak memory footprint 11.8 GiB"
+    }
   ],
-  "prover_2e23_under_swap": {"shape": "1,1,1,mmr", "rows": 6957755, "runs_s": [32.242, 20.411, 22.414],
-    "note": "macOS swapped 0.4M to 0.8M pages per run; not a clean measurement"},
-  "wasm32_limit_gib": 4
+  "wasm32_limit_gib": 4,
+  "split_5x5x2": {
+    "prover_total_s": 53.128,
+    "note": "one run, 86,512 swapouts in the later proofs"
+  }
 }

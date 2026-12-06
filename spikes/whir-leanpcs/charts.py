@@ -110,7 +110,7 @@ def scaling_chart(points, wasm_gib, path):
     mem.text(xs[0], wasm_gib, f" {wasm_gib:g} GiB: wasm32's whole address space", va="bottom", ha="left",
              color=INK2, fontsize=7.5)
     mem.set_ylim(0, max(max(p["peak_gib"] for p in points), wasm_gib) * 1.25)
-    fig.suptitle("Client-side cost of one leanPCS proof on an M1 Pro (clean runs; Tint's skew-MMR spend needs $2^{23}$)",
+    fig.suptitle("Client-side cost of one leanPCS proof on an M1 Pro (Tint's real skew-MMR spend is the $2^{23}$ point)",
                  x=0.01, ha="left", color=INK, fontsize=10.5)
     fig.tight_layout()
     for ext in ("svg", "png"):
