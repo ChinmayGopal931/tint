@@ -2,6 +2,36 @@
 
 Status: time-boxed research spike, 2026-12-06. Branch `spike/whir-leanpcs`. Not production code.
 
+## In plain English
+
+The Ethereum Foundation now says BN254, the curve under Tint's Groth16 proofs, should be treated as breakable. The
+ecosystem is moving to hash-based proofs (WHIR), but checking one directly inside a contract costs millions of gas.
+leanPCS, a draft EIP, moves the expensive part of that check out of the contract and into one shared proof per block,
+so the contract only does a small final check.
+
+This spike writes Tint's spend as a leanPCS circuit and measures it on the prototype. A 1-input, 1-output spend
+verifies for **31,680 gas**, against 204,304 for Tint's current Groth16 verifier, and proves in about 4 to 5 seconds
+on a laptop. A second run from a fresh clone reproduced every gas figure and row count exactly.
+
+The limits: the prototype caps a proof at 2^22 rows, so Tint's full 5-input shape and its skew-MMR have to be split
+across several proofs. The prototype's proofs are not zero-knowledge yet. And leanPCS is not scheduled for any fork,
+though Hegota does schedule frame transactions (EIP-8141), which leanPCS builds on.
+
+## How this compares
+
+Gas to verify one proof, from different sources. Sizes and security levels differ, so this is not like-for-like.
+
+| Route | Gas | Status | Source |
+|---|---|---|---|
+| Groth16 over BN254 (Tint today) | 204,304 | treat as insecure | measured here |
+| One WHIR opening checked in Solidity (2^22, 100-bit) | 2.97M to 5.65M | works today | [sol-whir-p3](https://github.com/ethereum/sol-whir-p3), [ethresear.ch](https://ethresear.ch/t/evm-verification-of-whir-over-a-31-bit-field/24902) |
+| A leanVM proof checked in Solidity | 10.67M | works today | [sol-whir-p3](https://github.com/ethereum/sol-whir-p3) |
+| Topi settlement (two spends, one WHIR terminal proof) | about 16.3M | research testnet | [Topi](https://github.com/Naveen-6087/topi) |
+| leanPCS, Tint 1×1×1 (this spike) | 31,680 | draft EIP, prototype | measured here |
+
+The leanPCS figure follows the EIP draft's accounting, which leaves out per-transaction and per-frame overheads. The
+proof's openings (about 890 KiB) are checked off-chain by the block's aggregator, not by the contract.
+
 ## Why
 
 The Ethereum Foundation now says BN254 has to be treated as insecure, even classically. Pairing curves in general
@@ -73,12 +103,19 @@ aggregation of the openings.
   cold `SLOAD`s of the circuit commitment.
 - The openings are about 890 KiB per proof. They never go on-chain: the sender aggregates them into the block's
   STARK.
-- Peak memory varied between runs: 3.6–4.3 GiB for the Tint shapes, 2.9–4.0 GiB for membership.
+- Peak memory varied between runs: 3.6–4.9 GiB for the Tint shapes, 2.9–4.0 GiB for membership.
 - The draft EIP's own figure for the same membership benchmark is 1.7 s on an M4 Max. On this M1 Pro it took
   3.9–6.6 s.
 - **Depth 32 doesn't fit.** A 1×1×0 spend with a depth-32 path needs 4,337,063 rows and 1×1×1 needs 4,453,564, both
   over the 2^22 maximum. These are exact counts from the builder, taken before the 504 packing rows and 16 random rows that `finish` adds, so the real totals are slightly higher. One Keccak-f permutation plus a Merkle mux is about
   114k rows, so the circuit has room for roughly 36 permutations.
+
+### Reproduced from a fresh clone
+
+On 2026-12-06 `run.sh` was rerun from a fresh clone of leanPCS at `38432076` on the same machine. Every gas figure
+(31,680 total; 20,097 PIOP and 15,753 execution for the Tint shapes) and every row count matched exactly. Single-run
+prover times were 5.05 s (1×1×0) and 4.01 s (1×1×1), with peak memory of 3.97 GiB and 4.86 GiB. The membership
+baseline took 8.24 s; it was the first prover run after the build.
 
 ### Tint today (Groth16/BN254), measured in this worktree
 
@@ -215,7 +252,7 @@ there are no `build.rs` scripts in the workspace, and the membership path only b
 
 - Which `n` will PCS version 1 support? Does it reach 2^25–2^26 rows, and at what client memory?
 - What do ZK-WHIR's prover time and soundness parameters look like?
-- How fast is the prover on phones and browsers? It needs 4.3 GiB at 2^22 rows, and wallets also have to aggregate
+- How fast is the prover on phones and browsers? It needs about 4–5 GiB at 2^22 rows, and wallets also have to aggregate
   the openings into a mode-1 STARK.
 - How should a split multi-proof spend link its proofs without leaking amounts, and what does that do to gas?
 - Can the multisig policy's in-circuit ECDSA live in this model at all?
