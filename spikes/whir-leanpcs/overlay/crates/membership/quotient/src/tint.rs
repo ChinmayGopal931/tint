@@ -167,6 +167,8 @@ pub struct Spend {
     pub acc: Acc,
     /// The skew-MMR frontier, `depth` roots, zero-padded ([`Acc::SkewMmr`]; empty for [`Acc::Merkle`]).
     pub roots: Vec<[u8; 32]>,
+    /// Every element appended to the skew-MMR, in order, so a contract can rebuild the same accumulator.
+    pub appended: Vec<[u8; 32]>,
 }
 
 fn h(parts: &[&[u8]]) -> [u8; 32] {
@@ -353,6 +355,7 @@ pub fn random_spend_with(shape: Shape, fill: usize, mut next: impl FnMut() -> u6
         .collect();
     let withdrawals = amounts[shape.outputs..].to_vec();
     let mut roots = vec![];
+    let mut appended = vec![];
 
     match shape.acc {
         Acc::Merkle if shape.depth > 0 => {
@@ -395,10 +398,11 @@ pub fn random_spend_with(shape: Shape, fill: usize, mut next: impl FnMut() -> u6
                 let slot = at.len();
                 if slot < n && k == (slot + 1) * fill / (n + 1) + slot {
                     at.push(mmr.len());
-                    mmr.append(inputs[slot].commitment(&asset));
+                    appended.push(inputs[slot].commitment(&asset));
                 } else {
-                    mmr.append(bytes32());
+                    appended.push(bytes32());
                 }
+                mmr.append(*appended.last().unwrap());
             }
             let frontier = mmr.roots();
             assert!(frontier[shape.depth..].iter().all(Option::is_none), "the frontier fits {} roots", shape.depth);
@@ -426,7 +430,7 @@ pub fn random_spend_with(shape: Shape, fill: usize, mut next: impl FnMut() -> u6
     for input in &mut inputs {
         input.blind = bytes32();
     }
-    Spend { asset, bind, inputs, outputs, withdrawals, acc: shape.acc, roots }
+    Spend { asset, bind, inputs, outputs, withdrawals, acc: shape.acc, roots, appended }
 }
 
 /// Allocates free bits and, when given a witness, records their values in allocation order.

@@ -15,6 +15,10 @@ on the prototype:
 - A 1-input, 1-output, 1-withdrawal spend against the real 42-deep skew-MMR verifies for **31,680 gas**.
 - Tint's largest shape (5 inputs, 5 outputs, 2 withdrawals) proves as six linked proofs and verifies for **164,760 gas**
   in total, less than today's Groth16 verifier alone (204,304).
+- A whole spend, run end to end through a minimal pool contract on the prototype's EVM (Tint's accumulator and frontier
+  check, nullifiers, the leanPCS verifiers, an ERC-20 payout), executes in **97,561 gas** for 1×1×1 and 340,261 for
+  5×5×2, against 375,617 and 563,420 for Tint's Groth16 `operate` today. The pool leaves out Tint's policy calls and
+  operation hashing.
 - Proving takes 0.8 to 3.2 seconds for proofs of 2^20 to 2^22 rows on a laptop, doubling with each size. The real
   accumulator needs 2^23 rows, one step above the prototype's limit, which this spike raises: that proof takes
   **7.8 seconds and about 12 GiB** of memory.
@@ -122,9 +126,35 @@ Machine: Apple M1 Pro (10 cores, 16 GB), macOS, `RUSTFLAGS=-C target-cpu=native`
 
 Every row is floor-bound: one proof is `64 × (273 + 97) + 5,000 + 3 × 1,000`, and six are
 `64 × (1,638 + 577) + 5,000 + 18 × 1,000`. The six proofs were verified in separate contract calls and priced as one
-frame transaction (calldata and claims together, executions summed); the prototype's verifier reads its claims from
-the start of the frame, so one transaction carrying six proofs would need a claim offset. One proof of the whole
+frame transaction (calldata and claims together, executions summed). The end-to-end test below runs them in one
+transaction: each proof's claims sit in their own frame, and each verifier call names its frame, so no change to the
+verifier is needed. One proof of the whole
 5×5×2 spend against the skew-MMR would need 29,407,984 rows (2^25).
+
+### A whole spend, end to end (measured)
+
+`pool/src/TintLean.sol` is a minimal Keccak-note pool: it inherits Tint's `SkewMmrWithHistory` unchanged (42 deep,
+default Keccak hash, 256-entry history), checks the frontier with its `verifyFrontier`, marks nullifiers, recomputes
+each proof's `y` and `root` from calldata, calls the generated leanPCS verifiers, appends the output commitments, emits
+them with their ciphertexts, and pays withdrawals out through an ERC-20 transfer to an existing holder.
+`evm/tests/tint_pool.rs` rebuilds the accumulator on-chain with one deposit per element (4,097 for 1×1×1), proves a
+spend bound to `keccak256(abi.encode(msg.sender, recipients))`, runs it in one frame transaction, and checks that a
+replay, another sender and a stale frontier are each refused. Prices are the prototype's (Cancun, today's rules).
+
+| Spend | Note ciphertext | Calldata | Claim frames | Execution | Frame transaction | As a plain call |
+|---|---|---|---|---|---|---|
+| 1×1×1 | 258 B (X25519) | 1,028 B | 1 | 97,561 | 119,529 | 131,001 |
+| 1×1×1 | 1,314 B (with ML-KEM-768) | 2,084 B | 1 | 106,225 | 147,584 | 156,561 |
+| 5×5×2, six proofs | 258 B | 3,684 B | 6 | 340,261 | 426,561 | 415,261 |
+| 5×5×2, six proofs | 1,314 B | 8,964 B | 6 | 383,128 | 633,944 | 542,608 |
+
+"Frame transaction" is the EIP draft's accounting (the larger of standard and floor pricing over calldata and claim
+frames, plus `5,000 + 1,000 × claims`), without EIP-8141's 12,000 base and 475 per frame. "As a plain call" is
+`21,000 + calldata + execution`. A deposit (the Keccak append and its event, no token transfer) executes in 28,428 gas.
+
+Against Tint today (`operate` 375,617 and 563,420 of execution) this pool leaves out the policy contract calls,
+Tint's operation hashing and its adapter paths, so the comparison is indicative. Large ML-KEM ciphertexts put the
+5×5×2 frame transaction on the calldata floor.
 
 ### Proving (measured)
 
@@ -164,8 +194,8 @@ benchmark's `AlwaysTrueVerifier`:
 
 ## Costs after Glamsterdam (derived)
 
-Glamsterdam (live on Sepolia since 2026-10-06; mainnet pencilled for 2027-01-26) prices new state (EIP-8037), state
-access (EIP-8038) and calldata (EIP-7976) differently. Combining the measurements above with those rules
+The measurements above use today's prices. Glamsterdam (live on Sepolia since 2026-10-06; mainnet pencilled for
+2027-01-26) prices new state (EIP-8037), state access (EIP-8038) and calldata (EIP-7976) differently. Combining the measurements above with those rules
 ([appendix](whir-leanpcs-glamsterdam-costs.md)), in thousand gas, whole transaction:
 
 | | 1×1×1 | 5×5×2 |
@@ -255,9 +285,10 @@ SHAPES="1,1,1,mmr" SPLIT_SHAPES="" spikes/whir-leanpcs/run.sh /path/to/scratch/l
 TINT_SHAPE=5,5,2,mmr TINT_PART=split cargo bench -q -p quotient --bench tint_spend
 TINT_SHAPE=5,5,2,mmr TINT_PART=split cargo test -q --release -p evm --test tint_gas -- --ignored --nocapture
 cargo test --release -p quotient --lib tint -- --nocapture  # tests and exact row counts
+TINT_PART=split TINT_CIPHERTEXT=1314 cargo test -q --release -p evm --test tint_pool -- --ignored --nocapture
 python3 spikes/whir-leanpcs/charts.py                      # figures from results.json
 ```
 
 A shape is `inputs,outputs,withdrawals,depth` for a Keccak Merkle tree, or `inputs,outputs,withdrawals,mmr` for the
 42-deep skew-MMR. leanPCS is third-party draft code: read it before running. The skew-MMR shapes need network access
-for the `skew-mmr` git dependency and about 12 GiB of free memory.
+for the `skew-mmr` git dependency and about 12 GiB of free memory; the pool needs Foundry (`forge`) with solc 0.8.28.

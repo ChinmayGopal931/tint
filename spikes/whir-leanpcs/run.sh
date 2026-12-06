@@ -27,6 +27,13 @@ git -C "$dir" checkout -q -- .
 git -C "$dir" checkout -q "$commit"
 git -C "$dir" apply "$here/leanpcs.patch"
 cp -R "$here/overlay/." "$dir/"
+# The end-to-end pool (needs Foundry): its bytecode goes where tint_pool.rs reads it.
+(cd "$here/pool" && FOUNDRY_DISABLE_NIGHTLY_WARNING=1 forge build --offline >/dev/null)
+mkdir -p "$dir/crates/membership/evm/tests/pool"
+for n in TintLean MockToken; do
+    python3 -I -c "import json,sys; print(json.load(open(sys.argv[1]))['bytecode']['object'])" \
+        "$here/pool/out/$n.sol/$n.json" > "$dir/crates/membership/evm/tests/pool/$n.hex"
+done
 
 cd "$dir"
 echo "== leanPCS membership (depth-32 Keccak Merkle), prover"
@@ -50,4 +57,11 @@ done
 for s in $split_shapes; do
     echo "== Tint spend $s, split into input proofs and a balance proof"
     bench "$s" split
+done
+echo "== End-to-end pool spends (whole transaction)"
+for part in one split; do
+    for ct in 258 1314; do
+        TINT_PART=$part TINT_CIPHERTEXT=$ct cargo test -q --release -p evm --test tint_pool -- --ignored --nocapture 2>/dev/null |
+            grep -E '^(deposits|spend|total|BENCH)'
+    done
 done

@@ -1,0 +1,12 @@
+# Tint spike: the end-to-end pool for the leanPCS prototype's EVM. `forge build` here; run.sh copies the bytecode.
+[profile.default]
+src = "src"
+out = "out"
+libs = []
+solc = "0.8.28"
+via_ir = true
+optimizer = true
+optimizer_runs = 10000
+evm_version = "cancun"
+remappings = ["skew-mmr/=../../../packages/contracts/dependencies/skew-mmr-828dacc/contracts/src/"]
+allow_paths = ["../../../packages/contracts/dependencies"]
