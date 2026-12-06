@@ -1,0 +1,117 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 1a9a5421..42453e77 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -2294,6 +2294,7 @@ dependencies = [
+  "rand 0.9.5",
+  "rand_chacha 0.9.0",
+  "sha3",
++ "skew-mmr",
+  "tracing",
+  "verifier",
+ ]
+@@ -2986,6 +2987,11 @@ version = "1.0.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "33f4fe9184a62d842c9ef383018f3306d8ba224fd9d836f56d7288308847c256"
+ 
++[[package]]
++name = "skew-mmr"
++version = "0.1.0"
++source = "git+https://github.com/Robert-MacWha/skew-mmr?rev=828dacc363dd1d9126c7b0f0c70217fc7ecaff9a#828dacc363dd1d9126c7b0f0c70217fc7ecaff9a"
++
+ [[package]]
+ name = "slab"
+ version = "0.4.12"
+diff --git a/crates/membership/quotient/Cargo.toml b/crates/membership/quotient/Cargo.toml
+index 407333bb..99dde22a 100644
+--- a/crates/membership/quotient/Cargo.toml
++++ b/crates/membership/quotient/Cargo.toml
+@@ -20,6 +20,8 @@ verifier.workspace = true
+ tracing.workspace = true
+ rand.workspace = true
+ rand_chacha.workspace = true
++# Tint spike: Tint's accumulator, to build real skew-MMR paths for the circuit to prove.
++skew-mmr = { git = "https://github.com/Robert-MacWha/skew-mmr", rev = "828dacc363dd1d9126c7b0f0c70217fc7ecaff9a", default-features = false }
+ 
+ [dev-dependencies]
+ primitives = { workspace = true, features = ["test-util"] }
+@@ -29,3 +31,7 @@ sha3.workspace = true
+ [[bench]]
+ name = "membership"
+ harness = false
++
++[[bench]]
++name = "tint_spend"
++harness = false
+diff --git a/crates/membership/quotient/src/lib.rs b/crates/membership/quotient/src/lib.rs
+index 4db4b490..5f49bd87 100644
+--- a/crates/membership/quotient/src/lib.rs
++++ b/crates/membership/quotient/src/lib.rs
+@@ -16,3 +16,4 @@ pub mod opening;
+ pub mod protocol;
+ pub mod statement;
+ pub mod transcript;
++pub mod tint;
+diff --git a/crates/membership/quotient/src/protocol.rs b/crates/membership/quotient/src/protocol.rs
+index cd7d7fbb..429c7aa5 100644
+--- a/crates/membership/quotient/src/protocol.rs
++++ b/crates/membership/quotient/src/protocol.rs
+@@ -134,8 +134,10 @@ pub const SLACK_AT: [usize; SLACK_WORDS] = [0, 1, 2, 4];
+ pub const MIN_LOG_ROWS: usize = 13;
+ 
+ /// The most rows: above `2^22` rows the quotient table (`m + 4` variables) is more than the `2^28` words leanVM's
+-/// WHIR commits.
+-pub const MAX_LOG_ROWS: usize = 22;
++/// WHIR commits. Tint spike: raised to `2^23` (a `2^29`-word table, within the EIP's `MAX_PCS_VARIABLES = 32`) to fit
++/// Tint's skew-MMR. WHIR's parameters for it come from leanVM's own configuration code, but the level-0 list sizes
++/// `PCS_CLAIM.md` certifies stop at `n = 28`: a `2^23`-row proof is a performance measurement, not a security claim.
++pub const MAX_LOG_ROWS: usize = 23;
+ 
+ /// Whether the commitments support a circuit of `2^log_rows` rows.
+ pub fn supported(log_rows: usize) -> bool {
+diff --git a/crates/pcs_claim/src/lib.rs b/crates/pcs_claim/src/lib.rs
+index 933910b9..fa39eb71 100644
+--- a/crates/pcs_claim/src/lib.rs
++++ b/crates/pcs_claim/src/lib.rs
+@@ -50,7 +50,8 @@ pub use evm_link::wire::{ELEMENT_BYTES, MAX_PCS_VARIABLES, VERSION, claim_len};
+ /// The variables [`VERSION`] commits and opens: WHIR's stacks of `2^15` to `2^28` words. A well-formed claim with
+ /// `n` outside this range is not supported: [`verify`] rejects it, the prover panics.
+ pub const MIN_VARIABLES: usize = 15;
+-pub const MAX_VARIABLES: usize = 28;
++// Tint spike: 28 upstream, raised with `quotient::protocol::MAX_LOG_ROWS` (see there).
++pub const MAX_VARIABLES: usize = 29;
+ 
+ /// WHIR's rate, `2^-LOG_INV_RATE`.
+ pub const LOG_INV_RATE: usize = 1;
+diff --git a/crates/vendor/leanvm-c445e3d5/verifier/src/whir.rs b/crates/vendor/leanvm-c445e3d5/verifier/src/whir.rs
+index d606c2f2..2a727e02 100644
+--- a/crates/vendor/leanvm-c445e3d5/verifier/src/whir.rs
++++ b/crates/vendor/leanvm-c445e3d5/verifier/src/whir.rs
+@@ -17,11 +17,13 @@ const RESIDUAL_MAX_LOG: usize = 5;
+ const QUERY_GRINDING_BITS: u32 = 17;
+ 
+ #[rustfmt::skip]
+-const WHIR_QUERIES: [[&[usize]; 14]; 4] = [
+-    [&[222,55], &[223,56,30], &[223,56,31], &[223,56,32], &[223,56,32], &[223,56,32,22], &[223,56,32,22], &[224,56,32,23], &[224,56,32,23], &[224,56,32,23,17], &[224,56,32,23,17], &[224,56,32,23,18], &[225,56,32,23,18], &[225,56,32,23,18,14]],
+-    [&[111,45], &[112,45,27], &[112,45,28], &[112,45,28], &[112,45,28], &[112,45,28,20], &[112,45,28,20], &[112,45,28,21], &[112,45,28,21], &[112,45,28,21,16], &[112,45,28,21,16], &[112,45,28,21,16], &[112,45,28,21,16], &[112,45,28,21,16,13]],
+-    [&[75,37], &[75,37,24], &[75,37,25], &[75,38,25], &[75,38,25], &[75,38,25,18], &[75,38,25,19], &[75,38,25,19], &[75,38,25,19], &[75,38,25,19,15], &[75,38,25,19,15], &[75,38,25,19,15], &[75,38,25,19,15], &[75,38,25,19,15,13]],
+-    [&[56,32], &[56,32,22], &[56,32,22], &[56,32,23], &[56,32,23], &[56,32,23,17], &[56,32,23,17], &[56,32,23,18], &[56,32,23,18], &[56,32,23,18,14], &[56,32,23,18,14], &[56,32,23,18,14], &[56,32,23,18,15], &[56,32,23,18,15,12]],
++// Tint spike: one more size (n = 29, a 2^23-row Tint circuit's quotient table), each rate's entry being what
++// leanVM's own `pcs::whir::config_for_rate(29, rate)` derives; the 14 upstream entries equal its output for n = 15..28.
++const WHIR_QUERIES: [[&[usize]; 15]; 4] = [
++    [&[222,55], &[223,56,30], &[223,56,31], &[223,56,32], &[223,56,32], &[223,56,32,22], &[223,56,32,22], &[224,56,32,23], &[224,56,32,23], &[224,56,32,23,17], &[224,56,32,23,17], &[224,56,32,23,18], &[225,56,32,23,18], &[225,56,32,23,18,14], &[225,56,32,23,18,14]],
++    [&[111,45], &[112,45,27], &[112,45,28], &[112,45,28], &[112,45,28], &[112,45,28,20], &[112,45,28,20], &[112,45,28,21], &[112,45,28,21], &[112,45,28,21,16], &[112,45,28,21,16], &[112,45,28,21,16], &[112,45,28,21,16], &[112,45,28,21,16,13], &[113,45,28,21,16,14]],
++    [&[75,37], &[75,37,24], &[75,37,25], &[75,38,25], &[75,38,25], &[75,38,25,18], &[75,38,25,19], &[75,38,25,19], &[75,38,25,19], &[75,38,25,19,15], &[75,38,25,19,15], &[75,38,25,19,15], &[75,38,25,19,15], &[75,38,25,19,15,13], &[75,38,25,19,15,13]],
++    [&[56,32], &[56,32,22], &[56,32,22], &[56,32,23], &[56,32,23], &[56,32,23,17], &[56,32,23,17], &[56,32,23,18], &[56,32,23,18], &[56,32,23,18,14], &[56,32,23,18,14], &[56,32,23,18,14], &[56,32,23,18,15], &[56,32,23,18,15,12], &[57,32,23,18,15,12]],
+ ];
+ 
+ struct WhirConfig {
+@@ -33,7 +35,7 @@ struct WhirConfig {
+ /// The opening shape at this size and rate: the ladder geometry, then the tabulated query counts.
+ fn derive_config(log_n: usize, log_inv_rate: usize) -> Result<WhirConfig, VerifierError> {
+     require(
+-        (MIN_STACKED_LOG..=MAX_STACKED_LOG).contains(&log_n) && (1..=4).contains(&log_inv_rate),
++        (MIN_STACKED_LOG..=MAX_STACKED_LOG + 1).contains(&log_n) && (1..=4).contains(&log_inv_rate),
+         VerifierError::WhirShape,
+     )?;
+     let mut folds = vec![INITIAL_FOLDING_FACTOR];
