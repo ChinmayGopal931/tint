@@ -1,0 +1,34 @@
+START label=A_payment_12028 date=2026-12-14T16:25:10Z swap_pages=304141064,338128311 free=231059 inactive=147680 swapusage="total = 13312.00M  used = 12377.56M  free = 934.44M  (encrypted)"
+    Finished `release` profile [optimized] target(s) in 0.16s
+     Running unittests src/lib.rs (target/release/deps/quotient-e1c8e648024e5eaf)
+
+running 1 test
+ZKRANK shape=1,2,0,28 rows_used=4112446 log_rows=22 circuit_s=0.07
+test zk_payment::payment_revealed_scalars_are_uniform has been running for over 60 seconds
+ZKRANK proofs=78
+ZKRANK shape=1,2,0,28 group=W rank=12 needed=12 words=32 additive=true k_linear=true same_at_other_randomness=true
+ZKRANK shape=1,2,0,28 group=T rank=3 needed=3 words=4 additive=true k_linear=true same_at_other_randomness=true
+ZKRANK shape=1,2,0,28 seconds=334.0
+test zk_payment::payment_revealed_scalars_are_uniform ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 39 filtered out; finished in 334.06s
+
+      334.70 real      1070.11 user       363.12 sys
+          7442300928  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            38137499  page reclaims
+                 177  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   1  signals received
+               10508  voluntary context switches
+             4955417  involuntary context switches
+           748290993  instructions retired
+           276450541  cycles elapsed
+            42025560  peak memory footprint
+END label=A_payment_12028 date=2026-12-14T16:30:45Z status=0 swap_pages=304466436,338714427 free=423991 inactive=177187 swapusage="total = 17408.00M  used = 16281.38M  free = 1126.62M  (encrypted)"

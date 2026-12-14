@@ -1,0 +1,8 @@
+START label=upstream_toy_hiding date=2026-12-14T16:23:55Z swap_pages=304117777,337948407 free=4029 inactive=192251 swapusage="total = 11264.00M  used = 9918.56M  free = 1345.44M  (encrypted)"
+
+running 1 test
+test hiding::revealed_scalars_are_uniform ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 39 filtered out; finished in 6.74s
+
+END label=upstream_toy_hiding date=2026-12-14T16:24:03Z status=0 swap_pages=304117901,338003703 free=131122 inactive=131895 swapusage="total = 11264.00M  used = 10782.56M  free = 481.44M  (encrypted)"

@@ -1,0 +1,22 @@
+trial  mode  seed  witness_s  reduction_s  opening_s  prove_s  peak_rss_GiB  W_B  wiring_B  T_B  swapin_MiB  swapout_MiB  log
+TINT_ZK_FILL=0     seed=1       0.023        4.138      2.345    6.506          3.77   285112   285176   344120        3.7       158.6  D2-fill-vs-plain-change28.log
+TINT_ZK_FILL=1     seed=1       0.020        3.357      2.487    5.864          4.76   283928   285240   343768        5.6       213.9  D2-fill-vs-plain-change28.log
+TINT_ZK_FILL=0     seed=2       0.020        2.846      1.825    4.690          4.98   286200   285336   343096       20.9         0.0  D2-fill-vs-plain-change28.log
+TINT_ZK_FILL=1     seed=2       0.021        3.207      2.382    5.611          4.66   284248   285304   343800        3.5       110.9  D2-fill-vs-plain-change28.log
+TINT_ZK_FILL=0     seed=3       0.020        2.979      1.664    4.664          4.99   285080   285016   343000       12.7         0.0  D2-fill-vs-plain-change28.log
+TINT_ZK_FILL=1     seed=3       0.023        3.358      2.921    6.302          4.68   285592   284472   343928      114.4       317.2  D2-fill-vs-plain-change28.log
+TINT_ZK_FILL=0     seed=4       0.021        2.775      1.583    4.380          5.03   284120   285080   343256        3.4         0.0  D3-fill-vs-plain-change28-batch2.log
+TINT_ZK_FILL=1     seed=4       0.020        2.896      1.724    4.640          5.37   285016   285272   343640        9.2         0.0  D3-fill-vs-plain-change28-batch2.log
+TINT_ZK_FILL=0     seed=5       0.020        2.665      1.575    4.259          5.22   284600   284728   343928        2.2         0.0  D3-fill-vs-plain-change28-batch2.log
+TINT_ZK_FILL=1     seed=5       0.020        3.084      1.756    4.860          4.97   285880   284056   344696       21.5         0.0  D3-fill-vs-plain-change28-batch2.log
+TINT_ZK_FILL=0     seed=6       0.020        2.870      1.710    4.600          4.91   284504   285816   344120       65.7         0.0  D3-fill-vs-plain-change28-batch2.log
+TINT_ZK_FILL=1     seed=6       0.021        3.158      1.746    4.925          4.79   284824   284952   344056        2.5         0.0  D3-fill-vs-plain-change28-batch2.log
+TINT_ZK_FILL=0     seed=7       0.020        2.916      1.757    4.692          4.98   283672   283352   343160       11.9         0.0  D3-fill-vs-plain-change28-batch2.log
+TINT_ZK_FILL=1     seed=7       0.020        3.110      1.733    4.863          5.04   285528   285336   342104        5.8         0.0  D3-fill-vs-plain-change28-batch2.log
+TINT_ZK_FILL=0     seed=8       0.020        2.715      1.695    4.430          5.08   285112   283896   343192        1.9         0.0  D3-fill-vs-plain-change28-batch2.log
+TINT_ZK_FILL=1     seed=8       0.020        2.878      1.796    4.695          5.02   286392   284792   344312        5.0         0.0  D3-fill-vs-plain-change28-batch2.log
+
+MEDIAN TINT_ZK_FILL=0 trials=8 (all): reduction 2.858 s, opening 1.702 s, prove 4.632 s, peak RSS 4.99 GiB, opening bytes W 284840 wiring 285048 T 343224
+MEDIAN TINT_ZK_FILL=0 trials=7 (no swap-out): reduction 2.846 s, opening 1.695 s, prove 4.600 s, peak RSS 4.99 GiB, opening bytes W 284600 wiring 285016 T 343192
+MEDIAN TINT_ZK_FILL=1 trials=8 (all): reduction 3.134 s, opening 1.776 s, prove 4.894 s, peak RSS 4.88 GiB, opening bytes W 285272 wiring 285096 T 343864
+MEDIAN TINT_ZK_FILL=1 trials=5 (no swap-out): reduction 3.084 s, opening 1.746 s, prove 4.860 s, peak RSS 5.02 GiB, opening bytes W 285528 wiring 284952 T 344056

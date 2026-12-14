@@ -1,0 +1,46 @@
+HOST page_bytes=16384 threads=4
+START case=change28 seed=11 TINT_ZK_MODE=plain swap_pages=304904453,339116643
+RESULT part=full index=0 rows=4112462 log=22 setup_ns=318314834 witness_ns=27045083 reduction_ns=4366813791 opening_ns=3760202833 verify_ns=8789166 witness_bytes=285112 wiring_bytes=284888 copy_bytes=342136 calldata=273 frame_bytes=97 claims=3 execution=15753 old_model_gas=31680 peak_rss=4397023232
+END case=change28 seed=11 TINT_ZK_MODE=plain swap_pages=304918999,339133095
+START case=change28 seed=11 TINT_ZK_MODE=fill swap_pages=304918999,339133095
+RESULT part=full index=0 rows=4112462 log=22 setup_ns=285827542 witness_ns=26053292 reduction_ns=6159872291 opening_ns=2645590833 verify_ns=8356458 witness_bytes=285912 wiring_bytes=282968 copy_bytes=344024 calldata=273 frame_bytes=97 claims=3 execution=15753 old_model_gas=31680 peak_rss=4825300992
+END case=change28 seed=11 TINT_ZK_MODE=fill swap_pages=304931168,339153655
+START case=change28 seed=11 TINT_ZK_MODE=hiding swap_pages=304931180,339153655
+RESULT part=full index=0 rows=4112462 log=22 setup_ns=361685333 witness_ns=27201250 reduction_ns=4455844791 opening_ns=2186630250 verify_ns=21352875 witness_bytes=290376 wiring_bytes=284600 copy_bytes=348704 calldata=273 frame_bytes=97 claims=3 execution=15753 old_model_gas=31680 peak_rss=4699766784
+END case=change28 seed=11 TINT_ZK_MODE=hiding swap_pages=304935051,339153655
+START case=change28 seed=12 TINT_ZK_MODE=plain swap_pages=304935051,339153655
+RESULT part=full index=0 rows=4112462 log=22 setup_ns=223144416 witness_ns=19967333 reduction_ns=2651081084 opening_ns=1527347375 verify_ns=8254208 witness_bytes=285272 wiring_bytes=286392 copy_bytes=344568 calldata=273 frame_bytes=97 claims=3 execution=15753 old_model_gas=31680 peak_rss=5805948928
+END case=change28 seed=12 TINT_ZK_MODE=plain swap_pages=304935788,339153655
+START case=change28 seed=12 TINT_ZK_MODE=fill swap_pages=304935800,339153655
+RESULT part=full index=0 rows=4112462 log=22 setup_ns=222409375 witness_ns=20217042 reduction_ns=2728693834 opening_ns=1863754916 verify_ns=8113500 witness_bytes=284664 wiring_bytes=283704 copy_bytes=343320 calldata=273 frame_bytes=97 claims=3 execution=15753 old_model_gas=31680 peak_rss=5881987072
+END case=change28 seed=12 TINT_ZK_MODE=fill swap_pages=304936782,339153655
+START case=change28 seed=12 TINT_ZK_MODE=hiding swap_pages=304936782,339153655
+RESULT part=full index=0 rows=4112462 log=22 setup_ns=225499583 witness_ns=20199333 reduction_ns=2839276125 opening_ns=1748127584 verify_ns=21593375 witness_bytes=290280 wiring_bytes=284440 copy_bytes=348896 calldata=273 frame_bytes=97 claims=3 execution=15753 old_model_gas=31680 peak_rss=5761056768
+END case=change28 seed=12 TINT_ZK_MODE=hiding swap_pages=304936918,339153655
+START case=change28 seed=13 TINT_ZK_MODE=plain swap_pages=304936918,339153655
+RESULT part=full index=0 rows=4112462 log=22 setup_ns=223008250 witness_ns=20282250 reduction_ns=2595767167 opening_ns=1749106208 verify_ns=9447583 witness_bytes=284632 wiring_bytes=284024 copy_bytes=343320 calldata=273 frame_bytes=97 claims=3 execution=15753 old_model_gas=31680 peak_rss=6015549440
+END case=change28 seed=13 TINT_ZK_MODE=plain swap_pages=304938231,339153655
+START case=change28 seed=13 TINT_ZK_MODE=fill swap_pages=304938231,339153655
+RESULT part=full index=0 rows=4112462 log=22 setup_ns=221231666 witness_ns=19938083 reduction_ns=2660397333 opening_ns=3088536417 verify_ns=9052209 witness_bytes=284024 wiring_bytes=283896 copy_bytes=342360 calldata=273 frame_bytes=97 claims=3 execution=15753 old_model_gas=31680 peak_rss=5965578240
+END case=change28 seed=13 TINT_ZK_MODE=fill swap_pages=304940843,339157735
+START case=change28 seed=13 TINT_ZK_MODE=hiding swap_pages=304940843,339157735
+RESULT part=full index=0 rows=4112462 log=22 setup_ns=234479250 witness_ns=21462708 reduction_ns=3593645500 opening_ns=3330284084 verify_ns=24649292 witness_bytes=289544 wiring_bytes=284824 copy_bytes=347808 calldata=273 frame_bytes=97 claims=3 execution=15753 old_model_gas=31680 peak_rss=4973232128
+END case=change28 seed=13 TINT_ZK_MODE=hiding swap_pages=304943375,339157735
+START case=change28 seed=14 TINT_ZK_MODE=plain swap_pages=304943375,339157735
+RESULT part=full index=0 rows=4112462 log=22 setup_ns=281384084 witness_ns=25423833 reduction_ns=5142292459 opening_ns=3044372250 verify_ns=9033000 witness_bytes=285688 wiring_bytes=284824 copy_bytes=344536 calldata=273 frame_bytes=97 claims=3 execution=15753 old_model_gas=31680 peak_rss=4760502272
+END case=change28 seed=14 TINT_ZK_MODE=plain swap_pages=304960414,339181915
+START case=change28 seed=14 TINT_ZK_MODE=fill swap_pages=304960414,339181915
+RESULT part=full index=0 rows=4112462 log=22 setup_ns=295137833 witness_ns=24965083 reduction_ns=4601372708 opening_ns=2687762791 verify_ns=8431209 witness_bytes=284824 wiring_bytes=285304 copy_bytes=343544 calldata=273 frame_bytes=97 claims=3 execution=15753 old_model_gas=31680 peak_rss=4623810560
+END case=change28 seed=14 TINT_ZK_MODE=fill swap_pages=304964407,339181915
+START case=change28 seed=14 TINT_ZK_MODE=hiding swap_pages=304964407,339181915
+RESULT part=full index=0 rows=4112462 log=22 setup_ns=419611958 witness_ns=27971250 reduction_ns=5250545709 opening_ns=4681378167 verify_ns=21607875 witness_bytes=288744 wiring_bytes=283768 copy_bytes=348416 calldata=273 frame_bytes=97 claims=3 execution=15753 old_model_gas=31680 peak_rss=4884447232
+END case=change28 seed=14 TINT_ZK_MODE=hiding swap_pages=304988674,339236191
+START case=change28 seed=15 TINT_ZK_MODE=plain swap_pages=304988674,339236191
+RESULT part=full index=0 rows=4112462 log=22 setup_ns=294606125 witness_ns=25571125 reduction_ns=4220341125 opening_ns=3644044125 verify_ns=8690500 witness_bytes=283448 wiring_bytes=285176 copy_bytes=342392 calldata=273 frame_bytes=97 claims=3 execution=15753 old_model_gas=31680 peak_rss=4346396672
+END case=change28 seed=15 TINT_ZK_MODE=plain swap_pages=305000646,339242755
+START case=change28 seed=15 TINT_ZK_MODE=fill swap_pages=305000646,339242755
+RESULT part=full index=0 rows=4112462 log=22 setup_ns=228008041 witness_ns=20786500 reduction_ns=5819510375 opening_ns=4185287542 verify_ns=8886291 witness_bytes=285592 wiring_bytes=285400 copy_bytes=342776 calldata=273 frame_bytes=97 claims=3 execution=15753 old_model_gas=31680 peak_rss=4831821824
+END case=change28 seed=15 TINT_ZK_MODE=fill swap_pages=305008127,339262283
+START case=change28 seed=15 TINT_ZK_MODE=hiding swap_pages=305008127,339262283
+RESULT part=full index=0 rows=4112462 log=22 setup_ns=236341959 witness_ns=21894042 reduction_ns=3243260792 opening_ns=2342883791 verify_ns=21418084 witness_bytes=290600 wiring_bytes=285240 copy_bytes=348800 calldata=273 frame_bytes=97 claims=3 execution=15753 old_model_gas=31680 peak_rss=5147475968
+END case=change28 seed=15 TINT_ZK_MODE=hiding swap_pages=305015194,339262283

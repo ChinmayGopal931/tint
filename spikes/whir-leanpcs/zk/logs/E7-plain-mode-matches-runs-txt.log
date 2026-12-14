@@ -1,0 +1,5 @@
+== final patched binary, TINT_ZK_MODE unset, against ../comparison/runs.txt
+RESULT part=membership index=0 rows=3878631 log=22 se witness_bytes=284120 wiring_bytes=285112 copy_bytes=342648 calldata=273 frame_bytes=97 claims=3 execution=15753 
+runs.txt: witness_bytes=284120 wiring_bytes=285112 copy_bytes=342648 calldata=273 frame_bytes=97 claims=3 execution=15753
+RESULT part=withdrawal index=0 rows=3992689 log=22 se witness_bytes=285208 wiring_bytes=285144 copy_bytes=343160 calldata=273 frame_bytes=97 claims=3 execution=15753 
+runs.txt: witness_bytes=285208 wiring_bytes=285144 copy_bytes=343160 calldata=273 frame_bytes=97 claims=3 execution=15753

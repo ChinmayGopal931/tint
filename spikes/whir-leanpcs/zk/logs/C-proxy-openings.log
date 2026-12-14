@@ -1,0 +1,38 @@
+START label=proxy 15 64 5 date=2026-12-14T16:41:23Z swap_pages=304738437,338824180 free=4118 inactive=299266 swapusage="total = 14336.00M  used = 12946.69M  free = 1389.31M  (encrypted)"
+PROXY n=15 nonzero_lanes=64 last_coordinate_zero=false trial=0 commit_s=0.0007 open_s=0.0044 verify_s=0.0011 bytes=139784 stream_scalars=75 peak_rss=5996544
+PROXY n=15 nonzero_lanes=64 last_coordinate_zero=false trial=1 commit_s=0.0005 open_s=0.0048 verify_s=0.0011 bytes=142056 stream_scalars=75 peak_rss=6815744
+PROXY n=15 nonzero_lanes=64 last_coordinate_zero=false trial=2 commit_s=0.0005 open_s=0.0085 verify_s=0.0012 bytes=143272 stream_scalars=75 peak_rss=6848512
+PROXY n=15 nonzero_lanes=64 last_coordinate_zero=false trial=3 commit_s=0.0005 open_s=0.0051 verify_s=0.0012 bytes=141576 stream_scalars=75 peak_rss=7389184
+PROXY n=15 nonzero_lanes=64 last_coordinate_zero=false trial=4 commit_s=0.0005 open_s=0.0045 verify_s=0.0011 bytes=137608 stream_scalars=75 peak_rss=7503872
+END label=proxy 15 64 5 date=2026-12-14T16:41:23Z status=0 swap_pages=304738477,338824180 free=3992 inactive=299596 swapusage="total = 14336.00M  used = 12946.69M  free = 1389.31M  (encrypted)"
+START label=proxy 20 64 5 date=2026-12-14T16:41:23Z swap_pages=304738477,338824180 free=3749 inactive=299730 swapusage="total = 14336.00M  used = 12946.69M  free = 1389.31M  (encrypted)"
+PROXY n=20 nonzero_lanes=64 last_coordinate_zero=false trial=0 commit_s=0.0084 open_s=0.0166 verify_s=0.0019 bytes=229592 stream_scalars=73 peak_rss=60686336
+PROXY n=20 nonzero_lanes=64 last_coordinate_zero=false trial=1 commit_s=0.0074 open_s=0.0197 verify_s=0.0020 bytes=228984 stream_scalars=73 peak_rss=67289088
+PROXY n=20 nonzero_lanes=64 last_coordinate_zero=false trial=2 commit_s=0.0073 open_s=0.0180 verify_s=0.0019 bytes=229112 stream_scalars=73 peak_rss=67452928
+PROXY n=20 nonzero_lanes=64 last_coordinate_zero=false trial=3 commit_s=0.0073 open_s=0.0231 verify_s=0.0019 bytes=226712 stream_scalars=73 peak_rss=67534848
+PROXY n=20 nonzero_lanes=64 last_coordinate_zero=false trial=4 commit_s=0.0070 open_s=0.0176 verify_s=0.0019 bytes=227704 stream_scalars=73 peak_rss=67567616
+END label=proxy 20 64 5 date=2026-12-14T16:41:23Z status=0 swap_pages=304738571,338824180 free=7420 inactive=303116 swapusage="total = 14336.00M  used = 12946.69M  free = 1389.31M  (encrypted)"
+START label=proxy 24 64 3 date=2026-12-14T16:41:23Z swap_pages=304738571,338824180 free=7455 inactive=303069 swapusage="total = 14336.00M  used = 12946.69M  free = 1389.31M  (encrypted)"
+PROXY n=24 nonzero_lanes=64 last_coordinate_zero=false trial=0 commit_s=0.1134 open_s=0.1263 verify_s=0.0025 bytes=283864 stream_scalars=89 peak_rss=580239360
+PROXY n=24 nonzero_lanes=64 last_coordinate_zero=false trial=1 commit_s=0.0959 open_s=0.1185 verify_s=0.0025 bytes=285176 stream_scalars=89 peak_rss=825769984
+PROXY n=24 nonzero_lanes=64 last_coordinate_zero=false trial=2 commit_s=0.0935 open_s=0.1046 verify_s=0.0025 bytes=284920 stream_scalars=89 peak_rss=825819136
+END label=proxy 24 64 3 date=2026-12-14T16:41:24Z status=0 swap_pages=304738591,338824180 free=54101 inactive=310947 swapusage="total = 14336.00M  used = 12946.69M  free = 1389.31M  (encrypted)"
+START label=proxy 25 36 3 zero-last-coordinate date=2026-12-14T16:41:24Z swap_pages=304738591,338824180 free=54073 inactive=310819 swapusage="total = 14336.00M  used = 12946.69M  free = 1389.31M  (encrypted)"
+PROXY n=25 nonzero_lanes=36 last_coordinate_zero=true trial=0 commit_s=0.1478 open_s=0.2104 verify_s=0.0029 bytes=297032 stream_scalars=95 peak_rss=838418432
+PROXY n=25 nonzero_lanes=36 last_coordinate_zero=true trial=1 commit_s=0.1360 open_s=0.1819 verify_s=0.0027 bytes=296616 stream_scalars=95 peak_rss=1020461056
+PROXY n=25 nonzero_lanes=36 last_coordinate_zero=true trial=2 commit_s=0.1344 open_s=0.2122 verify_s=0.0028 bytes=296424 stream_scalars=95 peak_rss=1021149184
+END label=proxy 25 36 3 zero-last-coordinate date=2026-12-14T16:41:26Z status=0 swap_pages=304738611,338824180 free=67972 inactive=291091 swapusage="total = 14336.00M  used = 12946.69M  free = 1389.31M  (encrypted)"
+START label=proxy 17 64 5 date=2026-12-14T17:14:44Z swap_pages=305238726,339428057 free=3736 inactive=268059 swapusage="total = 14336.00M  used = 13068.12M  free = 1267.88M  (encrypted)"
+PROXY n=17 nonzero_lanes=64 last_coordinate_zero=false trial=0 commit_s=0.0021 open_s=0.0117 verify_s=0.0016 bytes=179912 stream_scalars=63 peak_rss=10043392
+PROXY n=17 nonzero_lanes=64 last_coordinate_zero=false trial=1 commit_s=0.0015 open_s=0.0095 verify_s=0.0016 bytes=181928 stream_scalars=63 peak_rss=12255232
+PROXY n=17 nonzero_lanes=64 last_coordinate_zero=false trial=2 commit_s=0.0015 open_s=0.0153 verify_s=0.0014 bytes=182056 stream_scalars=63 peak_rss=12255232
+PROXY n=17 nonzero_lanes=64 last_coordinate_zero=false trial=3 commit_s=0.0017 open_s=0.0113 verify_s=0.0014 bytes=182984 stream_scalars=63 peak_rss=12271616
+PROXY n=17 nonzero_lanes=64 last_coordinate_zero=false trial=4 commit_s=0.0015 open_s=0.0049 verify_s=0.0014 bytes=179496 stream_scalars=63 peak_rss=12271616
+END label=proxy 17 64 5 date=2026-12-14T17:14:45Z status=0 swap_pages=305239376,339428057 free=4602 inactive=272267 swapusage="total = 14336.00M  used = 13060.12M  free = 1275.88M  (encrypted)"
+START label=proxy 18 64 5 date=2026-12-14T17:14:45Z swap_pages=305239376,339428057 free=4023 inactive=272287 swapusage="total = 14336.00M  used = 13060.12M  free = 1275.88M  (encrypted)"
+PROXY n=18 nonzero_lanes=64 last_coordinate_zero=false trial=0 commit_s=0.0024 open_s=0.0109 verify_s=0.0016 bytes=196568 stream_scalars=73 peak_rss=16646144
+PROXY n=18 nonzero_lanes=64 last_coordinate_zero=false trial=1 commit_s=0.0019 open_s=0.0193 verify_s=0.0016 bytes=195480 stream_scalars=73 peak_rss=21069824
+PROXY n=18 nonzero_lanes=64 last_coordinate_zero=false trial=2 commit_s=0.0019 open_s=0.0084 verify_s=0.0017 bytes=191608 stream_scalars=73 peak_rss=21151744
+PROXY n=18 nonzero_lanes=64 last_coordinate_zero=false trial=3 commit_s=0.0018 open_s=0.0063 verify_s=0.0015 bytes=195800 stream_scalars=73 peak_rss=21250048
+PROXY n=18 nonzero_lanes=64 last_coordinate_zero=false trial=4 commit_s=0.0019 open_s=0.0078 verify_s=0.0016 bytes=195224 stream_scalars=73 peak_rss=21299200
+END label=proxy 18 64 5 date=2026-12-14T17:14:45Z status=0 swap_pages=305239376,339428057 free=4640 inactive=272943 swapusage="total = 14336.00M  used = 13060.12M  free = 1275.88M  (encrypted)"

@@ -1,0 +1,13 @@
+START label=D_filler_ranks_1201 date=2026-12-14T16:35:15Z swap_pages=304680554,338772384 free=37035 inactive=290364 swapusage="total = 14336.00M  used = 13041.38M  free = 1294.62M  (encrypted)"
+
+running 1 test
+FILLRANK randomness=base filler_lanes_nonzero=true
+FILLRANK randomness=base copy_claim_moved=0/12 fold_rank_per_position=[3, 3, 3] (needed 3 each) joint_ood_and_three_folds_rank=12 (needed 12) words=12
+FILLRANK randomness=other filler_lanes_nonzero=true
+FILLRANK randomness=other copy_claim_moved=0/12 fold_rank_per_position=[3, 3, 3] (needed 3 each) joint_ood_and_three_folds_rank=12 (needed 12) words=12
+FILLRANK same_map_at_other_randomness=true proofs=26
+test zk_payment::filler_reads_zero_and_spans ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 40 filtered out; finished in 20.75s
+
+END label=D_filler_ranks_1201 date=2026-12-14T16:35:37Z status=0 swap_pages=304681298,338772384 free=272959 inactive=147898 swapusage="total = 14336.00M  used = 13025.38M  free = 1310.62M  (encrypted)"

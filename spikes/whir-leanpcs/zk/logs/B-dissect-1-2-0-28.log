@@ -1,0 +1,52 @@
+START label=B_dissect_12028 date=2026-12-14T16:32:58Z swap_pages=304616558,338737586 free=254012 inactive=149827 swapusage="total = 15360.00M  used = 13634.88M  free = 1725.12M  (encrypted)"
+<jemalloc>: No THP support: thp:always
+CASE shape=1,2,0,28 rows=4112462 log_rows=22 reduction_stream_scalars=10
+OPENING table=W_witness n=24 secret=true queries=[224, 56, 32, 23, 17] folds=6/[4, 4, 4, 4] ood_samples=[0, 1, 1, 1, 1] stream_scalars=89
+STREAM table=W_witness kind=claim_root scalars=2 bytes=48
+STREAM table=W_witness kind=lane_round_before_fold scalars=12 bytes=288
+STREAM table=W_witness kind=round_after_fold scalars=36 bytes=864
+STREAM table=W_witness kind=deeper_root scalars=8 bytes=192
+STREAM table=W_witness kind=deeper_ood_answer scalars=4 bytes=96
+STREAM table=W_witness kind=intro scalars=18 bytes=432
+STREAM table=W_witness kind=grind_nonce scalars=5 bytes=120
+STREAM table=W_witness kind=final_polynomial scalars=4 bytes=96
+MERKLE table=W_witness level=0 unique_rows=224 words_per_row=64 unit=K-word row_words=14336 row_bytes=114688 zero_columns_in_every_row=0 nonzero_row_bytes=114688 siblings=2303 sibling_bytes=73696
+MERKLE table=W_witness level=1 unique_rows=56 words_per_row=48 unit=E-element(3 K-words) row_words=2688 row_bytes=21504 zero_columns_in_every_row=0 nonzero_row_bytes=21504 siblings=632 sibling_bytes=20224
+MERKLE table=W_witness level=2 unique_rows=32 words_per_row=48 unit=E-element(3 K-words) row_words=1536 row_bytes=12288 zero_columns_in_every_row=0 nonzero_row_bytes=12288 siblings=369 sibling_bytes=11808
+MERKLE table=W_witness level=3 unique_rows=23 words_per_row=48 unit=E-element(3 K-words) row_words=1104 row_bytes=8832 zero_columns_in_every_row=0 nonzero_row_bytes=8832 siblings=245 sibling_bytes=7840
+MERKLE table=W_witness level=4 unique_rows=17 words_per_row=48 unit=E-element(3 K-words) row_words=816 row_bytes=6528 zero_columns_in_every_row=0 nonzero_row_bytes=6528 siblings=174 sibling_bytes=5568
+TOTAL table=W_witness bytes=285112
+OPENING table=wiring n=24 secret=false queries=[224, 56, 32, 23, 17] folds=6/[4, 4, 4, 4] ood_samples=[0, 1, 1, 1, 1] stream_scalars=89
+STREAM table=wiring kind=claim_root scalars=2 bytes=48
+STREAM table=wiring kind=lane_round_before_fold scalars=12 bytes=288
+STREAM table=wiring kind=round_after_fold scalars=36 bytes=864
+STREAM table=wiring kind=deeper_root scalars=8 bytes=192
+STREAM table=wiring kind=deeper_ood_answer scalars=4 bytes=96
+STREAM table=wiring kind=intro scalars=18 bytes=432
+STREAM table=wiring kind=grind_nonce scalars=5 bytes=120
+STREAM table=wiring kind=final_polynomial scalars=4 bytes=96
+MERKLE table=wiring level=0 unique_rows=224 words_per_row=64 unit=K-word row_words=14336 row_bytes=114688 zero_columns_in_every_row=0 nonzero_row_bytes=114688 siblings=2320 sibling_bytes=74240
+MERKLE table=wiring level=1 unique_rows=56 words_per_row=48 unit=E-element(3 K-words) row_words=2688 row_bytes=21504 zero_columns_in_every_row=0 nonzero_row_bytes=21504 siblings=633 sibling_bytes=20256
+MERKLE table=wiring level=2 unique_rows=32 words_per_row=48 unit=E-element(3 K-words) row_words=1536 row_bytes=12288 zero_columns_in_every_row=0 nonzero_row_bytes=12288 siblings=363 sibling_bytes=11616
+MERKLE table=wiring level=3 unique_rows=23 words_per_row=48 unit=E-element(3 K-words) row_words=1104 row_bytes=8832 zero_columns_in_every_row=0 nonzero_row_bytes=8832 siblings=245 sibling_bytes=7840
+MERKLE table=wiring level=4 unique_rows=17 words_per_row=48 unit=E-element(3 K-words) row_words=816 row_bytes=6528 zero_columns_in_every_row=0 nonzero_row_bytes=6528 siblings=164 sibling_bytes=5248
+TOTAL table=wiring bytes=285176
+OPENING table=T_quotient n=28 secret=true queries=[225, 56, 32, 23, 18, 14] folds=6/[4, 4, 4, 4, 4] ood_samples=[0, 1, 1, 1, 1, 1] stream_scalars=105
+STREAM table=T_quotient kind=claim_root scalars=2 bytes=48
+STREAM table=T_quotient kind=lane_round_before_fold scalars=12 bytes=288
+STREAM table=T_quotient kind=round_after_fold scalars=44 bytes=1056
+STREAM table=T_quotient kind=deeper_root scalars=10 bytes=240
+STREAM table=T_quotient kind=deeper_ood_answer scalars=5 bytes=120
+STREAM table=T_quotient kind=intro scalars=22 bytes=528
+STREAM table=T_quotient kind=grind_nonce scalars=6 bytes=144
+STREAM table=T_quotient kind=final_polynomial scalars=4 bytes=96
+ZEROLANES table=T_quotient lanes=[25, 26, 27, 28, 29, 30, 31, 37, 38, 39, 45, 46, 47, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+MERKLE table=T_quotient level=0 unique_rows=225 words_per_row=64 unit=K-word row_words=14400 row_bytes=115200 zero_columns_in_every_row=24 nonzero_row_bytes=72000 siblings=3230 sibling_bytes=103360
+MERKLE table=T_quotient level=1 unique_rows=56 words_per_row=48 unit=E-element(3 K-words) row_words=2688 row_bytes=21504 zero_columns_in_every_row=0 nonzero_row_bytes=21504 siblings=860 sibling_bytes=27520
+MERKLE table=T_quotient level=2 unique_rows=32 words_per_row=48 unit=E-element(3 K-words) row_words=1536 row_bytes=12288 zero_columns_in_every_row=0 nonzero_row_bytes=12288 siblings=482 sibling_bytes=15424
+MERKLE table=T_quotient level=3 unique_rows=23 words_per_row=48 unit=E-element(3 K-words) row_words=1104 row_bytes=8832 zero_columns_in_every_row=0 nonzero_row_bytes=8832 siblings=346 sibling_bytes=11072
+MERKLE table=T_quotient level=4 unique_rows=18 words_per_row=48 unit=E-element(3 K-words) row_words=864 row_bytes=6912 zero_columns_in_every_row=0 nonzero_row_bytes=6912 siblings=258 sibling_bytes=8256
+MERKLE table=T_quotient level=5 unique_rows=14 words_per_row=48 unit=E-element(3 K-words) row_words=672 row_bytes=5376 zero_columns_in_every_row=0 nonzero_row_bytes=5376 siblings=183 sibling_bytes=5856
+TOTAL table=T_quotient bytes=344120
+SIZES witness=285112 wiring=285176 quotient=344120
+END label=B_dissect_12028 date=2026-12-14T16:33:04Z status=0 swap_pages=304653484,338772384 free=309884 inactive=179205 swapusage="total = 14336.00M  used = 13473.69M  free = 862.31M  (encrypted)"

@@ -1,0 +1,23 @@
+trial  mode  seed  witness_s  reduction_s  opening_s  prove_s  peak_rss_GiB  W_B  wiring_B  T_B  swapin_MiB  swapout_MiB  log
+TINT_ZK_MODE=plain seed=11      0.027        4.367      3.760    8.154          4.10   285112   284888   342136      227.3       257.1  E2-plain-fill-hiding-change28.log
+TINT_ZK_MODE=fill  seed=11      0.026        6.160      2.646    8.832          4.49   285912   282968   344024      190.1       321.2  E2-plain-fill-hiding-change28.log
+TINT_ZK_MODE=hiding seed=11      0.027        4.456      2.187    6.670          4.38   290376   284600   348704       60.5         0.0  E2-plain-fill-hiding-change28.log
+TINT_ZK_MODE=plain seed=12      0.020        2.651      1.527    4.198          5.41   285272   286392   344568       11.5         0.0  E2-plain-fill-hiding-change28.log
+TINT_ZK_MODE=fill  seed=12      0.020        2.729      1.864    4.613          5.48   284664   283704   343320       15.3         0.0  E2-plain-fill-hiding-change28.log
+TINT_ZK_MODE=hiding seed=12      0.020        2.839      1.748    4.608          5.37   290280   284440   348896        2.1         0.0  E2-plain-fill-hiding-change28.log
+TINT_ZK_MODE=plain seed=13      0.020        2.596      1.749    4.365          5.60   284632   284024   343320       20.5         0.0  E2-plain-fill-hiding-change28.log
+TINT_ZK_MODE=fill  seed=13      0.020        2.660      3.089    5.769          5.56   284024   283896   342360       40.8        63.8  E2-plain-fill-hiding-change28.log
+TINT_ZK_MODE=hiding seed=13      0.021        3.594      3.330    6.945          4.63   289544   284824   347808       39.6         0.0  E2-plain-fill-hiding-change28.log
+TINT_ZK_MODE=plain seed=14      0.025        5.142      3.044    8.212          4.43   285688   284824   344536      266.2       377.8  E2-plain-fill-hiding-change28.log
+TINT_ZK_MODE=fill  seed=14      0.025        4.601      2.688    7.314          4.31   284824   285304   343544       62.4         0.0  E2-plain-fill-hiding-change28.log
+TINT_ZK_MODE=hiding seed=14      0.028        5.251      4.681    9.960          4.55   288744   283768   348416      379.2       848.1  E2-plain-fill-hiding-change28.log
+TINT_ZK_MODE=plain seed=15      0.026        4.220      3.644    7.890          4.05   283448   285176   342392      187.1       102.6  E2-plain-fill-hiding-change28.log
+TINT_ZK_MODE=fill  seed=15      0.021        5.820      4.185   10.026          4.50   285592   285400   342776      116.9       305.1  E2-plain-fill-hiding-change28.log
+TINT_ZK_MODE=hiding seed=15      0.022        3.243      2.343    5.608          4.79   290600   285240   348800      110.4         0.0  E2-plain-fill-hiding-change28.log
+
+MEDIAN TINT_ZK_MODE=fill trials=5 (all): reduction 4.601 s, opening 2.688 s, prove 7.314 s, peak RSS 4.50 GiB, opening bytes W 284824 wiring 283896 T 343320
+MEDIAN TINT_ZK_MODE=fill trials=2 (no swap-out): reduction 3.665 s, opening 2.276 s, prove 5.963 s, peak RSS 4.89 GiB, opening bytes W 284744 wiring 284504 T 343432
+MEDIAN TINT_ZK_MODE=hiding trials=5 (all): reduction 3.594 s, opening 2.343 s, prove 6.670 s, peak RSS 4.63 GiB, opening bytes W 290280 wiring 284600 T 348704
+MEDIAN TINT_ZK_MODE=hiding trials=4 (no swap-out): reduction 3.418 s, opening 2.265 s, prove 6.139 s, peak RSS 4.71 GiB, opening bytes W 290328 wiring 284712 T 348752
+MEDIAN TINT_ZK_MODE=plain trials=5 (all): reduction 4.220 s, opening 3.044 s, prove 7.890 s, peak RSS 4.43 GiB, opening bytes W 285112 wiring 284888 T 343320
+MEDIAN TINT_ZK_MODE=plain trials=2 (no swap-out): reduction 2.623 s, opening 1.638 s, prove 4.282 s, peak RSS 5.50 GiB, opening bytes W 284952 wiring 285208 T 343944

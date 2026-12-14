@@ -1,0 +1,13 @@
+START label=A_payment_1201 date=2026-12-14T16:24:08Z swap_pages=304118338,338003703 free=29494 inactive=180759 swapusage="total = 11264.00M  used = 10774.56M  free = 489.44M  (encrypted)"
+
+running 1 test
+ZKRANK shape=1,2,0,1 rows_used=1030666 log_rows=20 circuit_s=0.02
+ZKRANK proofs=78
+ZKRANK shape=1,2,0,1 group=W rank=12 needed=12 words=32 additive=true k_linear=true same_at_other_randomness=true
+ZKRANK shape=1,2,0,1 group=T rank=3 needed=3 words=4 additive=true k_linear=true same_at_other_randomness=true
+ZKRANK shape=1,2,0,1 seconds=53.8
+test zk_payment::payment_revealed_scalars_are_uniform ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 39 filtered out; finished in 53.84s
+
+END label=A_payment_1201 date=2026-12-14T16:25:02Z status=0 swap_pages=304140853,338128311 free=254201 inactive=147596 swapusage="total = 13312.00M  used = 12377.56M  free = 934.44M  (encrypted)"

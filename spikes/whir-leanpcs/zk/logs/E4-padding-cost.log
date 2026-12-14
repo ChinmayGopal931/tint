@@ -1,0 +1,60 @@
+START label=padcost W plain 1 date=2026-12-14T17:03:36Z swap_pages=305168257,339390413 free=161449 inactive=228601 swapusage="total = 14336.00M  used = 13584.69M  free = 751.31M  (encrypted)"
+PADCOST table=W n=24 mode=plain trial=1 commit_s=0.1057 open_s=0.1176 verify_s=0.0026 bytes=284888 stream_scalars=89 peak_rss=574275584
+END label=padcost W plain 1 date=2026-12-14T17:03:37Z status=0 swap_pages=305168261,339390413 free=161194 inactive=228822 swapusage="total = 14336.00M  used = 13584.69M  free = 751.31M  (encrypted)"
+START label=padcost W padded 1 date=2026-12-14T17:03:37Z swap_pages=305168261,339390413 free=161103 inactive=228677 swapusage="total = 14336.00M  used = 13584.69M  free = 751.31M  (encrypted)"
+PADCOST table=W n=24 mode=padded trial=1 commit_s=0.1058 open_s=0.1160 verify_s=0.0042 bytes=289096 stream_scalars=315 peak_rss=559661056
+END label=padcost W padded 1 date=2026-12-14T17:03:37Z status=0 swap_pages=305168261,339390413 free=160422 inactive=229286 swapusage="total = 14336.00M  used = 13584.69M  free = 751.31M  (encrypted)"
+START label=padcost T plain 1 date=2026-12-14T17:03:37Z swap_pages=305168261,339390413 free=160459 inactive=229138 swapusage="total = 14336.00M  used = 13584.69M  free = 751.31M  (encrypted)"
+PADCOST table=T n=28 mode=plain trial=1 commit_s=1.9245 open_s=1.4468 verify_s=0.0032 bytes=343992 stream_scalars=105 peak_rss=3940352000
+END label=padcost T plain 1 date=2026-12-14T17:03:42Z status=0 swap_pages=305169061,339390413 free=266574 inactive=224779 swapusage="total = 14336.00M  used = 13568.69M  free = 767.31M  (encrypted)"
+START label=padcost T padded 1 date=2026-12-14T17:03:42Z swap_pages=305169061,339390413 free=265900 inactive=224763 swapusage="total = 14336.00M  used = 13568.69M  free = 767.31M  (encrypted)"
+PADCOST table=T n=28 mode=padded trial=1 commit_s=1.4849 open_s=1.3153 verify_s=0.0048 bytes=348448 stream_scalars=332 peak_rss=4564893696
+END label=padcost T padded 1 date=2026-12-14T17:03:47Z status=0 swap_pages=305169301,339390413 free=282384 inactive=191307 swapusage="total = 14336.00M  used = 13568.69M  free = 767.31M  (encrypted)"
+START label=padcost W plain 2 date=2026-12-14T17:03:47Z swap_pages=305169301,339390413 free=282434 inactive=191307 swapusage="total = 14336.00M  used = 13568.69M  free = 767.31M  (encrypted)"
+PADCOST table=W n=24 mode=plain trial=2 commit_s=0.1048 open_s=0.1130 verify_s=0.0025 bytes=286168 stream_scalars=89 peak_rss=580534272
+END label=padcost W plain 2 date=2026-12-14T17:03:47Z status=0 swap_pages=305169325,339390413 free=281262 inactive=191307 swapusage="total = 14336.00M  used = 13568.69M  free = 767.31M  (encrypted)"
+START label=padcost W padded 2 date=2026-12-14T17:03:47Z swap_pages=305169325,339390413 free=281306 inactive=191307 swapusage="total = 14336.00M  used = 13568.69M  free = 767.31M  (encrypted)"
+PADCOST table=W n=24 mode=padded trial=2 commit_s=0.1065 open_s=0.1148 verify_s=0.0041 bytes=289000 stream_scalars=315 peak_rss=559661056
+END label=padcost W padded 2 date=2026-12-14T17:03:48Z status=0 swap_pages=305169377,339390413 free=281006 inactive=191307 swapusage="total = 14336.00M  used = 13568.69M  free = 767.31M  (encrypted)"
+START label=padcost T plain 2 date=2026-12-14T17:03:48Z swap_pages=305169377,339390413 free=281055 inactive=191307 swapusage="total = 14336.00M  used = 13568.69M  free = 767.31M  (encrypted)"
+PADCOST table=T n=28 mode=plain trial=2 commit_s=1.4846 open_s=1.3041 verify_s=0.0032 bytes=343192 stream_scalars=105 peak_rss=4564779008
+END label=padcost T plain 2 date=2026-12-14T17:03:52Z status=0 swap_pages=305170267,339390413 free=287157 inactive=166784 swapusage="total = 14336.00M  used = 13560.69M  free = 775.31M  (encrypted)"
+START label=padcost T padded 2 date=2026-12-14T17:03:52Z swap_pages=305170267,339390413 free=286173 inactive=166723 swapusage="total = 14336.00M  used = 13560.69M  free = 775.31M  (encrypted)"
+PADCOST table=T n=28 mode=padded trial=2 commit_s=1.5253 open_s=1.3680 verify_s=0.0050 bytes=348064 stream_scalars=332 peak_rss=4453089280
+END label=padcost T padded 2 date=2026-12-14T17:03:57Z status=0 swap_pages=305171199,339390413 free=275703 inactive=155043 swapusage="total = 14336.00M  used = 13544.69M  free = 791.31M  (encrypted)"
+START label=padcost W plain 3 date=2026-12-14T17:03:57Z swap_pages=305171199,339390413 free=275562 inactive=155041 swapusage="total = 14336.00M  used = 13544.69M  free = 791.31M  (encrypted)"
+PADCOST table=W n=24 mode=plain trial=3 commit_s=0.1046 open_s=0.1143 verify_s=0.0025 bytes=285912 stream_scalars=89 peak_rss=572145664
+END label=padcost W plain 3 date=2026-12-14T17:03:58Z status=0 swap_pages=305171199,339390413 free=275127 inactive=155422 swapusage="total = 14336.00M  used = 13544.69M  free = 791.31M  (encrypted)"
+START label=padcost W padded 3 date=2026-12-14T17:03:58Z swap_pages=305171199,339390413 free=275115 inactive=155294 swapusage="total = 14336.00M  used = 13544.69M  free = 791.31M  (encrypted)"
+PADCOST table=W n=24 mode=padded trial=3 commit_s=0.1061 open_s=0.1324 verify_s=0.0042 bytes=291240 stream_scalars=315 peak_rss=574341120
+END label=padcost W padded 3 date=2026-12-14T17:03:58Z status=0 swap_pages=305171199,339390413 free=272138 inactive=159191 swapusage="total = 14336.00M  used = 13544.69M  free = 791.31M  (encrypted)"
+START label=padcost T plain 3 date=2026-12-14T17:03:58Z swap_pages=305171199,339390413 free=272066 inactive=159054 swapusage="total = 14336.00M  used = 13544.69M  free = 791.31M  (encrypted)"
+PADCOST table=T n=28 mode=plain trial=3 commit_s=1.6584 open_s=1.4056 verify_s=0.0032 bytes=343448 stream_scalars=105 peak_rss=4083826688
+END label=padcost T plain 3 date=2026-12-14T17:04:03Z status=0 swap_pages=305171255,339390413 free=264193 inactive=268880 swapusage="total = 14336.00M  used = 13544.69M  free = 791.31M  (encrypted)"
+START label=padcost T padded 3 date=2026-12-14T17:04:03Z swap_pages=305171255,339390413 free=263770 inactive=268862 swapusage="total = 14336.00M  used = 13544.69M  free = 791.31M  (encrypted)"
+PADCOST table=T n=28 mode=padded trial=3 commit_s=1.4980 open_s=1.3279 verify_s=0.0049 bytes=348608 stream_scalars=332 peak_rss=4565024768
+END label=padcost T padded 3 date=2026-12-14T17:04:08Z status=0 swap_pages=305171295,339390413 free=284298 inactive=186401 swapusage="total = 14336.00M  used = 13544.69M  free = 791.31M  (encrypted)"
+START label=padcost W plain 4 date=2026-12-14T17:04:08Z swap_pages=305171295,339390413 free=284312 inactive=186400 swapusage="total = 14336.00M  used = 13544.69M  free = 791.31M  (encrypted)"
+PADCOST table=W n=24 mode=plain trial=4 commit_s=0.1056 open_s=0.1185 verify_s=0.0025 bytes=283832 stream_scalars=89 peak_rss=567934976
+END label=padcost W plain 4 date=2026-12-14T17:04:08Z status=0 swap_pages=305171311,339390413 free=283581 inactive=185114 swapusage="total = 14336.00M  used = 13544.69M  free = 791.31M  (encrypted)"
+START label=padcost W padded 4 date=2026-12-14T17:04:08Z swap_pages=305171311,339390413 free=283565 inactive=185114 swapusage="total = 14336.00M  used = 13544.69M  free = 791.31M  (encrypted)"
+PADCOST table=W n=24 mode=padded trial=4 commit_s=0.1059 open_s=0.1141 verify_s=0.0042 bytes=290600 stream_scalars=315 peak_rss=568033280
+END label=padcost W padded 4 date=2026-12-14T17:04:09Z status=0 swap_pages=305171315,339390413 free=281498 inactive=185115 swapusage="total = 14336.00M  used = 13544.69M  free = 791.31M  (encrypted)"
+START label=padcost T plain 4 date=2026-12-14T17:04:09Z swap_pages=305171315,339390413 free=281469 inactive=185115 swapusage="total = 14336.00M  used = 13544.69M  free = 791.31M  (encrypted)"
+PADCOST table=T n=28 mode=plain trial=4 commit_s=1.4837 open_s=1.3208 verify_s=0.0032 bytes=344248 stream_scalars=105 peak_rss=4564713472
+END label=padcost T plain 4 date=2026-12-14T17:04:13Z status=0 swap_pages=305171474,339390413 free=282031 inactive=160427 swapusage="total = 14336.00M  used = 13544.69M  free = 791.31M  (encrypted)"
+START label=padcost T padded 4 date=2026-12-14T17:04:13Z swap_pages=305171474,339390413 free=281970 inactive=160243 swapusage="total = 14336.00M  used = 13544.69M  free = 791.31M  (encrypted)"
+PADCOST table=T n=28 mode=padded trial=4 commit_s=1.4813 open_s=1.3120 verify_s=0.0049 bytes=347776 stream_scalars=332 peak_rss=4564975616
+END label=padcost T padded 4 date=2026-12-14T17:04:18Z status=0 swap_pages=305171478,339390413 free=281739 inactive=149976 swapusage="total = 14336.00M  used = 13544.69M  free = 791.31M  (encrypted)"
+START label=padcost W plain 5 date=2026-12-14T17:04:18Z swap_pages=305171478,339390413 free=281608 inactive=149950 swapusage="total = 14336.00M  used = 13544.69M  free = 791.31M  (encrypted)"
+PADCOST table=W n=24 mode=plain trial=5 commit_s=0.1060 open_s=0.1362 verify_s=0.0026 bytes=286904 stream_scalars=89 peak_rss=580550656
+END label=padcost W plain 5 date=2026-12-14T17:04:18Z status=0 swap_pages=305171478,339390413 free=280221 inactive=148767 swapusage="total = 14336.00M  used = 13544.69M  free = 791.31M  (encrypted)"
+START label=padcost W padded 5 date=2026-12-14T17:04:18Z swap_pages=305171478,339390413 free=280276 inactive=148702 swapusage="total = 14336.00M  used = 13544.69M  free = 791.31M  (encrypted)"
+PADCOST table=W n=24 mode=padded trial=5 commit_s=0.1076 open_s=0.1216 verify_s=0.0042 bytes=289448 stream_scalars=315 peak_rss=563822592
+END label=padcost W padded 5 date=2026-12-14T17:04:19Z status=0 swap_pages=305171530,339390413 free=279850 inactive=148943 swapusage="total = 14336.00M  used = 13536.69M  free = 799.31M  (encrypted)"
+START label=padcost T plain 5 date=2026-12-14T17:04:19Z swap_pages=305171530,339390413 free=279907 inactive=148825 swapusage="total = 14336.00M  used = 13536.69M  free = 799.31M  (encrypted)"
+PADCOST table=T n=28 mode=plain trial=5 commit_s=1.4824 open_s=1.3926 verify_s=0.0032 bytes=343224 stream_scalars=105 peak_rss=4499177472
+END label=padcost T plain 5 date=2026-12-14T17:04:24Z status=0 swap_pages=305171586,339390413 free=276364 inactive=154215 swapusage="total = 14336.00M  used = 13536.69M  free = 799.31M  (encrypted)"
+START label=padcost T padded 5 date=2026-12-14T17:04:24Z swap_pages=305171586,339390413 free=276124 inactive=154009 swapusage="total = 14336.00M  used = 13536.69M  free = 799.31M  (encrypted)"
+PADCOST table=T n=28 mode=padded trial=5 commit_s=1.4840 open_s=1.3352 verify_s=0.0048 bytes=346784 stream_scalars=332 peak_rss=4558077952
+END label=padcost T padded 5 date=2026-12-14T17:04:28Z status=0 swap_pages=305171658,339390413 free=281004 inactive=148193 swapusage="total = 14336.00M  used = 13536.69M  free = 799.31M  (encrypted)"

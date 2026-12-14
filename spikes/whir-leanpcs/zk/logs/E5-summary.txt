@@ -1,0 +1,26 @@
+trial  mode  seed  witness_s  reduction_s  opening_s  prove_s  peak_rss_GiB  W_B  wiring_B  T_B  swapin_MiB  swapout_MiB  log
+TINT_ZK_MODE=plain seed=31      0.021        2.894      1.730    4.645          5.01   285112   284952   343864        1.9         0.0  E5-rounds-final-change28.log
+TINT_ZK_MODE=hiding seed=31      0.022        3.062      1.784    4.868          4.85   289928   284664   347584        0.4         0.0  E5-rounds-final-change28.log
+TINT_ZK_MODE=fill  seed=31      0.022        3.283      1.712    5.017          4.43   284312   283960   343736        0.2         0.0  E5-rounds-final-change28.log
+TINT_ZK_MODE=hiding seed=32      0.021        3.210      1.714    4.945          4.49   292040   284856   349728        1.2         0.0  E5-rounds-final-change28.log
+TINT_ZK_MODE=fill  seed=32      0.020        2.979      1.904    4.904          4.92   285560   286552   344344       25.6         0.0  E5-rounds-final-change28.log
+TINT_ZK_MODE=plain seed=32      0.021        3.281      1.750    5.052          4.12   285592   284472   344792        1.3         0.0  E5-rounds-final-change28.log
+TINT_ZK_MODE=fill  seed=33      0.021        3.351      2.354    5.726          4.46   285560   285144   342808       12.2         0.0  E5-rounds-final-change28.log
+TINT_ZK_MODE=plain seed=33      0.020        2.788      1.817    4.625          4.82   285656   283608   343128        0.3         0.0  E5-rounds-final-change28.log
+TINT_ZK_MODE=hiding seed=33      0.020        3.011      1.817    4.848          4.92   290440   286200   348864        0.4         0.0  E5-rounds-final-change28.log
+TINT_ZK_MODE=plain seed=34      0.023        3.671      2.271    5.965          3.69   284952   285656   344760       24.1         0.0  E5-rounds-final-change28.log
+TINT_ZK_MODE=hiding seed=34      0.029        5.062      2.363    7.454          3.69   290344   284632   348544        2.8       401.4  E5-rounds-final-change28.log
+TINT_ZK_MODE=fill  seed=34      0.022        3.361      1.783    5.167          4.43   284504   284472   343512        1.2         0.0  E5-rounds-final-change28.log
+TINT_ZK_MODE=hiding seed=35      0.021        3.067      1.769    4.858          4.97   290600   283256   349120       10.0         0.0  E5-rounds-final-change28.log
+TINT_ZK_MODE=fill  seed=35      0.021        3.494      2.296    5.812          4.26   284024   284696   344440       23.0       163.4  E5-rounds-final-change28.log
+TINT_ZK_MODE=plain seed=35      0.022        3.155      1.722    4.899          4.50   284856   284792   342456        1.8         0.0  E5-rounds-final-change28.log
+TINT_ZK_MODE=fill  seed=36      0.021        3.276      1.772    5.069          4.42   285112   284632   344376        0.6         0.0  E5-rounds-final-change28.log
+TINT_ZK_MODE=plain seed=36      0.022        3.248      1.748    5.018          4.19   285432   284856   342712        4.9         0.0  E5-rounds-final-change28.log
+TINT_ZK_MODE=hiding seed=36      0.021        3.745      2.556    6.322          4.35   288904   283960   348128        9.0        23.4  E5-rounds-final-change28.log
+
+MEDIAN TINT_ZK_MODE=fill trials=6 (all): reduction 3.317 s, opening 1.844 s, prove 5.118 s, peak RSS 4.43 GiB, opening bytes W 284808 wiring 284664 T 344040
+MEDIAN TINT_ZK_MODE=fill trials=5 (no swap-out): reduction 3.283 s, opening 1.783 s, prove 5.069 s, peak RSS 4.43 GiB, opening bytes W 285112 wiring 284632 T 343736
+MEDIAN TINT_ZK_MODE=hiding trials=6 (all): reduction 3.139 s, opening 1.801 s, prove 4.907 s, peak RSS 4.67 GiB, opening bytes W 290392 wiring 284648 T 348704
+MEDIAN TINT_ZK_MODE=hiding trials=4 (no swap-out): reduction 3.065 s, opening 1.777 s, prove 4.863 s, peak RSS 4.89 GiB, opening bytes W 290520 wiring 284760 T 348992
+MEDIAN TINT_ZK_MODE=plain trials=6 (all): reduction 3.201 s, opening 1.749 s, prove 4.958 s, peak RSS 4.35 GiB, opening bytes W 285272 wiring 284824 T 343496
+MEDIAN TINT_ZK_MODE=plain trials=6 (no swap-out): reduction 3.201 s, opening 1.749 s, prove 4.958 s, peak RSS 4.35 GiB, opening bytes W 285272 wiring 284824 T 343496
