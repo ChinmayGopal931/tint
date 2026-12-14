@@ -1,0 +1,5514 @@
+{
+ "protocol": "tornado",
+ "hash": "0xe4e2acd29efd8f71d4e6a9e2a7df5320044e392ad0507b23d350dd35f513b427",
+ "block": 26629941,
+ "mined": {
+  "transaction": {
+   "type": "0x2",
+   "chainId": "0x1",
+   "nonce": "0x16e7",
+   "gas": "0xdbba0",
+   "maxFeePerGas": "0x22b83db2",
+   "maxPriorityFeePerGas": "0x989680",
+   "to": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+   "value": "0x0",
+   "accessList": [],
+   "input": "0xb438689f00000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c293600000000000000000000000000000000000000000000000000000000000001000a3d213dffe898d9419083bfcb98bcbe839e638a1fe73b56dd7e2c73a8ebfd0220eccacadcc9d234f9d2aa58f0626ae09faa12ba654c0e8821f7336cf464964a000000000000000000000000b5eba8cf74975dd7c2973471f10e5b29a6da69a5000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef0000000000000000000000000000000000000000000000000012c33c68e0aa400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010022a2c406f9a5bd4d87afebcc024bc1603221ef0cf625440ac99e4c689746e98b2108062d7891e9e7e1280703caeb514ceb14ea1698d4aa7c53adf296515673942ece42531b412ac86c9e186e4f63ffdd496ba4bc2aa0b31ebe86431a5fe44ec10c53e620302713d80a9a37dc3096e363340b55d2f9265011e69a20e3d41f0df3256d44337e4038b6c3498c9388220f2fd0510e522d5965f95dc43774ef14dcb42c28fb377abdf9dd20ba5edb759ca7c68898663dda21208b3a04684e0444ffec0b1ae3a0582a6379700fdfc1d0a2e1cf6a3691f406b26fc7d4a77c7972e2ece901bc4f195116026f71b3cd7cf08ead76a110d45256161b09d50b72fda6fb603e",
+   "r": "0x237c81ece68e9dc94e291d7554c1ec02349a6a1001ac0ba99c6cb27663187a5",
+   "s": "0x4deef6106096673b57c61017b8fa0f09e94e2d4a7b2a040ff95ce454214f69cc",
+   "yParity": "0x0",
+   "v": "0x0",
+   "hash": "0xe4e2acd29efd8f71d4e6a9e2a7df5320044e392ad0507b23d350dd35f513b427",
+   "blockHash": "0x0efccb448d11722c042f03a6f457585cc90407e7e208071b257b3a368e636e2b",
+   "blockNumber": "0x1965735",
+   "transactionIndex": "0x53",
+   "from": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+   "gasPrice": "0x115010d4",
+   "blockTimestamp": "0x6b2023d7"
+  },
+  "receipt": {
+   "type": "0x2",
+   "status": "0x1",
+   "cumulativeGasUsed": "0x63e1a0",
+   "logs": [
+    {
+     "address": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+     "topics": [
+      "0x659f33fc6677bebf3a9bf3101092792e31f35766d0358e54577bdd91a655f6a0"
+     ],
+     "data": "0x000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef0000000000000000000000000000000000000000000000001226454381aa94a5",
+     "blockHash": "0x0efccb448d11722c042f03a6f457585cc90407e7e208071b257b3a368e636e2b",
+     "blockNumber": "0x1965735",
+     "blockTimestamp": "0x6b2023d7",
+     "transactionHash": "0xe4e2acd29efd8f71d4e6a9e2a7df5320044e392ad0507b23d350dd35f513b427",
+     "transactionIndex": "0x53",
+     "logIndex": "0x54",
+     "removed": false
+    },
+    {
+     "address": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+     "topics": [
+      "0xe9e508bad6d4c3227e881ca19068f099da81b5164dd6d62b2eaf1e8bc6c34931",
+      "0x000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef"
+     ],
+     "data": "0x000000000000000000000000b5eba8cf74975dd7c2973471f10e5b29a6da69a520eccacadcc9d234f9d2aa58f0626ae09faa12ba654c0e8821f7336cf464964a0000000000000000000000000000000000000000000000000012c33c68e0aa40",
+     "blockHash": "0x0efccb448d11722c042f03a6f457585cc90407e7e208071b257b3a368e636e2b",
+     "blockNumber": "0x1965735",
+     "blockTimestamp": "0x6b2023d7",
+     "transactionHash": "0xe4e2acd29efd8f71d4e6a9e2a7df5320044e392ad0507b23d350dd35f513b427",
+     "transactionIndex": "0x53",
+     "logIndex": "0x55",
+     "removed": false
+    }
+   ],
+   "transactionHash": "0xe4e2acd29efd8f71d4e6a9e2a7df5320044e392ad0507b23d350dd35f513b427",
+   "transactionIndex": "0x53",
+   "blockHash": "0x0efccb448d11722c042f03a6f457585cc90407e7e208071b257b3a368e636e2b",
+   "blockNumber": "0x1965735",
+   "gasUsed": "0x6351c",
+   "effectiveGasPrice": "0x115010d4",
+   "from": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+   "to": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+   "contractAddress": null
+  },
+  "block_header": {
+   "hash": "0x0efccb448d11722c042f03a6f457585cc90407e7e208071b257b3a368e636e2b",
+   "parentHash": "0x7b625b75fb9336de184d279a3e3ebdae7ff5139da24036470c64004d369a3367",
+   "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+   "miner": "0x4838b106fce9647bdf1e7877bf73ce8b0bad5f97",
+   "stateRoot": "0x2bac358916f8f5492e432c6f01b5d3d491122c6fd7b97679a376d41de48fc76b",
+   "transactionsRoot": "0x295f2115e919baf14b78532b9c3c976453df8de49a21d82c5e10bd40b937fdf0",
+   "receiptsRoot": "0xc225cc8e38dd3e3ec2c3562229410ec071fc2228002190c40a6ee4fe83a58da4",
+   "difficulty": "0x0",
+   "number": "0x1965735",
+   "gasLimit": "0x3938700",
+   "gasUsed": "0x16edbb6",
+   "timestamp": "0x6b2023d7",
+   "extraData": "0x546974616e2028746974616e6275696c6465722e78797a29",
+   "mixHash": "0x7a75814bcc59b9ae41821028b938ec5cf4def608b9bcf015721f4f9d87dccd76",
+   "nonce": "0x0000000000000000",
+   "baseFeePerGas": "0x10b77a54",
+   "withdrawalsRoot": "0x33e198f3d71223420a56e5147aa5aca72bf2ee9b24d9524a1db831043c0649d7",
+   "blobGasUsed": "0x0",
+   "excessBlobGas": "0xb833eb2",
+   "parentBeaconBlockRoot": "0xe8b6366d0457c8078625ab1c801a96e94026f1f0f7939d499d62bc88f08c063f",
+   "requestsHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": "0x1ceea",
+   "uncles": []
+  },
+  "gas_used": 406812,
+  "gas_limit": 900000,
+  "status": "0x1",
+  "transaction_index": 83,
+  "calldata": {
+   "bytes": 548,
+   "zero_bytes": 155,
+   "nonzero_bytes": 393
+  },
+  "logs": {
+   "count": 2,
+   "data_bytes": 160,
+   "topics": 3,
+   "per_log": [
+    [
+     "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+     1,
+     64
+    ],
+    [
+     "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+     2,
+     96
+    ]
+   ]
+  },
+  "call_trace": {
+   "from": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+   "gas": "0xdbba0",
+   "gasUsed": "0x6351c",
+   "to": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+   "input": "0xb438689f00000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c293600000000000000000000000000000000000000000000000000000000000001000a3d213dffe898d9419083bfcb98bcbe839e638a1fe73b56dd7e2c73a8ebfd0220eccacadcc9d234f9d2aa58f0626ae09faa12ba654c0e8821f7336cf464964a000000000000000000000000b5eba8cf74975dd7c2973471f10e5b29a6da69a5000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef0000000000000000000000000000000000000000000000000012c33c68e0aa400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010022a2c406f9a5bd4d87afebcc024bc1603221ef0cf625440ac99e4c689746e98b2108062d7891e9e7e1280703caeb514ceb14ea1698d4aa7c53adf296515673942ece42531b412ac86c9e186e4f63ffdd496ba4bc2aa0b31ebe86431a5fe44ec10c53e620302713d80a9a37dc3096e363340b55d2f9265011e69a20e3d41f0df3256d44337e4038b6c3498c9388220f2fd0510e522d5965f95dc43774ef14dcb42c28fb377abdf9dd20ba5edb759ca7c68898663dda21208b3a04684e0444ffec0b1ae3a0582a6379700fdfc1d0a2e1cf6a3691f406b26fc7d4a77c7972e2ece901bc4f195116026f71b3cd7cf08ead76a110d45256161b09d50b72fda6fb603e",
+   "calls": [
+    {
+     "from": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+     "gas": "0xd0b21",
+     "gasUsed": "0x1ed3",
+     "to": "0xb20c66c4de72433f3ce747b58b86830c459ca911",
+     "input": "0x032bb44300000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+     "output": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e",
+     "calls": [
+      {
+       "from": "0xb20c66c4de72433f3ce747b58b86830c459ca911",
+       "gas": "0xcc3ef",
+       "gasUsed": "0xb45",
+       "to": "0x2573bac39ebe2901b4389cd468f2872cf7767faf",
+       "input": "0x032bb44300000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+       "output": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e",
+       "value": "0x0",
+       "type": "DELEGATECALL"
+      }
+     ],
+     "type": "STATICCALL"
+    },
+    {
+     "from": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+     "gas": "0xcdf42",
+     "gasUsed": "0xed61",
+     "to": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+     "input": "0x45a11cec000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef00000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+     "calls": [
+      {
+       "from": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+       "gas": "0xc98b7",
+       "gasUsed": "0xd9df",
+       "to": "0x84b0c75c1f6211450fec7289c32d717adadd702a",
+       "input": "0x45a11cec000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef00000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+       "calls": [
+        {
+         "from": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+         "gas": "0xc4541",
+         "gasUsed": "0x2eea",
+         "to": "0x5f6c97c6ad7bdd0ae7e0dd4ca33a4ed3fdabd4d7",
+         "input": "0x2efbf38400000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+         "output": "0x0000000000000000000000000000000000000000000000001226454381aa94a5",
+         "calls": [
+          {
+           "from": "0x5f6c97c6ad7bdd0ae7e0dd4ca33a4ed3fdabd4d7",
+           "gas": "0xc0127",
+           "gasUsed": "0x1b6e",
+           "to": "0xf4b067dd14e95bab89be928c07cb22e3c94e0daa",
+           "input": "0x2efbf38400000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+           "output": "0x0000000000000000000000000000000000000000000000001226454381aa94a5",
+           "value": "0x0",
+           "type": "DELEGATECALL"
+          }
+         ],
+         "value": "0x0",
+         "type": "CALL"
+        },
+        {
+         "from": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+         "gas": "0xbf603",
+         "gasUsed": "0x615c",
+         "to": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+         "input": "0x338610af0000000000000000000000000000000000000000000000001226454381aa94a5",
+         "calls": [
+          {
+           "from": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+           "gas": "0xbb326",
+           "gasUsed": "0x4de3",
+           "to": "0x9c97be37840f0e754bb7adb1b16fd0954a2ba248",
+           "input": "0x338610af0000000000000000000000000000000000000000000000001226454381aa94a5",
+           "calls": [
+            {
+             "from": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+             "gas": "0xb782b",
+             "gasUsed": "0x158d",
+             "to": "0x5efda50f22d34f262c29268506c5fa42cb56a1ce",
+             "input": "0x9daafec7",
+             "output": "0x0000000000000000000000002f50508a8a3d323b91336fa3ea6ae50e55f32185",
+             "calls": [
+              {
+               "from": "0x5efda50f22d34f262c29268506c5fa42cb56a1ce",
+               "gas": "0xb371e",
+               "gasUsed": "0x1e9",
+               "to": "0xbf46f2222c0712caf2f13b8590732dbd964ce395",
+               "input": "0x9daafec7",
+               "output": "0x0000000000000000000000002f50508a8a3d323b91336fa3ea6ae50e55f32185",
+               "value": "0x0",
+               "type": "DELEGATECALL"
+              }
+             ],
+             "type": "STATICCALL"
+            },
+            {
+             "from": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+             "gas": "0xb5704",
+             "gasUsed": "0xa76",
+             "to": "0x77777feddddffc19ff86db637967013e6c6a116c",
+             "input": "0x70a082310000000000000000000000002f50508a8a3d323b91336fa3ea6ae50e55f32185",
+             "output": "0x0000000000000000000000000000000000000000000224719e7f684265dac812",
+             "type": "STATICCALL"
+            }
+           ],
+           "value": "0x0",
+           "type": "DELEGATECALL"
+          }
+         ],
+         "value": "0x0",
+         "type": "CALL"
+        }
+       ],
+       "value": "0x0",
+       "type": "DELEGATECALL"
+      }
+     ],
+     "value": "0x0",
+     "type": "CALL"
+    },
+    {
+     "from": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+     "gas": "0xbe8f5",
+     "gasUsed": "0x49298",
+     "to": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+     "input": "0x21a0adb600000000000000000000000000000000000000000000000000000000000000e00a3d213dffe898d9419083bfcb98bcbe839e638a1fe73b56dd7e2c73a8ebfd0220eccacadcc9d234f9d2aa58f0626ae09faa12ba654c0e8821f7336cf464964a000000000000000000000000b5eba8cf74975dd7c2973471f10e5b29a6da69a5000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef0000000000000000000000000000000000000000000000000012c33c68e0aa400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010022a2c406f9a5bd4d87afebcc024bc1603221ef0cf625440ac99e4c689746e98b2108062d7891e9e7e1280703caeb514ceb14ea1698d4aa7c53adf296515673942ece42531b412ac86c9e186e4f63ffdd496ba4bc2aa0b31ebe86431a5fe44ec10c53e620302713d80a9a37dc3096e363340b55d2f9265011e69a20e3d41f0df3256d44337e4038b6c3498c9388220f2fd0510e522d5965f95dc43774ef14dcb42c28fb377abdf9dd20ba5edb759ca7c68898663dda21208b3a04684e0444ffec0b1ae3a0582a6379700fdfc1d0a2e1cf6a3691f406b26fc7d4a77c7972e2ece901bc4f195116026f71b3cd7cf08ead76a110d45256161b09d50b72fda6fb603e",
+     "calls": [
+      {
+       "from": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+       "gas": "0xb6c75",
+       "gasUsed": "0x3ac1a",
+       "to": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+       "input": "0x695ef6f900000000000000000000000000000000000000000000000000000000000000e00a3d213dffe898d9419083bfcb98bcbe839e638a1fe73b56dd7e2c73a8ebfd0220eccacadcc9d234f9d2aa58f0626ae09faa12ba654c0e8821f7336cf464964a000000000000000000000000b5eba8cf74975dd7c2973471f10e5b29a6da69a5000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef0000000000000000000000000000000000000000000000000012c33c68e0aa400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010022a2c406f9a5bd4d87afebcc024bc1603221ef0cf625440ac99e4c689746e98b2108062d7891e9e7e1280703caeb514ceb14ea1698d4aa7c53adf296515673942ece42531b412ac86c9e186e4f63ffdd496ba4bc2aa0b31ebe86431a5fe44ec10c53e620302713d80a9a37dc3096e363340b55d2f9265011e69a20e3d41f0df3256d44337e4038b6c3498c9388220f2fd0510e522d5965f95dc43774ef14dcb42c28fb377abdf9dd20ba5edb759ca7c68898663dda21208b3a04684e0444ffec0b1ae3a0582a6379700fdfc1d0a2e1cf6a3691f406b26fc7d4a77c7972e2ece901bc4f195116026f71b3cd7cf08ead76a110d45256161b09d50b72fda6fb603e",
+       "output": "0x0000000000000000000000000000000000000000000000000000000000000001",
+       "calls": [
+        {
+         "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+         "gas": "0xb1dd2",
+         "gasUsed": "0x96",
+         "to": "0x0000000000000000000000000000000000000006",
+         "input": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000023df1bc9165e9c1c9b2bc036d8ebdd10e7aeae7e5e8019fde68aec7c818bb23e0b6c92080d37c5fb2ddf30892a33665e5478432ef3f71ac8768ecbbe62c7789200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+         "output": "0x23df1bc9165e9c1c9b2bc036d8ebdd10e7aeae7e5e8019fde68aec7c818bb23e0b6c92080d37c5fb2ddf30892a33665e5478432ef3f71ac8768ecbbe62c77892",
+         "type": "STATICCALL"
+        },
+        {
+         "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+         "gas": "0xb1aa5",
+         "gasUsed": "0x1770",
+         "to": "0x0000000000000000000000000000000000000007",
+         "input": "0x1c7b2adf45e046caea000956b2ecb2d8617e710d2a7bb201a95ea276f92307b42b15f07536f45948cf4abe6596637d902ffabb18c8c2f5c151544c294ce4a6720a3d213dffe898d9419083bfcb98bcbe839e638a1fe73b56dd7e2c73a8ebfd020000000000000000000000000000000000000000000000000000000000000000",
+         "output": "0x0ac150bdaec9090d5cfae204c7814599b411e1fa472f3be97f6de759186a5cb41ff96bc0b686b86ea9db6d7d176da6c148ead040daf4b8054f1560dd5ac7db0b",
+         "type": "STATICCALL"
+        },
+        {
+         "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+         "gas": "0xb01a4",
+         "gasUsed": "0x96",
+         "to": "0x0000000000000000000000000000000000000006",
+         "input": "0x23df1bc9165e9c1c9b2bc036d8ebdd10e7aeae7e5e8019fde68aec7c818bb23e0b6c92080d37c5fb2ddf30892a33665e5478432ef3f71ac8768ecbbe62c778920ac150bdaec9090d5cfae204c7814599b411e1fa472f3be97f6de759186a5cb41ff96bc0b686b86ea9db6d7d176da6c148ead040daf4b8054f1560dd5ac7db0b00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+         "output": "0x1f85fdd5da45be8a364400d1893c819ac26155bbc65528e429d807180347b1502e2fc657b13cce28d0c9f5acf33e34b73f87783cd9287a67e6ee4c1e0c97892e",
+         "type": "STATICCALL"
+        },
+        {
+         "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+         "gas": "0xafe6a",
+         "gasUsed": "0x1770",
+         "to": "0x0000000000000000000000000000000000000007",
+         "input": "0x1cecfe92882a8c835a47bf01bfa655cf628cbba7f81cf4042179fd13edcd6a390154bfbb2cb786ca247d4b69183d1751f267bbc7656be8d0f0e7a5a47e2c110120eccacadcc9d234f9d2aa58f0626ae09faa12ba654c0e8821f7336cf464964a0000000000000000000000000000000000000000000000000000000000000000",
+         "output": "0x1fd4cb2f888e36385b5454c03aefd6b74bfe4bcc38638a264445e8d8a81d440208b18344e9f8c66373baae8b2f78c1fbeb1883f2ec691c52631269814f53c4cf",
+         "type": "STATICCALL"
+        },
+        {
+         "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+         "gas": "0xae568",
+         "gasUsed": "0x96",
+         "to": "0x0000000000000000000000000000000000000006",
+         "input": "0x1f85fdd5da45be8a364400d1893c819ac26155bbc65528e429d807180347b1502e2fc657b13cce28d0c9f5acf33e34b73f87783cd9287a67e6ee4c1e0c97892e1fd4cb2f888e36385b5454c03aefd6b74bfe4bcc38638a264445e8d8a81d440208b18344e9f8c66373baae8b2f78c1fbeb1883f2ec691c52631269814f53c4cf00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+         "output": "0x063c68946acb2efdd6ecd58059fd6734ea0d7ab8bc904e91806ee930d5c84cfc1255e4e85570747acd618555a5dc3a81b93c5030ad4e9b5b5869186b593198bc",
+         "type": "STATICCALL"
+        },
+        {
+         "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+         "gas": "0xae22e",
+         "gasUsed": "0x1770",
+         "to": "0x0000000000000000000000000000000000000007",
+         "input": "0x1584616a7423efcc72f69ea84fa0b2bc01433677297f4e8351bebfc15bcd0cda0623755b1488526daa9fecf0e11b110dd6df12c461579d792e1db65af523c8be000000000000000000000000b5eba8cf74975dd7c2973471f10e5b29a6da69a50000000000000000000000000000000000000000000000000000000000000000",
+         "output": "0x04a7e4fd0d39d9f23f749e6501ac5cc7c489ef5dfe4a5f442009571fd066007b0359d449d9c9d8745fd2d0cf83b66a22f18d9dd427ab6b205678b7e72643b87d",
+         "type": "STATICCALL"
+        },
+        {
+         "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+         "gas": "0xac92c",
+         "gasUsed": "0x96",
+         "to": "0x0000000000000000000000000000000000000006",
+         "input": "0x063c68946acb2efdd6ecd58059fd6734ea0d7ab8bc904e91806ee930d5c84cfc1255e4e85570747acd618555a5dc3a81b93c5030ad4e9b5b5869186b593198bc04a7e4fd0d39d9f23f749e6501ac5cc7c489ef5dfe4a5f442009571fd066007b0359d449d9c9d8745fd2d0cf83b66a22f18d9dd427ab6b205678b7e72643b87d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+         "output": "0x25df0254b6724439970effbb8e2d6f2176315639050266b95350481525b3ac9e024085dd525b0aaf87d75916da3034bb475ad0dcca23af97d5e30f7c3062f89e",
+         "type": "STATICCALL"
+        },
+        {
+         "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+         "gas": "0xac5f2",
+         "gasUsed": "0x1770",
+         "to": "0x0000000000000000000000000000000000000007",
+         "input": "0x12fbb5bfca9d61357ba2d641604cf4852e21ef54faa180fe539c18994dc1da5a2f09dd9972a1af5f7bcfccf3d7ab600c9d898ea6d6933150ba0ae228ece17e5f000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef0000000000000000000000000000000000000000000000000000000000000000",
+         "output": "0x17c90aded190e3509ac3247475fae93f312f2e3867d92e9ea5833bb44111af0a05bd5c632f477bd794353d12bb43d0e46f1cea4fea3a2400d31a4eb17bc8bd55",
+         "type": "STATICCALL"
+        },
+        {
+         "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+         "gas": "0xaacee",
+         "gasUsed": "0x96",
+         "to": "0x0000000000000000000000000000000000000006",
+         "input": "0x25df0254b6724439970effbb8e2d6f2176315639050266b95350481525b3ac9e024085dd525b0aaf87d75916da3034bb475ad0dcca23af97d5e30f7c3062f89e17c90aded190e3509ac3247475fae93f312f2e3867d92e9ea5833bb44111af0a05bd5c632f477bd794353d12bb43d0e46f1cea4fea3a2400d31a4eb17bc8bd5500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+         "output": "0x12ec0a67624f1215fd883a3a5fcca8c0785353e9cf56fe6d75e206963501605303d9e14a786059615df95c691c388165e8d834954b589dbbef279125a33a3cfd",
+         "type": "STATICCALL"
+        },
+        {
+         "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+         "gas": "0xaa9b4",
+         "gasUsed": "0x1770",
+         "to": "0x0000000000000000000000000000000000000007",
+         "input": "0x0adb513796fdf2103022c64151ce05f7c7a6d9200e8d819fa59e654fc4bfe83c2d64f72ef4eddf9ca032058ed2bf691758387e913a77cf99d6a3cfb37c8ba7ee0000000000000000000000000000000000000000000000000012c33c68e0aa400000000000000000000000000000000000000000000000000000000000000000",
+         "output": "0x1a2a828dcccf583c22d64d76fb614e7f7c8e07f81a40e06c29ac3b83f697659819472951a6a2a8aa949b6bb506a1adff999e31409a032ad054f1b15d85889623",
+         "type": "STATICCALL"
+        },
+        {
+         "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+         "gas": "0xa90b1",
+         "gasUsed": "0x96",
+         "to": "0x0000000000000000000000000000000000000006",
+         "input": "0x12ec0a67624f1215fd883a3a5fcca8c0785353e9cf56fe6d75e206963501605303d9e14a786059615df95c691c388165e8d834954b589dbbef279125a33a3cfd1a2a828dcccf583c22d64d76fb614e7f7c8e07f81a40e06c29ac3b83f697659819472951a6a2a8aa949b6bb506a1adff999e31409a032ad054f1b15d8588962300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+         "output": "0x1ab67027d523194796a572e4bf959633737afe6d10d9e0e53fc3912348223491259697679259fad6deb1ba3e2238eda6efc2a882a01043be89ac2f4f2dbe83bb",
+         "type": "STATICCALL"
+        },
+        {
+         "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+         "gas": "0xa8d76",
+         "gasUsed": "0x1770",
+         "to": "0x0000000000000000000000000000000000000007",
+         "input": "0x21e7c9bffda74bfd2c4393b6803d775545de6fa89145f4a23476241d9881b6610bbe41e52237ac13eb7b01f3cb999b7394d08734e71b1c3ada62713e17eb560c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+         "output": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+         "type": "STATICCALL"
+        },
+        {
+         "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+         "gas": "0xa7473",
+         "gasUsed": "0x96",
+         "to": "0x0000000000000000000000000000000000000006",
+         "input": "0x1ab67027d523194796a572e4bf959633737afe6d10d9e0e53fc3912348223491259697679259fad6deb1ba3e2238eda6efc2a882a01043be89ac2f4f2dbe83bb0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+         "output": "0x1ab67027d523194796a572e4bf959633737afe6d10d9e0e53fc3912348223491259697679259fad6deb1ba3e2238eda6efc2a882a01043be89ac2f4f2dbe83bb",
+         "type": "STATICCALL"
+        },
+        {
+         "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+         "gas": "0xa5a06",
+         "gasUsed": "0x2c308",
+         "to": "0x0000000000000000000000000000000000000008",
+         "input": "0x22a2c406f9a5bd4d87afebcc024bc1603221ef0cf625440ac99e4c689746e98b0f5c4845689fb641d7283eb2b6960710ac6c807acf9d2010e8729980872689b32ece42531b412ac86c9e186e4f63ffdd496ba4bc2aa0b31ebe86431a5fe44ec10c53e620302713d80a9a37dc3096e363340b55d2f9265011e69a20e3d41f0df3256d44337e4038b6c3498c9388220f2fd0510e522d5965f95dc43774ef14dcb42c28fb377abdf9dd20ba5edb759ca7c68898663dda21208b3a04684e0444ffec2dbfc3ec62a3eee5a3b4b464bcf1f8527bbca12adea0f1f12033cd4f61b0e09119e55bd0b72c126da18665039556776642ff82e2f347f24fcea2475f4db087df1ae724ab134e5a7c6bd8a116fa5505b259522c0f164a5e8126e3ec7d34465f6e009f1bcdc853f8e3531756bb625b0d1dc014f4ab57c3f79f4f4e2e7ef7e0ead623a8ca5760457e726365b92fd0ceb486665797cd68c35dcffd8e4ae8066691e913ec7182c9fd68331a10f8be0fe885d730de5c7f89aa7d0b7bafaa009bbc9e3e1ab67027d523194796a572e4bf959633737afe6d10d9e0e53fc3912348223491259697679259fad6deb1ba3e2238eda6efc2a882a01043be89ac2f4f2dbe83bb198e9393920d483a7260bfb731fb5d25f1aa493335a9e71297e485b7aef312c21800deef121f1e76426a00665e5c4479674322d4f75edadd46debd5cd992f6ed090689d0585ff075ec9e99ad690c3395bc4b313370b38ef355acdadcd122975b12c85ea5db8c6deb4aab71808dcb408fe3d1e7690c43d37b4ce6cc0166fa7daa0b1ae3a0582a6379700fdfc1d0a2e1cf6a3691f406b26fc7d4a77c7972e2ece901bc4f195116026f71b3cd7cf08ead76a110d45256161b09d50b72fda6fb603e2f0c63d0c53b3dfbca27b6b43ae7fbf55a38d78a21470996485b03128accc20800556502356e37ed150db2e36531b0f275fd6835c0fc1945922e270b48c48a8602644c27b5dbd793592a70b735e22c798a5e309fa17a992a7dc2a050e01b298f194776b6a53439d7336f389d2a8f6651e40885f5ca2538b0dc9cb534fb23f7fa",
+         "output": "0x0000000000000000000000000000000000000000000000000000000000000001",
+         "type": "STATICCALL"
+        }
+       ],
+       "value": "0x0",
+       "type": "CALL"
+      },
+      {
+       "from": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+       "gas": "0x75c8b",
+       "gasUsed": "0x0",
+       "to": "0xb5eba8cf74975dd7c2973471f10e5b29a6da69a5",
+       "input": "0x",
+       "value": "0xdcdf3773e8355c0",
+       "type": "CALL"
+      },
+      {
+       "from": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+       "gas": "0x741d5",
+       "gasUsed": "0x0",
+       "to": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+       "input": "0x",
+       "value": "0x12c33c68e0aa40",
+       "type": "CALL"
+      }
+     ],
+     "value": "0x0",
+     "type": "CALL"
+    }
+   ],
+   "value": "0x0",
+   "type": "CALL"
+  },
+  "calls": {
+   "frames": [
+    {
+     "depth": 1,
+     "type": "CALL",
+     "to": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+     "gas": 900000,
+     "gas_used": 406812,
+     "input_bytes": 548,
+     "selector": "0xb438689f",
+     "value": 0
+    },
+    {
+     "depth": 2,
+     "type": "STATICCALL",
+     "to": "0xb20c66c4de72433f3ce747b58b86830c459ca911",
+     "gas": 854817,
+     "gas_used": 7891,
+     "input_bytes": 36,
+     "selector": "0x032bb443",
+     "value": 0
+    },
+    {
+     "depth": 3,
+     "type": "DELEGATECALL",
+     "to": "0x2573bac39ebe2901b4389cd468f2872cf7767faf",
+     "gas": 836591,
+     "gas_used": 2885,
+     "input_bytes": 36,
+     "selector": "0x032bb443",
+     "value": 0
+    },
+    {
+     "depth": 2,
+     "type": "CALL",
+     "to": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+     "gas": 843586,
+     "gas_used": 60769,
+     "input_bytes": 100,
+     "selector": "0x45a11cec",
+     "value": 0
+    },
+    {
+     "depth": 3,
+     "type": "DELEGATECALL",
+     "to": "0x84b0c75c1f6211450fec7289c32d717adadd702a",
+     "gas": 825527,
+     "gas_used": 55775,
+     "input_bytes": 100,
+     "selector": "0x45a11cec",
+     "value": 0
+    },
+    {
+     "depth": 4,
+     "type": "CALL",
+     "to": "0x5f6c97c6ad7bdd0ae7e0dd4ca33a4ed3fdabd4d7",
+     "gas": 804161,
+     "gas_used": 12010,
+     "input_bytes": 36,
+     "selector": "0x2efbf384",
+     "value": 0
+    },
+    {
+     "depth": 5,
+     "type": "DELEGATECALL",
+     "to": "0xf4b067dd14e95bab89be928c07cb22e3c94e0daa",
+     "gas": 786727,
+     "gas_used": 7022,
+     "input_bytes": 36,
+     "selector": "0x2efbf384",
+     "value": 0
+    },
+    {
+     "depth": 4,
+     "type": "CALL",
+     "to": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+     "gas": 783875,
+     "gas_used": 24924,
+     "input_bytes": 36,
+     "selector": "0x338610af",
+     "value": 0
+    },
+    {
+     "depth": 5,
+     "type": "DELEGATECALL",
+     "to": "0x9c97be37840f0e754bb7adb1b16fd0954a2ba248",
+     "gas": 766758,
+     "gas_used": 19939,
+     "input_bytes": 36,
+     "selector": "0x338610af",
+     "value": 0
+    },
+    {
+     "depth": 6,
+     "type": "STATICCALL",
+     "to": "0x5efda50f22d34f262c29268506c5fa42cb56a1ce",
+     "gas": 751659,
+     "gas_used": 5517,
+     "input_bytes": 4,
+     "selector": "0x9daafec7",
+     "value": 0
+    },
+    {
+     "depth": 7,
+     "type": "DELEGATECALL",
+     "to": "0xbf46f2222c0712caf2f13b8590732dbd964ce395",
+     "gas": 735006,
+     "gas_used": 489,
+     "input_bytes": 4,
+     "selector": "0x9daafec7",
+     "value": 0
+    },
+    {
+     "depth": 6,
+     "type": "STATICCALL",
+     "to": "0x77777feddddffc19ff86db637967013e6c6a116c",
+     "gas": 743172,
+     "gas_used": 2678,
+     "input_bytes": 36,
+     "selector": "0x70a08231",
+     "value": 0
+    },
+    {
+     "depth": 2,
+     "type": "CALL",
+     "to": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+     "gas": 780533,
+     "gas_used": 299672,
+     "input_bytes": 516,
+     "selector": "0x21a0adb6",
+     "value": 0
+    },
+    {
+     "depth": 3,
+     "type": "CALL",
+     "to": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+     "gas": 748661,
+     "gas_used": 240666,
+     "input_bytes": 516,
+     "selector": "0x695ef6f9",
+     "value": 0
+    },
+    {
+     "depth": 4,
+     "type": "STATICCALL",
+     "to": "0x0000000000000000000000000000000000000006",
+     "gas": 728530,
+     "gas_used": 150,
+     "input_bytes": 192,
+     "selector": "0x00000000",
+     "value": 0
+    },
+    {
+     "depth": 4,
+     "type": "STATICCALL",
+     "to": "0x0000000000000000000000000000000000000007",
+     "gas": 727717,
+     "gas_used": 6000,
+     "input_bytes": 128,
+     "selector": "0x1c7b2adf",
+     "value": 0
+    },
+    {
+     "depth": 4,
+     "type": "STATICCALL",
+     "to": "0x0000000000000000000000000000000000000006",
+     "gas": 721316,
+     "gas_used": 150,
+     "input_bytes": 192,
+     "selector": "0x23df1bc9",
+     "value": 0
+    },
+    {
+     "depth": 4,
+     "type": "STATICCALL",
+     "to": "0x0000000000000000000000000000000000000007",
+     "gas": 720490,
+     "gas_used": 6000,
+     "input_bytes": 128,
+     "selector": "0x1cecfe92",
+     "value": 0
+    },
+    {
+     "depth": 4,
+     "type": "STATICCALL",
+     "to": "0x0000000000000000000000000000000000000006",
+     "gas": 714088,
+     "gas_used": 150,
+     "input_bytes": 192,
+     "selector": "0x1f85fdd5",
+     "value": 0
+    },
+    {
+     "depth": 4,
+     "type": "STATICCALL",
+     "to": "0x0000000000000000000000000000000000000007",
+     "gas": 713262,
+     "gas_used": 6000,
+     "input_bytes": 128,
+     "selector": "0x1584616a",
+     "value": 0
+    },
+    {
+     "depth": 4,
+     "type": "STATICCALL",
+     "to": "0x0000000000000000000000000000000000000006",
+     "gas": 706860,
+     "gas_used": 150,
+     "input_bytes": 192,
+     "selector": "0x063c6894",
+     "value": 0
+    },
+    {
+     "depth": 4,
+     "type": "STATICCALL",
+     "to": "0x0000000000000000000000000000000000000007",
+     "gas": 706034,
+     "gas_used": 6000,
+     "input_bytes": 128,
+     "selector": "0x12fbb5bf",
+     "value": 0
+    },
+    {
+     "depth": 4,
+     "type": "STATICCALL",
+     "to": "0x0000000000000000000000000000000000000006",
+     "gas": 699630,
+     "gas_used": 150,
+     "input_bytes": 192,
+     "selector": "0x25df0254",
+     "value": 0
+    },
+    {
+     "depth": 4,
+     "type": "STATICCALL",
+     "to": "0x0000000000000000000000000000000000000007",
+     "gas": 698804,
+     "gas_used": 6000,
+     "input_bytes": 128,
+     "selector": "0x0adb5137",
+     "value": 0
+    },
+    {
+     "depth": 4,
+     "type": "STATICCALL",
+     "to": "0x0000000000000000000000000000000000000006",
+     "gas": 692401,
+     "gas_used": 150,
+     "input_bytes": 192,
+     "selector": "0x12ec0a67",
+     "value": 0
+    },
+    {
+     "depth": 4,
+     "type": "STATICCALL",
+     "to": "0x0000000000000000000000000000000000000007",
+     "gas": 691574,
+     "gas_used": 6000,
+     "input_bytes": 128,
+     "selector": "0x21e7c9bf",
+     "value": 0
+    },
+    {
+     "depth": 4,
+     "type": "STATICCALL",
+     "to": "0x0000000000000000000000000000000000000006",
+     "gas": 685171,
+     "gas_used": 150,
+     "input_bytes": 192,
+     "selector": "0x1ab67027",
+     "value": 0
+    },
+    {
+     "depth": 4,
+     "type": "STATICCALL",
+     "to": "0x0000000000000000000000000000000000000008",
+     "gas": 678406,
+     "gas_used": 181000,
+     "input_bytes": 768,
+     "selector": "0x22a2c406",
+     "value": 0
+    },
+    {
+     "depth": 3,
+     "type": "CALL",
+     "to": "0xb5eba8cf74975dd7c2973471f10e5b29a6da69a5",
+     "gas": 482443,
+     "gas_used": 0,
+     "input_bytes": 0,
+     "selector": "0x",
+     "value": 994718786194200000
+    },
+    {
+     "depth": 3,
+     "type": "CALL",
+     "to": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+     "gas": 475605,
+     "gas_used": 0,
+     "input_bytes": 0,
+     "selector": "0x",
+     "value": 5281213805800000
+    }
+   ],
+   "verifier": {
+    "frame_to": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+    "frame_type": "CALL",
+    "frame_depth": 3,
+    "frame_gas_used": 240666,
+    "frame_selector": "0x695ef6f9",
+    "frame_input_bytes": 516,
+    "precompile_calls": [
+     [
+      "ecAdd",
+      150
+     ],
+     [
+      "ecMul",
+      6000
+     ],
+     [
+      "ecAdd",
+      150
+     ],
+     [
+      "ecMul",
+      6000
+     ],
+     [
+      "ecAdd",
+      150
+     ],
+     [
+      "ecMul",
+      6000
+     ],
+     [
+      "ecAdd",
+      150
+     ],
+     [
+      "ecMul",
+      6000
+     ],
+     [
+      "ecAdd",
+      150
+     ],
+     [
+      "ecMul",
+      6000
+     ],
+     [
+      "ecAdd",
+      150
+     ],
+     [
+      "ecMul",
+      6000
+     ],
+     [
+      "ecAdd",
+      150
+     ],
+     [
+      "ecPairing",
+      181000
+     ]
+    ],
+    "precompile_gas": 218050,
+    "ec_mul_calls": 6,
+    "ec_add_calls": 7,
+    "pairing_input_bytes": 768,
+    "pairs": 4
+   },
+   "errors": []
+  },
+  "state_diff": {
+   "slots_zero_to_nonzero": [
+    [
+     "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+     "0x29f3e66208a4f4ef1487ce0d291cf5a21b1b13c3070ac93116657d6b46e0225c"
+    ]
+   ],
+   "slots_nonzero_to_zero": [],
+   "accounts_absent_before": [],
+   "storage_pre": {
+    "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936": {
+     "0x0000000000000000000000000000000000000000000000000000000000000068": "0x000000000000000000000000000000000000000000000000000000000002ff6b"
+    },
+    "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2": {
+     "0x710f570bd011b26c1a69d4014ae9b8e08611652a4fa96c5336c52a5f365b42d9": "0x00000000000000000000000000000000000000000000021623559bd1b5ed135d"
+    },
+    "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29": {
+     "0x0000000000000000000000000000000000000000000000000000000000000001": "0x0000000000000000000000000000000000000000000aeb5dfe6c614e43d8f9f0"
+    }
+   },
+   "storage_post": {
+    "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936": {
+     "0x0000000000000000000000000000000000000000000000000000000000000068": "0x000000000000000000000000000000000000000000000000000000000002ff6c",
+     "0x29f3e66208a4f4ef1487ce0d291cf5a21b1b13c3070ac93116657d6b46e0225c": "0x0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2": {
+     "0x710f570bd011b26c1a69d4014ae9b8e08611652a4fa96c5336c52a5f365b42d9": "0x000000000000000000000000000000000000000000000216112f568e34427eb8"
+    },
+    "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29": {
+     "0x0000000000000000000000000000000000000000000000000000000000000001": "0x0000000000000000000000000000000000000000000aeb5e447ff8bbd31b2bcf"
+    }
+   }
+  },
+  "trace_source": "https://eth.drpc.org"
+ },
+ "replays": {
+  "control_original_limit": {
+   "hardfork_flag": "osaka",
+   "hardfork_reported": "Osaka",
+   "fork_block": 26629940,
+   "gas_limit": 900000,
+   "fork_urls": [
+    "https://gateway.tenderly.co/public/mainnet",
+    "https://eth-mainnet.public.blastapi.io"
+   ],
+   "client": "anvil/v1.10.1",
+   "sender_balance_topped_up": false,
+   "receipt": {
+    "type": "0x2",
+    "status": "0x1",
+    "cumulativeGasUsed": "0x6351c",
+    "logs": [
+     {
+      "address": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+      "topics": [
+       "0x659f33fc6677bebf3a9bf3101092792e31f35766d0358e54577bdd91a655f6a0"
+      ],
+      "data": "0x000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef0000000000000000000000000000000000000000000000001226454381aa94a5",
+      "blockHash": "0x4f90da7e9e480561464025dfa6061be5c6c445544621f6a4216a707a9d97a548",
+      "blockNumber": "0x1965735",
+      "blockTimestamp": "0x6b2023d7",
+      "transactionHash": "0xf25350a359d5ab32884cb4336253c6cdcdd3d1a5824f5d8e1478f14ed1c6fc1b",
+      "transactionIndex": "0x0",
+      "logIndex": "0x0",
+      "removed": false
+     },
+     {
+      "address": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "topics": [
+       "0xe9e508bad6d4c3227e881ca19068f099da81b5164dd6d62b2eaf1e8bc6c34931",
+       "0x000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef"
+      ],
+      "data": "0x000000000000000000000000b5eba8cf74975dd7c2973471f10e5b29a6da69a520eccacadcc9d234f9d2aa58f0626ae09faa12ba654c0e8821f7336cf464964a0000000000000000000000000000000000000000000000000012c33c68e0aa40",
+      "blockHash": "0x4f90da7e9e480561464025dfa6061be5c6c445544621f6a4216a707a9d97a548",
+      "blockNumber": "0x1965735",
+      "blockTimestamp": "0x6b2023d7",
+      "transactionHash": "0xf25350a359d5ab32884cb4336253c6cdcdd3d1a5824f5d8e1478f14ed1c6fc1b",
+      "transactionIndex": "0x0",
+      "logIndex": "0x1",
+      "removed": false
+     }
+    ],
+    "transactionHash": "0xf25350a359d5ab32884cb4336253c6cdcdd3d1a5824f5d8e1478f14ed1c6fc1b",
+    "transactionIndex": "0x0",
+    "blockHash": "0x4f90da7e9e480561464025dfa6061be5c6c445544621f6a4216a707a9d97a548",
+    "blockNumber": "0x1965735",
+    "gasUsed": "0x6351c",
+    "effectiveGasPrice": "0x115010d4",
+    "from": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+    "to": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+    "contractAddress": null,
+    "blockTimestamp": 1797268439
+   },
+   "receipt_keys": [
+    "blockHash",
+    "blockNumber",
+    "blockTimestamp",
+    "contractAddress",
+    "cumulativeGasUsed",
+    "effectiveGasPrice",
+    "from",
+    "gasUsed",
+    "logs",
+    "logsBloom",
+    "status",
+    "to",
+    "transactionHash",
+    "transactionIndex",
+    "type"
+   ],
+   "block": {
+    "number": "0x1965735",
+    "timestamp": "0x6b2023d7",
+    "baseFeePerGas": "0x10b77a54",
+    "miner": "0x4838b106fce9647bdf1e7877bf73ce8b0bad5f97",
+    "gasUsed": "0x6351c",
+    "gasLimit": "0x3938700"
+   },
+   "block_tx_count": 1,
+   "gas_used": 406812,
+   "status": "0x1",
+   "logs": {
+    "count": 2,
+    "data_bytes": 160,
+    "topics": 3,
+    "per_log": [
+     [
+      "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+      1,
+      64
+     ],
+     [
+      "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      2,
+      96
+     ]
+    ]
+   },
+   "call_trace": {
+    "from": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+    "gas": "0xdbba0",
+    "gasUsed": "0x6351c",
+    "to": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+    "input": "0xb438689f00000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c293600000000000000000000000000000000000000000000000000000000000001000a3d213dffe898d9419083bfcb98bcbe839e638a1fe73b56dd7e2c73a8ebfd0220eccacadcc9d234f9d2aa58f0626ae09faa12ba654c0e8821f7336cf464964a000000000000000000000000b5eba8cf74975dd7c2973471f10e5b29a6da69a5000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef0000000000000000000000000000000000000000000000000012c33c68e0aa400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010022a2c406f9a5bd4d87afebcc024bc1603221ef0cf625440ac99e4c689746e98b2108062d7891e9e7e1280703caeb514ceb14ea1698d4aa7c53adf296515673942ece42531b412ac86c9e186e4f63ffdd496ba4bc2aa0b31ebe86431a5fe44ec10c53e620302713d80a9a37dc3096e363340b55d2f9265011e69a20e3d41f0df3256d44337e4038b6c3498c9388220f2fd0510e522d5965f95dc43774ef14dcb42c28fb377abdf9dd20ba5edb759ca7c68898663dda21208b3a04684e0444ffec0b1ae3a0582a6379700fdfc1d0a2e1cf6a3691f406b26fc7d4a77c7972e2ece901bc4f195116026f71b3cd7cf08ead76a110d45256161b09d50b72fda6fb603e",
+    "calls": [
+     {
+      "from": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+      "gas": "0xd0b21",
+      "gasUsed": "0x1ed3",
+      "to": "0xb20c66c4de72433f3ce747b58b86830c459ca911",
+      "input": "0x032bb44300000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "output": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e",
+      "calls": [
+       {
+        "from": "0xb20c66c4de72433f3ce747b58b86830c459ca911",
+        "gas": "0xcc3ef",
+        "gasUsed": "0xb45",
+        "to": "0x2573bac39ebe2901b4389cd468f2872cf7767faf",
+        "input": "0x032bb44300000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+        "output": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e",
+        "value": "0x0",
+        "type": "DELEGATECALL"
+       }
+      ],
+      "type": "STATICCALL"
+     },
+     {
+      "from": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+      "gas": "0xcdf42",
+      "gasUsed": "0xed61",
+      "to": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+      "input": "0x45a11cec000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef00000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "calls": [
+       {
+        "from": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+        "gas": "0xc98b7",
+        "gasUsed": "0xd9df",
+        "to": "0x84b0c75c1f6211450fec7289c32d717adadd702a",
+        "input": "0x45a11cec000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef00000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+        "calls": [
+         {
+          "from": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+          "gas": "0xc4541",
+          "gasUsed": "0x2eea",
+          "to": "0x5f6c97c6ad7bdd0ae7e0dd4ca33a4ed3fdabd4d7",
+          "input": "0x2efbf38400000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+          "output": "0x0000000000000000000000000000000000000000000000001226454381aa94a5",
+          "calls": [
+           {
+            "from": "0x5f6c97c6ad7bdd0ae7e0dd4ca33a4ed3fdabd4d7",
+            "gas": "0xc0127",
+            "gasUsed": "0x1b6e",
+            "to": "0xf4b067dd14e95bab89be928c07cb22e3c94e0daa",
+            "input": "0x2efbf38400000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+            "output": "0x0000000000000000000000000000000000000000000000001226454381aa94a5",
+            "value": "0x0",
+            "type": "DELEGATECALL"
+           }
+          ],
+          "value": "0x0",
+          "type": "CALL"
+         },
+         {
+          "from": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+          "gas": "0xbf603",
+          "gasUsed": "0x615c",
+          "to": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+          "input": "0x338610af0000000000000000000000000000000000000000000000001226454381aa94a5",
+          "calls": [
+           {
+            "from": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+            "gas": "0xbb326",
+            "gasUsed": "0x4de3",
+            "to": "0x9c97be37840f0e754bb7adb1b16fd0954a2ba248",
+            "input": "0x338610af0000000000000000000000000000000000000000000000001226454381aa94a5",
+            "calls": [
+             {
+              "from": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+              "gas": "0xb782b",
+              "gasUsed": "0x158d",
+              "to": "0x5efda50f22d34f262c29268506c5fa42cb56a1ce",
+              "input": "0x9daafec7",
+              "output": "0x0000000000000000000000002f50508a8a3d323b91336fa3ea6ae50e55f32185",
+              "calls": [
+               {
+                "from": "0x5efda50f22d34f262c29268506c5fa42cb56a1ce",
+                "gas": "0xb371e",
+                "gasUsed": "0x1e9",
+                "to": "0xbf46f2222c0712caf2f13b8590732dbd964ce395",
+                "input": "0x9daafec7",
+                "output": "0x0000000000000000000000002f50508a8a3d323b91336fa3ea6ae50e55f32185",
+                "value": "0x0",
+                "type": "DELEGATECALL"
+               }
+              ],
+              "type": "STATICCALL"
+             },
+             {
+              "from": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+              "gas": "0xb5704",
+              "gasUsed": "0xa76",
+              "to": "0x77777feddddffc19ff86db637967013e6c6a116c",
+              "input": "0x70a082310000000000000000000000002f50508a8a3d323b91336fa3ea6ae50e55f32185",
+              "output": "0x0000000000000000000000000000000000000000000224719e7f684265dac812",
+              "type": "STATICCALL"
+             }
+            ],
+            "value": "0x0",
+            "type": "DELEGATECALL"
+           }
+          ],
+          "value": "0x0",
+          "type": "CALL"
+         }
+        ],
+        "value": "0x0",
+        "type": "DELEGATECALL"
+       }
+      ],
+      "value": "0x0",
+      "type": "CALL"
+     },
+     {
+      "from": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+      "gas": "0xbe8f5",
+      "gasUsed": "0x49298",
+      "to": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "input": "0x21a0adb600000000000000000000000000000000000000000000000000000000000000e00a3d213dffe898d9419083bfcb98bcbe839e638a1fe73b56dd7e2c73a8ebfd0220eccacadcc9d234f9d2aa58f0626ae09faa12ba654c0e8821f7336cf464964a000000000000000000000000b5eba8cf74975dd7c2973471f10e5b29a6da69a5000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef0000000000000000000000000000000000000000000000000012c33c68e0aa400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010022a2c406f9a5bd4d87afebcc024bc1603221ef0cf625440ac99e4c689746e98b2108062d7891e9e7e1280703caeb514ceb14ea1698d4aa7c53adf296515673942ece42531b412ac86c9e186e4f63ffdd496ba4bc2aa0b31ebe86431a5fe44ec10c53e620302713d80a9a37dc3096e363340b55d2f9265011e69a20e3d41f0df3256d44337e4038b6c3498c9388220f2fd0510e522d5965f95dc43774ef14dcb42c28fb377abdf9dd20ba5edb759ca7c68898663dda21208b3a04684e0444ffec0b1ae3a0582a6379700fdfc1d0a2e1cf6a3691f406b26fc7d4a77c7972e2ece901bc4f195116026f71b3cd7cf08ead76a110d45256161b09d50b72fda6fb603e",
+      "calls": [
+       {
+        "from": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+        "gas": "0xb6c75",
+        "gasUsed": "0x3ac1a",
+        "to": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+        "input": "0x695ef6f900000000000000000000000000000000000000000000000000000000000000e00a3d213dffe898d9419083bfcb98bcbe839e638a1fe73b56dd7e2c73a8ebfd0220eccacadcc9d234f9d2aa58f0626ae09faa12ba654c0e8821f7336cf464964a000000000000000000000000b5eba8cf74975dd7c2973471f10e5b29a6da69a5000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef0000000000000000000000000000000000000000000000000012c33c68e0aa400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010022a2c406f9a5bd4d87afebcc024bc1603221ef0cf625440ac99e4c689746e98b2108062d7891e9e7e1280703caeb514ceb14ea1698d4aa7c53adf296515673942ece42531b412ac86c9e186e4f63ffdd496ba4bc2aa0b31ebe86431a5fe44ec10c53e620302713d80a9a37dc3096e363340b55d2f9265011e69a20e3d41f0df3256d44337e4038b6c3498c9388220f2fd0510e522d5965f95dc43774ef14dcb42c28fb377abdf9dd20ba5edb759ca7c68898663dda21208b3a04684e0444ffec0b1ae3a0582a6379700fdfc1d0a2e1cf6a3691f406b26fc7d4a77c7972e2ece901bc4f195116026f71b3cd7cf08ead76a110d45256161b09d50b72fda6fb603e",
+        "output": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "calls": [
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0xb1dd2",
+          "gasUsed": "0x96",
+          "to": "0x0000000000000000000000000000000000000006",
+          "input": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000023df1bc9165e9c1c9b2bc036d8ebdd10e7aeae7e5e8019fde68aec7c818bb23e0b6c92080d37c5fb2ddf30892a33665e5478432ef3f71ac8768ecbbe62c7789200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x23df1bc9165e9c1c9b2bc036d8ebdd10e7aeae7e5e8019fde68aec7c818bb23e0b6c92080d37c5fb2ddf30892a33665e5478432ef3f71ac8768ecbbe62c77892",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0xb1aa5",
+          "gasUsed": "0x1770",
+          "to": "0x0000000000000000000000000000000000000007",
+          "input": "0x1c7b2adf45e046caea000956b2ecb2d8617e710d2a7bb201a95ea276f92307b42b15f07536f45948cf4abe6596637d902ffabb18c8c2f5c151544c294ce4a6720a3d213dffe898d9419083bfcb98bcbe839e638a1fe73b56dd7e2c73a8ebfd020000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x0ac150bdaec9090d5cfae204c7814599b411e1fa472f3be97f6de759186a5cb41ff96bc0b686b86ea9db6d7d176da6c148ead040daf4b8054f1560dd5ac7db0b",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0xb01a4",
+          "gasUsed": "0x96",
+          "to": "0x0000000000000000000000000000000000000006",
+          "input": "0x23df1bc9165e9c1c9b2bc036d8ebdd10e7aeae7e5e8019fde68aec7c818bb23e0b6c92080d37c5fb2ddf30892a33665e5478432ef3f71ac8768ecbbe62c778920ac150bdaec9090d5cfae204c7814599b411e1fa472f3be97f6de759186a5cb41ff96bc0b686b86ea9db6d7d176da6c148ead040daf4b8054f1560dd5ac7db0b00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x1f85fdd5da45be8a364400d1893c819ac26155bbc65528e429d807180347b1502e2fc657b13cce28d0c9f5acf33e34b73f87783cd9287a67e6ee4c1e0c97892e",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0xafe6a",
+          "gasUsed": "0x1770",
+          "to": "0x0000000000000000000000000000000000000007",
+          "input": "0x1cecfe92882a8c835a47bf01bfa655cf628cbba7f81cf4042179fd13edcd6a390154bfbb2cb786ca247d4b69183d1751f267bbc7656be8d0f0e7a5a47e2c110120eccacadcc9d234f9d2aa58f0626ae09faa12ba654c0e8821f7336cf464964a0000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x1fd4cb2f888e36385b5454c03aefd6b74bfe4bcc38638a264445e8d8a81d440208b18344e9f8c66373baae8b2f78c1fbeb1883f2ec691c52631269814f53c4cf",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0xae568",
+          "gasUsed": "0x96",
+          "to": "0x0000000000000000000000000000000000000006",
+          "input": "0x1f85fdd5da45be8a364400d1893c819ac26155bbc65528e429d807180347b1502e2fc657b13cce28d0c9f5acf33e34b73f87783cd9287a67e6ee4c1e0c97892e1fd4cb2f888e36385b5454c03aefd6b74bfe4bcc38638a264445e8d8a81d440208b18344e9f8c66373baae8b2f78c1fbeb1883f2ec691c52631269814f53c4cf00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x063c68946acb2efdd6ecd58059fd6734ea0d7ab8bc904e91806ee930d5c84cfc1255e4e85570747acd618555a5dc3a81b93c5030ad4e9b5b5869186b593198bc",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0xae22e",
+          "gasUsed": "0x1770",
+          "to": "0x0000000000000000000000000000000000000007",
+          "input": "0x1584616a7423efcc72f69ea84fa0b2bc01433677297f4e8351bebfc15bcd0cda0623755b1488526daa9fecf0e11b110dd6df12c461579d792e1db65af523c8be000000000000000000000000b5eba8cf74975dd7c2973471f10e5b29a6da69a50000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x04a7e4fd0d39d9f23f749e6501ac5cc7c489ef5dfe4a5f442009571fd066007b0359d449d9c9d8745fd2d0cf83b66a22f18d9dd427ab6b205678b7e72643b87d",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0xac92c",
+          "gasUsed": "0x96",
+          "to": "0x0000000000000000000000000000000000000006",
+          "input": "0x063c68946acb2efdd6ecd58059fd6734ea0d7ab8bc904e91806ee930d5c84cfc1255e4e85570747acd618555a5dc3a81b93c5030ad4e9b5b5869186b593198bc04a7e4fd0d39d9f23f749e6501ac5cc7c489ef5dfe4a5f442009571fd066007b0359d449d9c9d8745fd2d0cf83b66a22f18d9dd427ab6b205678b7e72643b87d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x25df0254b6724439970effbb8e2d6f2176315639050266b95350481525b3ac9e024085dd525b0aaf87d75916da3034bb475ad0dcca23af97d5e30f7c3062f89e",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0xac5f2",
+          "gasUsed": "0x1770",
+          "to": "0x0000000000000000000000000000000000000007",
+          "input": "0x12fbb5bfca9d61357ba2d641604cf4852e21ef54faa180fe539c18994dc1da5a2f09dd9972a1af5f7bcfccf3d7ab600c9d898ea6d6933150ba0ae228ece17e5f000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef0000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x17c90aded190e3509ac3247475fae93f312f2e3867d92e9ea5833bb44111af0a05bd5c632f477bd794353d12bb43d0e46f1cea4fea3a2400d31a4eb17bc8bd55",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0xaacee",
+          "gasUsed": "0x96",
+          "to": "0x0000000000000000000000000000000000000006",
+          "input": "0x25df0254b6724439970effbb8e2d6f2176315639050266b95350481525b3ac9e024085dd525b0aaf87d75916da3034bb475ad0dcca23af97d5e30f7c3062f89e17c90aded190e3509ac3247475fae93f312f2e3867d92e9ea5833bb44111af0a05bd5c632f477bd794353d12bb43d0e46f1cea4fea3a2400d31a4eb17bc8bd5500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x12ec0a67624f1215fd883a3a5fcca8c0785353e9cf56fe6d75e206963501605303d9e14a786059615df95c691c388165e8d834954b589dbbef279125a33a3cfd",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0xaa9b4",
+          "gasUsed": "0x1770",
+          "to": "0x0000000000000000000000000000000000000007",
+          "input": "0x0adb513796fdf2103022c64151ce05f7c7a6d9200e8d819fa59e654fc4bfe83c2d64f72ef4eddf9ca032058ed2bf691758387e913a77cf99d6a3cfb37c8ba7ee0000000000000000000000000000000000000000000000000012c33c68e0aa400000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x1a2a828dcccf583c22d64d76fb614e7f7c8e07f81a40e06c29ac3b83f697659819472951a6a2a8aa949b6bb506a1adff999e31409a032ad054f1b15d85889623",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0xa90b1",
+          "gasUsed": "0x96",
+          "to": "0x0000000000000000000000000000000000000006",
+          "input": "0x12ec0a67624f1215fd883a3a5fcca8c0785353e9cf56fe6d75e206963501605303d9e14a786059615df95c691c388165e8d834954b589dbbef279125a33a3cfd1a2a828dcccf583c22d64d76fb614e7f7c8e07f81a40e06c29ac3b83f697659819472951a6a2a8aa949b6bb506a1adff999e31409a032ad054f1b15d8588962300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x1ab67027d523194796a572e4bf959633737afe6d10d9e0e53fc3912348223491259697679259fad6deb1ba3e2238eda6efc2a882a01043be89ac2f4f2dbe83bb",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0xa8d76",
+          "gasUsed": "0x1770",
+          "to": "0x0000000000000000000000000000000000000007",
+          "input": "0x21e7c9bffda74bfd2c4393b6803d775545de6fa89145f4a23476241d9881b6610bbe41e52237ac13eb7b01f3cb999b7394d08734e71b1c3ada62713e17eb560c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0xa7473",
+          "gasUsed": "0x96",
+          "to": "0x0000000000000000000000000000000000000006",
+          "input": "0x1ab67027d523194796a572e4bf959633737afe6d10d9e0e53fc3912348223491259697679259fad6deb1ba3e2238eda6efc2a882a01043be89ac2f4f2dbe83bb0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x1ab67027d523194796a572e4bf959633737afe6d10d9e0e53fc3912348223491259697679259fad6deb1ba3e2238eda6efc2a882a01043be89ac2f4f2dbe83bb",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0xa5a06",
+          "gasUsed": "0x2c308",
+          "to": "0x0000000000000000000000000000000000000008",
+          "input": "0x22a2c406f9a5bd4d87afebcc024bc1603221ef0cf625440ac99e4c689746e98b0f5c4845689fb641d7283eb2b6960710ac6c807acf9d2010e8729980872689b32ece42531b412ac86c9e186e4f63ffdd496ba4bc2aa0b31ebe86431a5fe44ec10c53e620302713d80a9a37dc3096e363340b55d2f9265011e69a20e3d41f0df3256d44337e4038b6c3498c9388220f2fd0510e522d5965f95dc43774ef14dcb42c28fb377abdf9dd20ba5edb759ca7c68898663dda21208b3a04684e0444ffec2dbfc3ec62a3eee5a3b4b464bcf1f8527bbca12adea0f1f12033cd4f61b0e09119e55bd0b72c126da18665039556776642ff82e2f347f24fcea2475f4db087df1ae724ab134e5a7c6bd8a116fa5505b259522c0f164a5e8126e3ec7d34465f6e009f1bcdc853f8e3531756bb625b0d1dc014f4ab57c3f79f4f4e2e7ef7e0ead623a8ca5760457e726365b92fd0ceb486665797cd68c35dcffd8e4ae8066691e913ec7182c9fd68331a10f8be0fe885d730de5c7f89aa7d0b7bafaa009bbc9e3e1ab67027d523194796a572e4bf959633737afe6d10d9e0e53fc3912348223491259697679259fad6deb1ba3e2238eda6efc2a882a01043be89ac2f4f2dbe83bb198e9393920d483a7260bfb731fb5d25f1aa493335a9e71297e485b7aef312c21800deef121f1e76426a00665e5c4479674322d4f75edadd46debd5cd992f6ed090689d0585ff075ec9e99ad690c3395bc4b313370b38ef355acdadcd122975b12c85ea5db8c6deb4aab71808dcb408fe3d1e7690c43d37b4ce6cc0166fa7daa0b1ae3a0582a6379700fdfc1d0a2e1cf6a3691f406b26fc7d4a77c7972e2ece901bc4f195116026f71b3cd7cf08ead76a110d45256161b09d50b72fda6fb603e2f0c63d0c53b3dfbca27b6b43ae7fbf55a38d78a21470996485b03128accc20800556502356e37ed150db2e36531b0f275fd6835c0fc1945922e270b48c48a8602644c27b5dbd793592a70b735e22c798a5e309fa17a992a7dc2a050e01b298f194776b6a53439d7336f389d2a8f6651e40885f5ca2538b0dc9cb534fb23f7fa",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "type": "STATICCALL"
+         }
+        ],
+        "value": "0x0",
+        "type": "CALL"
+       },
+       {
+        "from": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+        "gas": "0x75c8b",
+        "gasUsed": "0x0",
+        "to": "0xb5eba8cf74975dd7c2973471f10e5b29a6da69a5",
+        "input": "0x",
+        "value": "0xdcdf3773e8355c0",
+        "type": "CALL"
+       },
+       {
+        "from": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+        "gas": "0x741d5",
+        "gasUsed": "0x0",
+        "to": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+        "input": "0x",
+        "value": "0x12c33c68e0aa40",
+        "type": "CALL"
+       }
+      ],
+      "value": "0x0",
+      "type": "CALL"
+     }
+    ],
+    "value": "0x0",
+    "type": "CALL"
+   },
+   "calls": {
+    "frames": [
+     {
+      "depth": 1,
+      "type": "CALL",
+      "to": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+      "gas": 900000,
+      "gas_used": 406812,
+      "input_bytes": 548,
+      "selector": "0xb438689f",
+      "value": 0
+     },
+     {
+      "depth": 2,
+      "type": "STATICCALL",
+      "to": "0xb20c66c4de72433f3ce747b58b86830c459ca911",
+      "gas": 854817,
+      "gas_used": 7891,
+      "input_bytes": 36,
+      "selector": "0x032bb443",
+      "value": 0
+     },
+     {
+      "depth": 3,
+      "type": "DELEGATECALL",
+      "to": "0x2573bac39ebe2901b4389cd468f2872cf7767faf",
+      "gas": 836591,
+      "gas_used": 2885,
+      "input_bytes": 36,
+      "selector": "0x032bb443",
+      "value": 0
+     },
+     {
+      "depth": 2,
+      "type": "CALL",
+      "to": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+      "gas": 843586,
+      "gas_used": 60769,
+      "input_bytes": 100,
+      "selector": "0x45a11cec",
+      "value": 0
+     },
+     {
+      "depth": 3,
+      "type": "DELEGATECALL",
+      "to": "0x84b0c75c1f6211450fec7289c32d717adadd702a",
+      "gas": 825527,
+      "gas_used": 55775,
+      "input_bytes": 100,
+      "selector": "0x45a11cec",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "CALL",
+      "to": "0x5f6c97c6ad7bdd0ae7e0dd4ca33a4ed3fdabd4d7",
+      "gas": 804161,
+      "gas_used": 12010,
+      "input_bytes": 36,
+      "selector": "0x2efbf384",
+      "value": 0
+     },
+     {
+      "depth": 5,
+      "type": "DELEGATECALL",
+      "to": "0xf4b067dd14e95bab89be928c07cb22e3c94e0daa",
+      "gas": 786727,
+      "gas_used": 7022,
+      "input_bytes": 36,
+      "selector": "0x2efbf384",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "CALL",
+      "to": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+      "gas": 783875,
+      "gas_used": 24924,
+      "input_bytes": 36,
+      "selector": "0x338610af",
+      "value": 0
+     },
+     {
+      "depth": 5,
+      "type": "DELEGATECALL",
+      "to": "0x9c97be37840f0e754bb7adb1b16fd0954a2ba248",
+      "gas": 766758,
+      "gas_used": 19939,
+      "input_bytes": 36,
+      "selector": "0x338610af",
+      "value": 0
+     },
+     {
+      "depth": 6,
+      "type": "STATICCALL",
+      "to": "0x5efda50f22d34f262c29268506c5fa42cb56a1ce",
+      "gas": 751659,
+      "gas_used": 5517,
+      "input_bytes": 4,
+      "selector": "0x9daafec7",
+      "value": 0
+     },
+     {
+      "depth": 7,
+      "type": "DELEGATECALL",
+      "to": "0xbf46f2222c0712caf2f13b8590732dbd964ce395",
+      "gas": 735006,
+      "gas_used": 489,
+      "input_bytes": 4,
+      "selector": "0x9daafec7",
+      "value": 0
+     },
+     {
+      "depth": 6,
+      "type": "STATICCALL",
+      "to": "0x77777feddddffc19ff86db637967013e6c6a116c",
+      "gas": 743172,
+      "gas_used": 2678,
+      "input_bytes": 36,
+      "selector": "0x70a08231",
+      "value": 0
+     },
+     {
+      "depth": 2,
+      "type": "CALL",
+      "to": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "gas": 780533,
+      "gas_used": 299672,
+      "input_bytes": 516,
+      "selector": "0x21a0adb6",
+      "value": 0
+     },
+     {
+      "depth": 3,
+      "type": "CALL",
+      "to": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+      "gas": 748661,
+      "gas_used": 240666,
+      "input_bytes": 516,
+      "selector": "0x695ef6f9",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "gas": 728530,
+      "gas_used": 150,
+      "input_bytes": 192,
+      "selector": "0x00000000",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "gas": 727717,
+      "gas_used": 6000,
+      "input_bytes": 128,
+      "selector": "0x1c7b2adf",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "gas": 721316,
+      "gas_used": 150,
+      "input_bytes": 192,
+      "selector": "0x23df1bc9",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "gas": 720490,
+      "gas_used": 6000,
+      "input_bytes": 128,
+      "selector": "0x1cecfe92",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "gas": 714088,
+      "gas_used": 150,
+      "input_bytes": 192,
+      "selector": "0x1f85fdd5",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "gas": 713262,
+      "gas_used": 6000,
+      "input_bytes": 128,
+      "selector": "0x1584616a",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "gas": 706860,
+      "gas_used": 150,
+      "input_bytes": 192,
+      "selector": "0x063c6894",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "gas": 706034,
+      "gas_used": 6000,
+      "input_bytes": 128,
+      "selector": "0x12fbb5bf",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "gas": 699630,
+      "gas_used": 150,
+      "input_bytes": 192,
+      "selector": "0x25df0254",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "gas": 698804,
+      "gas_used": 6000,
+      "input_bytes": 128,
+      "selector": "0x0adb5137",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "gas": 692401,
+      "gas_used": 150,
+      "input_bytes": 192,
+      "selector": "0x12ec0a67",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "gas": 691574,
+      "gas_used": 6000,
+      "input_bytes": 128,
+      "selector": "0x21e7c9bf",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "gas": 685171,
+      "gas_used": 150,
+      "input_bytes": 192,
+      "selector": "0x1ab67027",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000008",
+      "gas": 678406,
+      "gas_used": 181000,
+      "input_bytes": 768,
+      "selector": "0x22a2c406",
+      "value": 0
+     },
+     {
+      "depth": 3,
+      "type": "CALL",
+      "to": "0xb5eba8cf74975dd7c2973471f10e5b29a6da69a5",
+      "gas": 482443,
+      "gas_used": 0,
+      "input_bytes": 0,
+      "selector": "0x",
+      "value": 994718786194200000
+     },
+     {
+      "depth": 3,
+      "type": "CALL",
+      "to": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+      "gas": 475605,
+      "gas_used": 0,
+      "input_bytes": 0,
+      "selector": "0x",
+      "value": 5281213805800000
+     }
+    ],
+    "verifier": {
+     "frame_to": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+     "frame_type": "CALL",
+     "frame_depth": 3,
+     "frame_gas_used": 240666,
+     "frame_selector": "0x695ef6f9",
+     "frame_input_bytes": 516,
+     "precompile_calls": [
+      [
+       "ecAdd",
+       150
+      ],
+      [
+       "ecMul",
+       6000
+      ],
+      [
+       "ecAdd",
+       150
+      ],
+      [
+       "ecMul",
+       6000
+      ],
+      [
+       "ecAdd",
+       150
+      ],
+      [
+       "ecMul",
+       6000
+      ],
+      [
+       "ecAdd",
+       150
+      ],
+      [
+       "ecMul",
+       6000
+      ],
+      [
+       "ecAdd",
+       150
+      ],
+      [
+       "ecMul",
+       6000
+      ],
+      [
+       "ecAdd",
+       150
+      ],
+      [
+       "ecMul",
+       6000
+      ],
+      [
+       "ecAdd",
+       150
+      ],
+      [
+       "ecPairing",
+       181000
+      ]
+     ],
+     "precompile_gas": 218050,
+     "ec_mul_calls": 6,
+     "ec_add_calls": 7,
+     "pairing_input_bytes": 768,
+     "pairs": 4
+    },
+    "errors": []
+   },
+   "struct_trace_gas": 406812,
+   "step_trace": {
+    "steps": 9878,
+    "gas_at_first_step": 872092,
+    "reservoir_values": [
+     0
+    ],
+    "depth_first": 1,
+    "sstores": [
+     {
+      "i": 1841,
+      "depth": 3,
+      "address": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+      "key": "0x710f570bd011b26c1a69d4014ae9b8e08611652a4fa96c5336c52a5f365b42d9",
+      "value": "0x216112f568e34427eb8",
+      "gas_cost": 2900,
+      "state_gas": 0
+     },
+     {
+      "i": 2766,
+      "depth": 5,
+      "address": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+      "key": "0x1",
+      "value": "0xaeb5e447ff8bbd31b2bcf",
+      "gas_cost": 2900,
+      "state_gas": 0
+     },
+     {
+      "i": 3244,
+      "depth": 2,
+      "address": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "key": "0x68",
+      "value": "0x2ff6c",
+      "gas_cost": 2900,
+      "state_gas": 0
+     },
+     {
+      "i": 9668,
+      "depth": 2,
+      "address": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "key": "0x29f3e66208a4f4ef1487ce0d291cf5a21b1b13c3070ac93116657d6b46e0225c",
+      "value": "0x1",
+      "gas_cost": 20000,
+      "state_gas": 0
+     }
+    ],
+    "state_gas_steps": [],
+    "calls": [
+     {
+      "i": 299,
+      "depth": 1,
+      "op": "STATICCALL",
+      "to": "0xb20c66c4de72433f3ce747b58b86830c459ca911",
+      "value": 0,
+      "entered": true,
+      "gas_before": 868494,
+      "gas_after": 860494,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 364,
+      "depth": 2,
+      "op": "DELEGATECALL",
+      "to": "0x2573bac39ebe2901b4389cd468f2872cf7767faf",
+      "value": 0,
+      "entered": true,
+      "gas_before": 852470,
+      "gas_after": 846985,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 849,
+      "depth": 1,
+      "op": "CALL",
+      "to": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+      "value": 0,
+      "entered": true,
+      "gas_before": 857076,
+      "gas_after": 796207,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 914,
+      "depth": 2,
+      "op": "DELEGATECALL",
+      "to": "0x84b0c75c1f6211450fec7289c32d717adadd702a",
+      "value": 0,
+      "entered": true,
+      "gas_before": 841230,
+      "gas_after": 782855,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 1393,
+      "depth": 3,
+      "op": "CALL",
+      "to": "0x5f6c97c6ad7bdd0ae7e0dd4ca33a4ed3fdabd4d7",
+      "value": 0,
+      "entered": true,
+      "gas_before": 817025,
+      "gas_after": 804915,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 1458,
+      "depth": 4,
+      "op": "DELEGATECALL",
+      "to": "0xf4b067dd14e95bab89be928c07cb22e3c94e0daa",
+      "value": 0,
+      "entered": true,
+      "gas_before": 801814,
+      "gas_after": 792192,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 1924,
+      "depth": 3,
+      "op": "CALL",
+      "to": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+      "value": 0,
+      "entered": true,
+      "gas_before": 796417,
+      "gas_after": 771393,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 1989,
+      "depth": 4,
+      "op": "DELEGATECALL",
+      "to": "0x9c97be37840f0e754bb7adb1b16fd0954a2ba248",
+      "value": 0,
+      "entered": true,
+      "gas_before": 781528,
+      "gas_after": 758989,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 2127,
+      "depth": 5,
+      "op": "STATICCALL",
+      "to": "0x5efda50f22d34f262c29268506c5fa42cb56a1ce",
+      "value": 0,
+      "entered": true,
+      "gas_before": 763690,
+      "gas_after": 758073,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 2201,
+      "depth": 6,
+      "op": "DELEGATECALL",
+      "to": "0xbf46f2222c0712caf2f13b8590732dbd964ce395",
+      "value": 0,
+      "entered": true,
+      "gas_before": 749272,
+      "gas_after": 746183,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 2478,
+      "depth": 5,
+      "op": "STATICCALL",
+      "to": "0x77777feddddffc19ff86db637967013e6c6a116c",
+      "value": 0,
+      "entered": true,
+      "gas_before": 755068,
+      "gas_after": 752290,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 3088,
+      "depth": 1,
+      "op": "CALL",
+      "to": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "value": 0,
+      "entered": true,
+      "gas_before": 793022,
+      "gas_after": 493250,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 3596,
+      "depth": 2,
+      "op": "CALL",
+      "to": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+      "value": 0,
+      "entered": true,
+      "gas_before": 760644,
+      "gas_after": 519878,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 5979,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "value": 0,
+      "entered": false,
+      "gas_before": 740201,
+      "gas_after": 739943,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 6146,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "value": 0,
+      "entered": false,
+      "gas_before": 739372,
+      "gas_after": 733268,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 6262,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "value": 0,
+      "entered": false,
+      "gas_before": 732873,
+      "gas_after": 732615,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 6432,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "value": 0,
+      "entered": false,
+      "gas_before": 732030,
+      "gas_after": 725926,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 6548,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "value": 0,
+      "entered": false,
+      "gas_before": 725530,
+      "gas_after": 725272,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 6718,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "value": 0,
+      "entered": false,
+      "gas_before": 724687,
+      "gas_after": 718583,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 6834,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "value": 0,
+      "entered": false,
+      "gas_before": 718187,
+      "gas_after": 717929,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 7004,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "value": 0,
+      "entered": false,
+      "gas_before": 717343,
+      "gas_after": 711240,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 7120,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "value": 0,
+      "entered": false,
+      "gas_before": 710843,
+      "gas_after": 710585,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 7290,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "value": 0,
+      "entered": false,
+      "gas_before": 710000,
+      "gas_after": 703896,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 7406,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "value": 0,
+      "entered": false,
+      "gas_before": 703499,
+      "gas_after": 703241,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 7576,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "value": 0,
+      "entered": false,
+      "gas_before": 702655,
+      "gas_after": 696551,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 7692,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "value": 0,
+      "entered": false,
+      "gas_before": 696154,
+      "gas_after": 695896,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 9563,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000008",
+      "value": 0,
+      "entered": false,
+      "gas_before": 689274,
+      "gas_after": 508174,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 9713,
+      "depth": 2,
+      "op": "CALL",
+      "to": "0xb5eba8cf74975dd7c2973471f10e5b29a6da69a5",
+      "value": 994718786194200000,
+      "entered": false,
+      "gas_before": 499364,
+      "gas_after": 490064,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 9761,
+      "depth": 2,
+      "op": "CALL",
+      "to": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+      "value": 5281213805800000,
+      "entered": false,
+      "gas_before": 489917,
+      "gas_after": 483117,
+      "state_gas_reported": 0
+     }
+    ],
+    "refund_counter_last": 0,
+    "gas_cost_by_op": {
+     "ADD": [
+      633,
+      1899
+     ],
+     "AND": [
+      103,
+      309
+     ],
+     "CALL": [
+      7,
+      4935464
+     ],
+     "CALLDATACOPY": [
+      9,
+      242
+     ],
+     "CALLDATALOAD": [
+      40,
+      120
+     ],
+     "CALLDATASIZE": [
+      32,
+      64
+     ],
+     "CALLER": [
+      4,
+      8
+     ],
+     "CALLVALUE": [
+      9,
+      18
+     ],
+     "CODECOPY": [
+      38,
+      1040
+     ],
+     "CODESIZE": [
+      38,
+      76
+     ],
+     "DELEGATECALL": [
+      5,
+      3963609
+     ],
+     "DIV": [
+      10,
+      50
+     ],
+     "DUP1": [
+      495,
+      1485
+     ],
+     "DUP10": [
+      7,
+      21
+     ],
+     "DUP11": [
+      18,
+      54
+     ],
+     "DUP12": [
+      1,
+      3
+     ],
+     "DUP13": [
+      3,
+      9
+     ],
+     "DUP14": [
+      13,
+      39
+     ],
+     "DUP16": [
+      1,
+      3
+     ],
+     "DUP2": [
+      575,
+      1725
+     ],
+     "DUP3": [
+      238,
+      714
+     ],
+     "DUP4": [
+      217,
+      651
+     ],
+     "DUP5": [
+      107,
+      321
+     ],
+     "DUP6": [
+      85,
+      255
+     ],
+     "DUP7": [
+      44,
+      132
+     ],
+     "DUP8": [
+      27,
+      81
+     ],
+     "DUP9": [
+      6,
+      18
+     ],
+     "EQ": [
+      56,
+      168
+     ],
+     "EXP": [
+      2,
+      70
+     ],
+     "EXTCODESIZE": [
+      8,
+      20800
+     ],
+     "GAS": [
+      29,
+      58
+     ],
+     "GT": [
+      41,
+      123
+     ],
+     "ISZERO": [
+      132,
+      396
+     ],
+     "JUMP": [
+      442,
+      3536
+     ],
+     "JUMPDEST": [
+      715,
+      715
+     ],
+     "JUMPI": [
+      346,
+      3460
+     ],
+     "KECCAK256": [
+      9,
+      378
+     ],
+     "LOG1": [
+      1,
+      1262
+     ],
+     "LOG2": [
+      1,
+      1893
+     ],
+     "LT": [
+      147,
+      441
+     ],
+     "MLOAD": [
+      359,
+      1077
+     ],
+     "MOD": [
+      1,
+      5
+     ],
+     "MSTORE": [
+      482,
+      2244
+     ],
+     "MUL": [
+      134,
+      670
+     ],
+     "NOT": [
+      7,
+      21
+     ],
+     "OR": [
+      3,
+      9
+     ],
+     "POP": [
+      626,
+      1252
+     ],
+     "PUSH1": [
+      1454,
+      4362
+     ],
+     "PUSH2": [
+      819,
+      2457
+     ],
+     "PUSH20": [
+      24,
+      72
+     ],
+     "PUSH3": [
+      4,
+      12
+     ],
+     "PUSH31": [
+      2,
+      6
+     ],
+     "PUSH32": [
+      62,
+      186
+     ],
+     "PUSH4": [
+      74,
+      222
+     ],
+     "PUSH5": [
+      2,
+      6
+     ],
+     "PUSH8": [
+      3,
+      9
+     ],
+     "RETURN": [
+      10,
+      0
+     ],
+     "RETURNDATACOPY": [
+      5,
+      42
+     ],
+     "RETURNDATASIZE": [
+      17,
+      34
+     ],
+     "SHL": [
+      40,
+      120
+     ],
+     "SHR": [
+      14,
+      42
+     ],
+     "SLOAD": [
+      23,
+      42300
+     ],
+     "SLT": [
+      11,
+      33
+     ],
+     "SSTORE": [
+      4,
+      28700
+     ],
+     "STATICCALL": [
+      17,
+      12235719
+     ],
+     "STOP": [
+      4,
+      0
+     ],
+     "SUB": [
+      99,
+      297
+     ],
+     "SWAP1": [
+      482,
+      1446
+     ],
+     "SWAP10": [
+      1,
+      3
+     ],
+     "SWAP13": [
+      1,
+      3
+     ],
+     "SWAP14": [
+      1,
+      3
+     ],
+     "SWAP2": [
+      240,
+      720
+     ],
+     "SWAP3": [
+      105,
+      315
+     ],
+     "SWAP4": [
+      22,
+      66
+     ],
+     "SWAP5": [
+      8,
+      24
+     ],
+     "SWAP6": [
+      12,
+      36
+     ],
+     "SWAP7": [
+      3,
+      9
+     ],
+     "SWAP8": [
+      2,
+      6
+     ],
+     "SWAP9": [
+      6,
+      18
+     ],
+     "TIMESTAMP": [
+      1,
+      2
+     ]
+    },
+    "written_slots": [
+     {
+      "address": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+      "key": "0x710f570bd011b26c1a69d4014ae9b8e08611652a4fa96c5336c52a5f365b42d9",
+      "before": "0x00000000000000000000000000000000000000000000021623559bd1b5ed135d",
+      "after": "0x000000000000000000000000000000000000000000000216112f568e34427eb8",
+      "zero_to_nonzero": false,
+      "nonzero_to_zero": false
+     },
+     {
+      "address": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+      "key": "0x1",
+      "before": "0x0000000000000000000000000000000000000000000aeb5dfe6c614e43d8f9f0",
+      "after": "0x0000000000000000000000000000000000000000000aeb5e447ff8bbd31b2bcf",
+      "zero_to_nonzero": false,
+      "nonzero_to_zero": false
+     },
+     {
+      "address": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "key": "0x68",
+      "before": "0x000000000000000000000000000000000000000000000000000000000002ff6b",
+      "after": "0x000000000000000000000000000000000000000000000000000000000002ff6c",
+      "zero_to_nonzero": false,
+      "nonzero_to_zero": false
+     },
+     {
+      "address": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "key": "0x29f3e66208a4f4ef1487ce0d291cf5a21b1b13c3070ac93116657d6b46e0225c",
+      "before": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "after": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "zero_to_nonzero": true,
+      "nonzero_to_zero": false
+     }
+    ],
+    "slots_zero_to_nonzero": 1,
+    "value_transfers": [
+     {
+      "to": "0xb5eba8cf74975dd7c2973471f10e5b29a6da69a5",
+      "value": 994718786194200000,
+      "depth": 2,
+      "existed_before": true,
+      "state_gas_reported_on_call": 0
+     },
+     {
+      "to": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+      "value": 5281213805800000,
+      "depth": 2,
+      "existed_before": true,
+      "state_gas_reported_on_call": 0
+     }
+    ]
+   },
+   "intrinsic_gas": 27908
+  },
+  "control": {
+   "hardfork_flag": "osaka",
+   "hardfork_reported": "Osaka",
+   "fork_block": 26629940,
+   "gas_limit": 5000000,
+   "fork_urls": [
+    "https://gateway.tenderly.co/public/mainnet",
+    "https://eth-mainnet.public.blastapi.io"
+   ],
+   "client": "anvil/v1.10.1",
+   "sender_balance_topped_up": false,
+   "receipt": {
+    "type": "0x2",
+    "status": "0x1",
+    "cumulativeGasUsed": "0x6351c",
+    "logs": [
+     {
+      "address": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+      "topics": [
+       "0x659f33fc6677bebf3a9bf3101092792e31f35766d0358e54577bdd91a655f6a0"
+      ],
+      "data": "0x000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef0000000000000000000000000000000000000000000000001226454381aa94a5",
+      "blockHash": "0xacded67a2450f57777af07a9caa093f60be56881de1822310e8037c7421ca65c",
+      "blockNumber": "0x1965735",
+      "blockTimestamp": "0x6b2023d7",
+      "transactionHash": "0x181286f4ecd6a1a40a870d09dec82a095231dbc5e4521f1f7c0cc149a72836c4",
+      "transactionIndex": "0x0",
+      "logIndex": "0x0",
+      "removed": false
+     },
+     {
+      "address": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "topics": [
+       "0xe9e508bad6d4c3227e881ca19068f099da81b5164dd6d62b2eaf1e8bc6c34931",
+       "0x000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef"
+      ],
+      "data": "0x000000000000000000000000b5eba8cf74975dd7c2973471f10e5b29a6da69a520eccacadcc9d234f9d2aa58f0626ae09faa12ba654c0e8821f7336cf464964a0000000000000000000000000000000000000000000000000012c33c68e0aa40",
+      "blockHash": "0xacded67a2450f57777af07a9caa093f60be56881de1822310e8037c7421ca65c",
+      "blockNumber": "0x1965735",
+      "blockTimestamp": "0x6b2023d7",
+      "transactionHash": "0x181286f4ecd6a1a40a870d09dec82a095231dbc5e4521f1f7c0cc149a72836c4",
+      "transactionIndex": "0x0",
+      "logIndex": "0x1",
+      "removed": false
+     }
+    ],
+    "transactionHash": "0x181286f4ecd6a1a40a870d09dec82a095231dbc5e4521f1f7c0cc149a72836c4",
+    "transactionIndex": "0x0",
+    "blockHash": "0xacded67a2450f57777af07a9caa093f60be56881de1822310e8037c7421ca65c",
+    "blockNumber": "0x1965735",
+    "gasUsed": "0x6351c",
+    "effectiveGasPrice": "0x115010d4",
+    "from": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+    "to": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+    "contractAddress": null,
+    "blockTimestamp": 1797268439
+   },
+   "receipt_keys": [
+    "blockHash",
+    "blockNumber",
+    "blockTimestamp",
+    "contractAddress",
+    "cumulativeGasUsed",
+    "effectiveGasPrice",
+    "from",
+    "gasUsed",
+    "logs",
+    "logsBloom",
+    "status",
+    "to",
+    "transactionHash",
+    "transactionIndex",
+    "type"
+   ],
+   "block": {
+    "number": "0x1965735",
+    "timestamp": "0x6b2023d7",
+    "baseFeePerGas": "0x10b77a54",
+    "miner": "0x4838b106fce9647bdf1e7877bf73ce8b0bad5f97",
+    "gasUsed": "0x6351c",
+    "gasLimit": "0x3938700"
+   },
+   "block_tx_count": 1,
+   "gas_used": 406812,
+   "status": "0x1",
+   "logs": {
+    "count": 2,
+    "data_bytes": 160,
+    "topics": 3,
+    "per_log": [
+     [
+      "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+      1,
+      64
+     ],
+     [
+      "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      2,
+      96
+     ]
+    ]
+   },
+   "call_trace": {
+    "from": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+    "gas": "0x4c4b40",
+    "gasUsed": "0x6351c",
+    "to": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+    "input": "0xb438689f00000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c293600000000000000000000000000000000000000000000000000000000000001000a3d213dffe898d9419083bfcb98bcbe839e638a1fe73b56dd7e2c73a8ebfd0220eccacadcc9d234f9d2aa58f0626ae09faa12ba654c0e8821f7336cf464964a000000000000000000000000b5eba8cf74975dd7c2973471f10e5b29a6da69a5000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef0000000000000000000000000000000000000000000000000012c33c68e0aa400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010022a2c406f9a5bd4d87afebcc024bc1603221ef0cf625440ac99e4c689746e98b2108062d7891e9e7e1280703caeb514ceb14ea1698d4aa7c53adf296515673942ece42531b412ac86c9e186e4f63ffdd496ba4bc2aa0b31ebe86431a5fe44ec10c53e620302713d80a9a37dc3096e363340b55d2f9265011e69a20e3d41f0df3256d44337e4038b6c3498c9388220f2fd0510e522d5965f95dc43774ef14dcb42c28fb377abdf9dd20ba5edb759ca7c68898663dda21208b3a04684e0444ffec0b1ae3a0582a6379700fdfc1d0a2e1cf6a3691f406b26fc7d4a77c7972e2ece901bc4f195116026f71b3cd7cf08ead76a110d45256161b09d50b72fda6fb603e",
+    "calls": [
+     {
+      "from": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+      "gas": "0x4aa082",
+      "gasUsed": "0x1ed3",
+      "to": "0xb20c66c4de72433f3ce747b58b86830c459ca911",
+      "input": "0x032bb44300000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "output": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e",
+      "calls": [
+       {
+        "from": "0xb20c66c4de72433f3ce747b58b86830c459ca911",
+        "gas": "0x4962fb",
+        "gasUsed": "0xb45",
+        "to": "0x2573bac39ebe2901b4389cd468f2872cf7767faf",
+        "input": "0x032bb44300000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+        "output": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e",
+        "value": "0x0",
+        "type": "DELEGATECALL"
+       }
+      ],
+      "type": "STATICCALL"
+     },
+     {
+      "from": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+      "gas": "0x4a74a4",
+      "gasUsed": "0xed61",
+      "to": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+      "input": "0x45a11cec000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef00000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "calls": [
+       {
+        "from": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+        "gas": "0x4937c3",
+        "gasUsed": "0xd9df",
+        "to": "0x84b0c75c1f6211450fec7289c32d717adadd702a",
+        "input": "0x45a11cec000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef00000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+        "calls": [
+         {
+          "from": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+          "gas": "0x47f1d1",
+          "gasUsed": "0x2eea",
+          "to": "0x5f6c97c6ad7bdd0ae7e0dd4ca33a4ed3fdabd4d7",
+          "input": "0x2efbf38400000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+          "output": "0x0000000000000000000000000000000000000000000000001226454381aa94a5",
+          "calls": [
+           {
+            "from": "0x5f6c97c6ad7bdd0ae7e0dd4ca33a4ed3fdabd4d7",
+            "gas": "0x46bf05",
+            "gasUsed": "0x1b6e",
+            "to": "0xf4b067dd14e95bab89be928c07cb22e3c94e0daa",
+            "input": "0x2efbf38400000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+            "output": "0x0000000000000000000000000000000000000000000000001226454381aa94a5",
+            "value": "0x0",
+            "type": "DELEGATECALL"
+           }
+          ],
+          "value": "0x0",
+          "type": "CALL"
+         },
+         {
+          "from": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+          "gas": "0x47a293",
+          "gasUsed": "0x615c",
+          "to": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+          "input": "0x338610af0000000000000000000000000000000000000000000000001226454381aa94a5",
+          "calls": [
+           {
+            "from": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+            "gas": "0x467103",
+            "gasUsed": "0x4de3",
+            "to": "0x9c97be37840f0e754bb7adb1b16fd0954a2ba248",
+            "input": "0x338610af0000000000000000000000000000000000000000000000001226454381aa94a5",
+            "calls": [
+             {
+              "from": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+              "gas": "0x454b11",
+              "gasUsed": "0x158d",
+              "to": "0x5efda50f22d34f262c29268506c5fa42cb56a1ce",
+              "input": "0x9daafec7",
+              "output": "0x0000000000000000000000002f50508a8a3d323b91336fa3ea6ae50e55f32185",
+              "calls": [
+               {
+                "from": "0x5efda50f22d34f262c29268506c5fa42cb56a1ce",
+                "gas": "0x4422b8",
+                "gasUsed": "0x1e9",
+                "to": "0xbf46f2222c0712caf2f13b8590732dbd964ce395",
+                "input": "0x9daafec7",
+                "output": "0x0000000000000000000000002f50508a8a3d323b91336fa3ea6ae50e55f32185",
+                "value": "0x0",
+                "type": "DELEGATECALL"
+               }
+              ],
+              "type": "STATICCALL"
+             },
+             {
+              "from": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+              "gas": "0x4529ea",
+              "gasUsed": "0xa76",
+              "to": "0x77777feddddffc19ff86db637967013e6c6a116c",
+              "input": "0x70a082310000000000000000000000002f50508a8a3d323b91336fa3ea6ae50e55f32185",
+              "output": "0x0000000000000000000000000000000000000000000224719e7f684265dac812",
+              "type": "STATICCALL"
+             }
+            ],
+            "value": "0x0",
+            "type": "DELEGATECALL"
+           }
+          ],
+          "value": "0x0",
+          "type": "CALL"
+         }
+        ],
+        "value": "0x0",
+        "type": "DELEGATECALL"
+       }
+      ],
+      "value": "0x0",
+      "type": "CALL"
+     },
+     {
+      "from": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+      "gas": "0x497e57",
+      "gasUsed": "0x49298",
+      "to": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "input": "0x21a0adb600000000000000000000000000000000000000000000000000000000000000e00a3d213dffe898d9419083bfcb98bcbe839e638a1fe73b56dd7e2c73a8ebfd0220eccacadcc9d234f9d2aa58f0626ae09faa12ba654c0e8821f7336cf464964a000000000000000000000000b5eba8cf74975dd7c2973471f10e5b29a6da69a5000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef0000000000000000000000000000000000000000000000000012c33c68e0aa400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010022a2c406f9a5bd4d87afebcc024bc1603221ef0cf625440ac99e4c689746e98b2108062d7891e9e7e1280703caeb514ceb14ea1698d4aa7c53adf296515673942ece42531b412ac86c9e186e4f63ffdd496ba4bc2aa0b31ebe86431a5fe44ec10c53e620302713d80a9a37dc3096e363340b55d2f9265011e69a20e3d41f0df3256d44337e4038b6c3498c9388220f2fd0510e522d5965f95dc43774ef14dcb42c28fb377abdf9dd20ba5edb759ca7c68898663dda21208b3a04684e0444ffec0b1ae3a0582a6379700fdfc1d0a2e1cf6a3691f406b26fc7d4a77c7972e2ece901bc4f195116026f71b3cd7cf08ead76a110d45256161b09d50b72fda6fb603e",
+      "calls": [
+       {
+        "from": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+        "gas": "0x480b81",
+        "gasUsed": "0x3ac1a",
+        "to": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+        "input": "0x695ef6f900000000000000000000000000000000000000000000000000000000000000e00a3d213dffe898d9419083bfcb98bcbe839e638a1fe73b56dd7e2c73a8ebfd0220eccacadcc9d234f9d2aa58f0626ae09faa12ba654c0e8821f7336cf464964a000000000000000000000000b5eba8cf74975dd7c2973471f10e5b29a6da69a5000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef0000000000000000000000000000000000000000000000000012c33c68e0aa400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010022a2c406f9a5bd4d87afebcc024bc1603221ef0cf625440ac99e4c689746e98b2108062d7891e9e7e1280703caeb514ceb14ea1698d4aa7c53adf296515673942ece42531b412ac86c9e186e4f63ffdd496ba4bc2aa0b31ebe86431a5fe44ec10c53e620302713d80a9a37dc3096e363340b55d2f9265011e69a20e3d41f0df3256d44337e4038b6c3498c9388220f2fd0510e522d5965f95dc43774ef14dcb42c28fb377abdf9dd20ba5edb759ca7c68898663dda21208b3a04684e0444ffec0b1ae3a0582a6379700fdfc1d0a2e1cf6a3691f406b26fc7d4a77c7972e2ece901bc4f195116026f71b3cd7cf08ead76a110d45256161b09d50b72fda6fb603e",
+        "output": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "calls": [
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x46ca61",
+          "gasUsed": "0x96",
+          "to": "0x0000000000000000000000000000000000000006",
+          "input": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000023df1bc9165e9c1c9b2bc036d8ebdd10e7aeae7e5e8019fde68aec7c818bb23e0b6c92080d37c5fb2ddf30892a33665e5478432ef3f71ac8768ecbbe62c7789200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x23df1bc9165e9c1c9b2bc036d8ebdd10e7aeae7e5e8019fde68aec7c818bb23e0b6c92080d37c5fb2ddf30892a33665e5478432ef3f71ac8768ecbbe62c77892",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x46c735",
+          "gasUsed": "0x1770",
+          "to": "0x0000000000000000000000000000000000000007",
+          "input": "0x1c7b2adf45e046caea000956b2ecb2d8617e710d2a7bb201a95ea276f92307b42b15f07536f45948cf4abe6596637d902ffabb18c8c2f5c151544c294ce4a6720a3d213dffe898d9419083bfcb98bcbe839e638a1fe73b56dd7e2c73a8ebfd020000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x0ac150bdaec9090d5cfae204c7814599b411e1fa472f3be97f6de759186a5cb41ff96bc0b686b86ea9db6d7d176da6c148ead040daf4b8054f1560dd5ac7db0b",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x46ae34",
+          "gasUsed": "0x96",
+          "to": "0x0000000000000000000000000000000000000006",
+          "input": "0x23df1bc9165e9c1c9b2bc036d8ebdd10e7aeae7e5e8019fde68aec7c818bb23e0b6c92080d37c5fb2ddf30892a33665e5478432ef3f71ac8768ecbbe62c778920ac150bdaec9090d5cfae204c7814599b411e1fa472f3be97f6de759186a5cb41ff96bc0b686b86ea9db6d7d176da6c148ead040daf4b8054f1560dd5ac7db0b00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x1f85fdd5da45be8a364400d1893c819ac26155bbc65528e429d807180347b1502e2fc657b13cce28d0c9f5acf33e34b73f87783cd9287a67e6ee4c1e0c97892e",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x46aafa",
+          "gasUsed": "0x1770",
+          "to": "0x0000000000000000000000000000000000000007",
+          "input": "0x1cecfe92882a8c835a47bf01bfa655cf628cbba7f81cf4042179fd13edcd6a390154bfbb2cb786ca247d4b69183d1751f267bbc7656be8d0f0e7a5a47e2c110120eccacadcc9d234f9d2aa58f0626ae09faa12ba654c0e8821f7336cf464964a0000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x1fd4cb2f888e36385b5454c03aefd6b74bfe4bcc38638a264445e8d8a81d440208b18344e9f8c66373baae8b2f78c1fbeb1883f2ec691c52631269814f53c4cf",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x4691f8",
+          "gasUsed": "0x96",
+          "to": "0x0000000000000000000000000000000000000006",
+          "input": "0x1f85fdd5da45be8a364400d1893c819ac26155bbc65528e429d807180347b1502e2fc657b13cce28d0c9f5acf33e34b73f87783cd9287a67e6ee4c1e0c97892e1fd4cb2f888e36385b5454c03aefd6b74bfe4bcc38638a264445e8d8a81d440208b18344e9f8c66373baae8b2f78c1fbeb1883f2ec691c52631269814f53c4cf00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x063c68946acb2efdd6ecd58059fd6734ea0d7ab8bc904e91806ee930d5c84cfc1255e4e85570747acd618555a5dc3a81b93c5030ad4e9b5b5869186b593198bc",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x468ebe",
+          "gasUsed": "0x1770",
+          "to": "0x0000000000000000000000000000000000000007",
+          "input": "0x1584616a7423efcc72f69ea84fa0b2bc01433677297f4e8351bebfc15bcd0cda0623755b1488526daa9fecf0e11b110dd6df12c461579d792e1db65af523c8be000000000000000000000000b5eba8cf74975dd7c2973471f10e5b29a6da69a50000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x04a7e4fd0d39d9f23f749e6501ac5cc7c489ef5dfe4a5f442009571fd066007b0359d449d9c9d8745fd2d0cf83b66a22f18d9dd427ab6b205678b7e72643b87d",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x4675bb",
+          "gasUsed": "0x96",
+          "to": "0x0000000000000000000000000000000000000006",
+          "input": "0x063c68946acb2efdd6ecd58059fd6734ea0d7ab8bc904e91806ee930d5c84cfc1255e4e85570747acd618555a5dc3a81b93c5030ad4e9b5b5869186b593198bc04a7e4fd0d39d9f23f749e6501ac5cc7c489ef5dfe4a5f442009571fd066007b0359d449d9c9d8745fd2d0cf83b66a22f18d9dd427ab6b205678b7e72643b87d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x25df0254b6724439970effbb8e2d6f2176315639050266b95350481525b3ac9e024085dd525b0aaf87d75916da3034bb475ad0dcca23af97d5e30f7c3062f89e",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x467281",
+          "gasUsed": "0x1770",
+          "to": "0x0000000000000000000000000000000000000007",
+          "input": "0x12fbb5bfca9d61357ba2d641604cf4852e21ef54faa180fe539c18994dc1da5a2f09dd9972a1af5f7bcfccf3d7ab600c9d898ea6d6933150ba0ae228ece17e5f000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef0000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x17c90aded190e3509ac3247475fae93f312f2e3867d92e9ea5833bb44111af0a05bd5c632f477bd794353d12bb43d0e46f1cea4fea3a2400d31a4eb17bc8bd55",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x46597e",
+          "gasUsed": "0x96",
+          "to": "0x0000000000000000000000000000000000000006",
+          "input": "0x25df0254b6724439970effbb8e2d6f2176315639050266b95350481525b3ac9e024085dd525b0aaf87d75916da3034bb475ad0dcca23af97d5e30f7c3062f89e17c90aded190e3509ac3247475fae93f312f2e3867d92e9ea5833bb44111af0a05bd5c632f477bd794353d12bb43d0e46f1cea4fea3a2400d31a4eb17bc8bd5500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x12ec0a67624f1215fd883a3a5fcca8c0785353e9cf56fe6d75e206963501605303d9e14a786059615df95c691c388165e8d834954b589dbbef279125a33a3cfd",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x465644",
+          "gasUsed": "0x1770",
+          "to": "0x0000000000000000000000000000000000000007",
+          "input": "0x0adb513796fdf2103022c64151ce05f7c7a6d9200e8d819fa59e654fc4bfe83c2d64f72ef4eddf9ca032058ed2bf691758387e913a77cf99d6a3cfb37c8ba7ee0000000000000000000000000000000000000000000000000012c33c68e0aa400000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x1a2a828dcccf583c22d64d76fb614e7f7c8e07f81a40e06c29ac3b83f697659819472951a6a2a8aa949b6bb506a1adff999e31409a032ad054f1b15d85889623",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x463d41",
+          "gasUsed": "0x96",
+          "to": "0x0000000000000000000000000000000000000006",
+          "input": "0x12ec0a67624f1215fd883a3a5fcca8c0785353e9cf56fe6d75e206963501605303d9e14a786059615df95c691c388165e8d834954b589dbbef279125a33a3cfd1a2a828dcccf583c22d64d76fb614e7f7c8e07f81a40e06c29ac3b83f697659819472951a6a2a8aa949b6bb506a1adff999e31409a032ad054f1b15d8588962300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x1ab67027d523194796a572e4bf959633737afe6d10d9e0e53fc3912348223491259697679259fad6deb1ba3e2238eda6efc2a882a01043be89ac2f4f2dbe83bb",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x463a06",
+          "gasUsed": "0x1770",
+          "to": "0x0000000000000000000000000000000000000007",
+          "input": "0x21e7c9bffda74bfd2c4393b6803d775545de6fa89145f4a23476241d9881b6610bbe41e52237ac13eb7b01f3cb999b7394d08734e71b1c3ada62713e17eb560c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x462103",
+          "gasUsed": "0x96",
+          "to": "0x0000000000000000000000000000000000000006",
+          "input": "0x1ab67027d523194796a572e4bf959633737afe6d10d9e0e53fc3912348223491259697679259fad6deb1ba3e2238eda6efc2a882a01043be89ac2f4f2dbe83bb0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x1ab67027d523194796a572e4bf959633737afe6d10d9e0e53fc3912348223491259697679259fad6deb1ba3e2238eda6efc2a882a01043be89ac2f4f2dbe83bb",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x460696",
+          "gasUsed": "0x2c308",
+          "to": "0x0000000000000000000000000000000000000008",
+          "input": "0x22a2c406f9a5bd4d87afebcc024bc1603221ef0cf625440ac99e4c689746e98b0f5c4845689fb641d7283eb2b6960710ac6c807acf9d2010e8729980872689b32ece42531b412ac86c9e186e4f63ffdd496ba4bc2aa0b31ebe86431a5fe44ec10c53e620302713d80a9a37dc3096e363340b55d2f9265011e69a20e3d41f0df3256d44337e4038b6c3498c9388220f2fd0510e522d5965f95dc43774ef14dcb42c28fb377abdf9dd20ba5edb759ca7c68898663dda21208b3a04684e0444ffec2dbfc3ec62a3eee5a3b4b464bcf1f8527bbca12adea0f1f12033cd4f61b0e09119e55bd0b72c126da18665039556776642ff82e2f347f24fcea2475f4db087df1ae724ab134e5a7c6bd8a116fa5505b259522c0f164a5e8126e3ec7d34465f6e009f1bcdc853f8e3531756bb625b0d1dc014f4ab57c3f79f4f4e2e7ef7e0ead623a8ca5760457e726365b92fd0ceb486665797cd68c35dcffd8e4ae8066691e913ec7182c9fd68331a10f8be0fe885d730de5c7f89aa7d0b7bafaa009bbc9e3e1ab67027d523194796a572e4bf959633737afe6d10d9e0e53fc3912348223491259697679259fad6deb1ba3e2238eda6efc2a882a01043be89ac2f4f2dbe83bb198e9393920d483a7260bfb731fb5d25f1aa493335a9e71297e485b7aef312c21800deef121f1e76426a00665e5c4479674322d4f75edadd46debd5cd992f6ed090689d0585ff075ec9e99ad690c3395bc4b313370b38ef355acdadcd122975b12c85ea5db8c6deb4aab71808dcb408fe3d1e7690c43d37b4ce6cc0166fa7daa0b1ae3a0582a6379700fdfc1d0a2e1cf6a3691f406b26fc7d4a77c7972e2ece901bc4f195116026f71b3cd7cf08ead76a110d45256161b09d50b72fda6fb603e2f0c63d0c53b3dfbca27b6b43ae7fbf55a38d78a21470996485b03128accc20800556502356e37ed150db2e36531b0f275fd6835c0fc1945922e270b48c48a8602644c27b5dbd793592a70b735e22c798a5e309fa17a992a7dc2a050e01b298f194776b6a53439d7336f389d2a8f6651e40885f5ca2538b0dc9cb534fb23f7fa",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "type": "STATICCALL"
+         }
+        ],
+        "value": "0x0",
+        "type": "CALL"
+       },
+       {
+        "from": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+        "gas": "0x43fb98",
+        "gasUsed": "0x0",
+        "to": "0xb5eba8cf74975dd7c2973471f10e5b29a6da69a5",
+        "input": "0x",
+        "value": "0xdcdf3773e8355c0",
+        "type": "CALL"
+       },
+       {
+        "from": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+        "gas": "0x43e0e1",
+        "gasUsed": "0x0",
+        "to": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+        "input": "0x",
+        "value": "0x12c33c68e0aa40",
+        "type": "CALL"
+       }
+      ],
+      "value": "0x0",
+      "type": "CALL"
+     }
+    ],
+    "value": "0x0",
+    "type": "CALL"
+   },
+   "calls": {
+    "frames": [
+     {
+      "depth": 1,
+      "type": "CALL",
+      "to": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+      "gas": 5000000,
+      "gas_used": 406812,
+      "input_bytes": 548,
+      "selector": "0xb438689f",
+      "value": 0
+     },
+     {
+      "depth": 2,
+      "type": "STATICCALL",
+      "to": "0xb20c66c4de72433f3ce747b58b86830c459ca911",
+      "gas": 4890754,
+      "gas_used": 7891,
+      "input_bytes": 36,
+      "selector": "0x032bb443",
+      "value": 0
+     },
+     {
+      "depth": 3,
+      "type": "DELEGATECALL",
+      "to": "0x2573bac39ebe2901b4389cd468f2872cf7767faf",
+      "gas": 4809467,
+      "gas_used": 2885,
+      "input_bytes": 36,
+      "selector": "0x032bb443",
+      "value": 0
+     },
+     {
+      "depth": 2,
+      "type": "CALL",
+      "to": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+      "gas": 4879524,
+      "gas_used": 60769,
+      "input_bytes": 100,
+      "selector": "0x45a11cec",
+      "value": 0
+     },
+     {
+      "depth": 3,
+      "type": "DELEGATECALL",
+      "to": "0x84b0c75c1f6211450fec7289c32d717adadd702a",
+      "gas": 4798403,
+      "gas_used": 55775,
+      "input_bytes": 100,
+      "selector": "0x45a11cec",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "CALL",
+      "to": "0x5f6c97c6ad7bdd0ae7e0dd4ca33a4ed3fdabd4d7",
+      "gas": 4714961,
+      "gas_used": 12010,
+      "input_bytes": 36,
+      "selector": "0x2efbf384",
+      "value": 0
+     },
+     {
+      "depth": 5,
+      "type": "DELEGATECALL",
+      "to": "0xf4b067dd14e95bab89be928c07cb22e3c94e0daa",
+      "gas": 4636421,
+      "gas_used": 7022,
+      "input_bytes": 36,
+      "selector": "0x2efbf384",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "CALL",
+      "to": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+      "gas": 4694675,
+      "gas_used": 24924,
+      "input_bytes": 36,
+      "selector": "0x338610af",
+      "value": 0
+     },
+     {
+      "depth": 5,
+      "type": "DELEGATECALL",
+      "to": "0x9c97be37840f0e754bb7adb1b16fd0954a2ba248",
+      "gas": 4616451,
+      "gas_used": 19939,
+      "input_bytes": 36,
+      "selector": "0x338610af",
+      "value": 0
+     },
+     {
+      "depth": 6,
+      "type": "STATICCALL",
+      "to": "0x5efda50f22d34f262c29268506c5fa42cb56a1ce",
+      "gas": 4541201,
+      "gas_used": 5517,
+      "input_bytes": 4,
+      "selector": "0x9daafec7",
+      "value": 0
+     },
+     {
+      "depth": 7,
+      "type": "DELEGATECALL",
+      "to": "0xbf46f2222c0712caf2f13b8590732dbd964ce395",
+      "gas": 4465336,
+      "gas_used": 489,
+      "input_bytes": 4,
+      "selector": "0x9daafec7",
+      "value": 0
+     },
+     {
+      "depth": 6,
+      "type": "STATICCALL",
+      "to": "0x77777feddddffc19ff86db637967013e6c6a116c",
+      "gas": 4532714,
+      "gas_used": 2678,
+      "input_bytes": 36,
+      "selector": "0x70a08231",
+      "value": 0
+     },
+     {
+      "depth": 2,
+      "type": "CALL",
+      "to": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "gas": 4816471,
+      "gas_used": 299672,
+      "input_bytes": 516,
+      "selector": "0x21a0adb6",
+      "value": 0
+     },
+     {
+      "depth": 3,
+      "type": "CALL",
+      "to": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+      "gas": 4721537,
+      "gas_used": 240666,
+      "input_bytes": 516,
+      "selector": "0x695ef6f9",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "gas": 4639329,
+      "gas_used": 150,
+      "input_bytes": 192,
+      "selector": "0x00000000",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "gas": 4638517,
+      "gas_used": 6000,
+      "input_bytes": 128,
+      "selector": "0x1c7b2adf",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "gas": 4632116,
+      "gas_used": 150,
+      "input_bytes": 192,
+      "selector": "0x23df1bc9",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "gas": 4631290,
+      "gas_used": 6000,
+      "input_bytes": 128,
+      "selector": "0x1cecfe92",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "gas": 4624888,
+      "gas_used": 150,
+      "input_bytes": 192,
+      "selector": "0x1f85fdd5",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "gas": 4624062,
+      "gas_used": 6000,
+      "input_bytes": 128,
+      "selector": "0x1584616a",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "gas": 4617659,
+      "gas_used": 150,
+      "input_bytes": 192,
+      "selector": "0x063c6894",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "gas": 4616833,
+      "gas_used": 6000,
+      "input_bytes": 128,
+      "selector": "0x12fbb5bf",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "gas": 4610430,
+      "gas_used": 150,
+      "input_bytes": 192,
+      "selector": "0x25df0254",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "gas": 4609604,
+      "gas_used": 6000,
+      "input_bytes": 128,
+      "selector": "0x0adb5137",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "gas": 4603201,
+      "gas_used": 150,
+      "input_bytes": 192,
+      "selector": "0x12ec0a67",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "gas": 4602374,
+      "gas_used": 6000,
+      "input_bytes": 128,
+      "selector": "0x21e7c9bf",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "gas": 4595971,
+      "gas_used": 150,
+      "input_bytes": 192,
+      "selector": "0x1ab67027",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000008",
+      "gas": 4589206,
+      "gas_used": 181000,
+      "input_bytes": 768,
+      "selector": "0x22a2c406",
+      "value": 0
+     },
+     {
+      "depth": 3,
+      "type": "CALL",
+      "to": "0xb5eba8cf74975dd7c2973471f10e5b29a6da69a5",
+      "gas": 4455320,
+      "gas_used": 0,
+      "input_bytes": 0,
+      "selector": "0x",
+      "value": 994718786194200000
+     },
+     {
+      "depth": 3,
+      "type": "CALL",
+      "to": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+      "gas": 4448481,
+      "gas_used": 0,
+      "input_bytes": 0,
+      "selector": "0x",
+      "value": 5281213805800000
+     }
+    ],
+    "verifier": {
+     "frame_to": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+     "frame_type": "CALL",
+     "frame_depth": 3,
+     "frame_gas_used": 240666,
+     "frame_selector": "0x695ef6f9",
+     "frame_input_bytes": 516,
+     "precompile_calls": [
+      [
+       "ecAdd",
+       150
+      ],
+      [
+       "ecMul",
+       6000
+      ],
+      [
+       "ecAdd",
+       150
+      ],
+      [
+       "ecMul",
+       6000
+      ],
+      [
+       "ecAdd",
+       150
+      ],
+      [
+       "ecMul",
+       6000
+      ],
+      [
+       "ecAdd",
+       150
+      ],
+      [
+       "ecMul",
+       6000
+      ],
+      [
+       "ecAdd",
+       150
+      ],
+      [
+       "ecMul",
+       6000
+      ],
+      [
+       "ecAdd",
+       150
+      ],
+      [
+       "ecMul",
+       6000
+      ],
+      [
+       "ecAdd",
+       150
+      ],
+      [
+       "ecPairing",
+       181000
+      ]
+     ],
+     "precompile_gas": 218050,
+     "ec_mul_calls": 6,
+     "ec_add_calls": 7,
+     "pairing_input_bytes": 768,
+     "pairs": 4
+    },
+    "errors": []
+   },
+   "struct_trace_gas": 406812,
+   "step_trace": {
+    "steps": 9878,
+    "gas_at_first_step": 4972092,
+    "reservoir_values": [
+     0
+    ],
+    "depth_first": 1,
+    "sstores": [
+     {
+      "i": 1841,
+      "depth": 3,
+      "address": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+      "key": "0x710f570bd011b26c1a69d4014ae9b8e08611652a4fa96c5336c52a5f365b42d9",
+      "value": "0x216112f568e34427eb8",
+      "gas_cost": 2900,
+      "state_gas": 0
+     },
+     {
+      "i": 2766,
+      "depth": 5,
+      "address": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+      "key": "0x1",
+      "value": "0xaeb5e447ff8bbd31b2bcf",
+      "gas_cost": 2900,
+      "state_gas": 0
+     },
+     {
+      "i": 3244,
+      "depth": 2,
+      "address": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "key": "0x68",
+      "value": "0x2ff6c",
+      "gas_cost": 2900,
+      "state_gas": 0
+     },
+     {
+      "i": 9668,
+      "depth": 2,
+      "address": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "key": "0x29f3e66208a4f4ef1487ce0d291cf5a21b1b13c3070ac93116657d6b46e0225c",
+      "value": "0x1",
+      "gas_cost": 20000,
+      "state_gas": 0
+     }
+    ],
+    "state_gas_steps": [],
+    "calls": [
+     {
+      "i": 299,
+      "depth": 1,
+      "op": "STATICCALL",
+      "to": "0xb20c66c4de72433f3ce747b58b86830c459ca911",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4968494,
+      "gas_after": 4960494,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 364,
+      "depth": 2,
+      "op": "DELEGATECALL",
+      "to": "0x2573bac39ebe2901b4389cd468f2872cf7767faf",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4888407,
+      "gas_after": 4882922,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 849,
+      "depth": 1,
+      "op": "CALL",
+      "to": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4957076,
+      "gas_after": 4896207,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 914,
+      "depth": 2,
+      "op": "DELEGATECALL",
+      "to": "0x84b0c75c1f6211450fec7289c32d717adadd702a",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4877168,
+      "gas_after": 4818793,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 1393,
+      "depth": 3,
+      "op": "CALL",
+      "to": "0x5f6c97c6ad7bdd0ae7e0dd4ca33a4ed3fdabd4d7",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4789901,
+      "gas_after": 4777791,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 1458,
+      "depth": 4,
+      "op": "DELEGATECALL",
+      "to": "0xf4b067dd14e95bab89be928c07cb22e3c94e0daa",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4712614,
+      "gas_after": 4702992,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 1924,
+      "depth": 3,
+      "op": "CALL",
+      "to": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4769293,
+      "gas_after": 4744269,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 1989,
+      "depth": 4,
+      "op": "DELEGATECALL",
+      "to": "0x9c97be37840f0e754bb7adb1b16fd0954a2ba248",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4692328,
+      "gas_after": 4669789,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 2127,
+      "depth": 5,
+      "op": "STATICCALL",
+      "to": "0x5efda50f22d34f262c29268506c5fa42cb56a1ce",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4613383,
+      "gas_after": 4607766,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 2201,
+      "depth": 6,
+      "op": "DELEGATECALL",
+      "to": "0xbf46f2222c0712caf2f13b8590732dbd964ce395",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4538814,
+      "gas_after": 4535725,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 2478,
+      "depth": 5,
+      "op": "STATICCALL",
+      "to": "0x77777feddddffc19ff86db637967013e6c6a116c",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4604761,
+      "gas_after": 4601983,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 3088,
+      "depth": 1,
+      "op": "CALL",
+      "to": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4893022,
+      "gas_after": 4593250,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 3596,
+      "depth": 2,
+      "op": "CALL",
+      "to": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4796582,
+      "gas_after": 4555816,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 5979,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4713077,
+      "gas_after": 4712819,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 6146,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4712248,
+      "gas_after": 4706144,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 6262,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4705749,
+      "gas_after": 4705491,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 6432,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4704906,
+      "gas_after": 4698802,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 6548,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4698406,
+      "gas_after": 4698148,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 6718,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4697563,
+      "gas_after": 4691459,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 6834,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4691063,
+      "gas_after": 4690805,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 7004,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4690219,
+      "gas_after": 4684116,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 7120,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4683719,
+      "gas_after": 4683461,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 7290,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4682876,
+      "gas_after": 4676772,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 7406,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4676375,
+      "gas_after": 4676117,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 7576,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4675531,
+      "gas_after": 4669427,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 7692,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4669030,
+      "gas_after": 4668772,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 9563,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000008",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4662150,
+      "gas_after": 4481050,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 9713,
+      "depth": 2,
+      "op": "CALL",
+      "to": "0xb5eba8cf74975dd7c2973471f10e5b29a6da69a5",
+      "value": 994718786194200000,
+      "entered": false,
+      "gas_before": 4535302,
+      "gas_after": 4526002,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 9761,
+      "depth": 2,
+      "op": "CALL",
+      "to": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+      "value": 5281213805800000,
+      "entered": false,
+      "gas_before": 4525855,
+      "gas_after": 4519055,
+      "state_gas_reported": 0
+     }
+    ],
+    "refund_counter_last": 0,
+    "gas_cost_by_op": {
+     "ADD": [
+      633,
+      1899
+     ],
+     "AND": [
+      103,
+      309
+     ],
+     "CALL": [
+      7,
+      32747569
+     ],
+     "CALLDATACOPY": [
+      9,
+      242
+     ],
+     "CALLDATALOAD": [
+      40,
+      120
+     ],
+     "CALLDATASIZE": [
+      32,
+      64
+     ],
+     "CALLER": [
+      4,
+      8
+     ],
+     "CALLVALUE": [
+      9,
+      18
+     ],
+     "CODECOPY": [
+      38,
+      1040
+     ],
+     "CODESIZE": [
+      38,
+      76
+     ],
+     "DELEGATECALL": [
+      5,
+      23339078
+     ],
+     "DIV": [
+      10,
+      50
+     ],
+     "DUP1": [
+      495,
+      1485
+     ],
+     "DUP10": [
+      7,
+      21
+     ],
+     "DUP11": [
+      18,
+      54
+     ],
+     "DUP12": [
+      1,
+      3
+     ],
+     "DUP13": [
+      3,
+      9
+     ],
+     "DUP14": [
+      13,
+      39
+     ],
+     "DUP16": [
+      1,
+      3
+     ],
+     "DUP2": [
+      575,
+      1725
+     ],
+     "DUP3": [
+      238,
+      714
+     ],
+     "DUP4": [
+      217,
+      651
+     ],
+     "DUP5": [
+      107,
+      321
+     ],
+     "DUP6": [
+      85,
+      255
+     ],
+     "DUP7": [
+      44,
+      132
+     ],
+     "DUP8": [
+      27,
+      81
+     ],
+     "DUP9": [
+      6,
+      18
+     ],
+     "EQ": [
+      56,
+      168
+     ],
+     "EXP": [
+      2,
+      70
+     ],
+     "EXTCODESIZE": [
+      8,
+      20800
+     ],
+     "GAS": [
+      29,
+      58
+     ],
+     "GT": [
+      41,
+      123
+     ],
+     "ISZERO": [
+      132,
+      396
+     ],
+     "JUMP": [
+      442,
+      3536
+     ],
+     "JUMPDEST": [
+      715,
+      715
+     ],
+     "JUMPI": [
+      346,
+      3460
+     ],
+     "KECCAK256": [
+      9,
+      378
+     ],
+     "LOG1": [
+      1,
+      1262
+     ],
+     "LOG2": [
+      1,
+      1893
+     ],
+     "LT": [
+      147,
+      441
+     ],
+     "MLOAD": [
+      359,
+      1077
+     ],
+     "MOD": [
+      1,
+      5
+     ],
+     "MSTORE": [
+      482,
+      2244
+     ],
+     "MUL": [
+      134,
+      670
+     ],
+     "NOT": [
+      7,
+      21
+     ],
+     "OR": [
+      3,
+      9
+     ],
+     "POP": [
+      626,
+      1252
+     ],
+     "PUSH1": [
+      1454,
+      4362
+     ],
+     "PUSH2": [
+      819,
+      2457
+     ],
+     "PUSH20": [
+      24,
+      72
+     ],
+     "PUSH3": [
+      4,
+      12
+     ],
+     "PUSH31": [
+      2,
+      6
+     ],
+     "PUSH32": [
+      62,
+      186
+     ],
+     "PUSH4": [
+      74,
+      222
+     ],
+     "PUSH5": [
+      2,
+      6
+     ],
+     "PUSH8": [
+      3,
+      9
+     ],
+     "RETURN": [
+      10,
+      0
+     ],
+     "RETURNDATACOPY": [
+      5,
+      42
+     ],
+     "RETURNDATASIZE": [
+      17,
+      34
+     ],
+     "SHL": [
+      40,
+      120
+     ],
+     "SHR": [
+      14,
+      42
+     ],
+     "SLOAD": [
+      23,
+      42300
+     ],
+     "SLT": [
+      11,
+      33
+     ],
+     "SSTORE": [
+      4,
+      28700
+     ],
+     "STATICCALL": [
+      17,
+      78601937
+     ],
+     "STOP": [
+      4,
+      0
+     ],
+     "SUB": [
+      99,
+      297
+     ],
+     "SWAP1": [
+      482,
+      1446
+     ],
+     "SWAP10": [
+      1,
+      3
+     ],
+     "SWAP13": [
+      1,
+      3
+     ],
+     "SWAP14": [
+      1,
+      3
+     ],
+     "SWAP2": [
+      240,
+      720
+     ],
+     "SWAP3": [
+      105,
+      315
+     ],
+     "SWAP4": [
+      22,
+      66
+     ],
+     "SWAP5": [
+      8,
+      24
+     ],
+     "SWAP6": [
+      12,
+      36
+     ],
+     "SWAP7": [
+      3,
+      9
+     ],
+     "SWAP8": [
+      2,
+      6
+     ],
+     "SWAP9": [
+      6,
+      18
+     ],
+     "TIMESTAMP": [
+      1,
+      2
+     ]
+    },
+    "written_slots": [
+     {
+      "address": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+      "key": "0x710f570bd011b26c1a69d4014ae9b8e08611652a4fa96c5336c52a5f365b42d9",
+      "before": "0x00000000000000000000000000000000000000000000021623559bd1b5ed135d",
+      "after": "0x000000000000000000000000000000000000000000000216112f568e34427eb8",
+      "zero_to_nonzero": false,
+      "nonzero_to_zero": false
+     },
+     {
+      "address": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+      "key": "0x1",
+      "before": "0x0000000000000000000000000000000000000000000aeb5dfe6c614e43d8f9f0",
+      "after": "0x0000000000000000000000000000000000000000000aeb5e447ff8bbd31b2bcf",
+      "zero_to_nonzero": false,
+      "nonzero_to_zero": false
+     },
+     {
+      "address": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "key": "0x68",
+      "before": "0x000000000000000000000000000000000000000000000000000000000002ff6b",
+      "after": "0x000000000000000000000000000000000000000000000000000000000002ff6c",
+      "zero_to_nonzero": false,
+      "nonzero_to_zero": false
+     },
+     {
+      "address": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "key": "0x29f3e66208a4f4ef1487ce0d291cf5a21b1b13c3070ac93116657d6b46e0225c",
+      "before": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "after": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "zero_to_nonzero": true,
+      "nonzero_to_zero": false
+     }
+    ],
+    "slots_zero_to_nonzero": 1,
+    "value_transfers": [
+     {
+      "to": "0xb5eba8cf74975dd7c2973471f10e5b29a6da69a5",
+      "value": 994718786194200000,
+      "depth": 2,
+      "existed_before": true,
+      "state_gas_reported_on_call": 0
+     },
+     {
+      "to": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+      "value": 5281213805800000,
+      "depth": 2,
+      "existed_before": true,
+      "state_gas_reported_on_call": 0
+     }
+    ]
+   },
+   "intrinsic_gas": 27908
+  },
+  "amsterdam": {
+   "hardfork_flag": "amsterdam",
+   "hardfork_reported": "Amsterdam",
+   "fork_block": 26629940,
+   "gas_limit": 5000000,
+   "fork_urls": [
+    "https://gateway.tenderly.co/public/mainnet",
+    "https://eth-mainnet.public.blastapi.io"
+   ],
+   "client": "anvil/v1.10.1",
+   "sender_balance_topped_up": false,
+   "receipt": {
+    "type": "0x2",
+    "status": "0x1",
+    "cumulativeGasUsed": "0x7f4d8",
+    "logs": [
+     {
+      "address": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+      "topics": [
+       "0x659f33fc6677bebf3a9bf3101092792e31f35766d0358e54577bdd91a655f6a0"
+      ],
+      "data": "0x000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef0000000000000000000000000000000000000000000000001226454381aa94a5",
+      "blockHash": "0x275cd86c7f83a15863900c3f086a0b7ee9a849a47b725d6534a52eaf2bcb2035",
+      "blockNumber": "0x1965735",
+      "blockTimestamp": "0x6b2023d7",
+      "transactionHash": "0x181286f4ecd6a1a40a870d09dec82a095231dbc5e4521f1f7c0cc149a72836c4",
+      "transactionIndex": "0x0",
+      "logIndex": "0x0",
+      "removed": false
+     },
+     {
+      "address": "0xfffffffffffffffffffffffffffffffffffffffe",
+      "topics": [
+       "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+       "0x00000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+       "0x000000000000000000000000b5eba8cf74975dd7c2973471f10e5b29a6da69a5"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000dcdf3773e8355c0",
+      "blockHash": "0x275cd86c7f83a15863900c3f086a0b7ee9a849a47b725d6534a52eaf2bcb2035",
+      "blockNumber": "0x1965735",
+      "blockTimestamp": "0x6b2023d7",
+      "transactionHash": "0x181286f4ecd6a1a40a870d09dec82a095231dbc5e4521f1f7c0cc149a72836c4",
+      "transactionIndex": "0x0",
+      "logIndex": "0x1",
+      "removed": false
+     },
+     {
+      "address": "0xfffffffffffffffffffffffffffffffffffffffe",
+      "topics": [
+       "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+       "0x00000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+       "0x000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000012c33c68e0aa40",
+      "blockHash": "0x275cd86c7f83a15863900c3f086a0b7ee9a849a47b725d6534a52eaf2bcb2035",
+      "blockNumber": "0x1965735",
+      "blockTimestamp": "0x6b2023d7",
+      "transactionHash": "0x181286f4ecd6a1a40a870d09dec82a095231dbc5e4521f1f7c0cc149a72836c4",
+      "transactionIndex": "0x0",
+      "logIndex": "0x2",
+      "removed": false
+     },
+     {
+      "address": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "topics": [
+       "0xe9e508bad6d4c3227e881ca19068f099da81b5164dd6d62b2eaf1e8bc6c34931",
+       "0x000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef"
+      ],
+      "data": "0x000000000000000000000000b5eba8cf74975dd7c2973471f10e5b29a6da69a520eccacadcc9d234f9d2aa58f0626ae09faa12ba654c0e8821f7336cf464964a0000000000000000000000000000000000000000000000000012c33c68e0aa40",
+      "blockHash": "0x275cd86c7f83a15863900c3f086a0b7ee9a849a47b725d6534a52eaf2bcb2035",
+      "blockNumber": "0x1965735",
+      "blockTimestamp": "0x6b2023d7",
+      "transactionHash": "0x181286f4ecd6a1a40a870d09dec82a095231dbc5e4521f1f7c0cc149a72836c4",
+      "transactionIndex": "0x0",
+      "logIndex": "0x3",
+      "removed": false
+     }
+    ],
+    "transactionHash": "0x181286f4ecd6a1a40a870d09dec82a095231dbc5e4521f1f7c0cc149a72836c4",
+    "transactionIndex": "0x0",
+    "blockHash": "0x275cd86c7f83a15863900c3f086a0b7ee9a849a47b725d6534a52eaf2bcb2035",
+    "blockNumber": "0x1965735",
+    "gasUsed": "0x7f4d8",
+    "effectiveGasPrice": "0x115010d4",
+    "from": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+    "to": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+    "contractAddress": null,
+    "blockTimestamp": 1797268439
+   },
+   "receipt_keys": [
+    "blockHash",
+    "blockNumber",
+    "blockTimestamp",
+    "contractAddress",
+    "cumulativeGasUsed",
+    "effectiveGasPrice",
+    "from",
+    "gasUsed",
+    "logs",
+    "logsBloom",
+    "status",
+    "to",
+    "transactionHash",
+    "transactionIndex",
+    "type"
+   ],
+   "block": {
+    "number": "0x1965735",
+    "timestamp": "0x6b2023d7",
+    "baseFeePerGas": "0x10b77a54",
+    "miner": "0x4838b106fce9647bdf1e7877bf73ce8b0bad5f97",
+    "gasUsed": "0x7f4d8",
+    "gasLimit": "0x3938700"
+   },
+   "block_tx_count": 1,
+   "gas_used": 521432,
+   "status": "0x1",
+   "logs": {
+    "count": 4,
+    "data_bytes": 224,
+    "topics": 9,
+    "per_log": [
+     [
+      "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+      1,
+      64
+     ],
+     [
+      "0xfffffffffffffffffffffffffffffffffffffffe",
+      3,
+      32
+     ],
+     [
+      "0xfffffffffffffffffffffffffffffffffffffffe",
+      3,
+      32
+     ],
+     [
+      "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      2,
+      96
+     ]
+    ]
+   },
+   "call_trace": {
+    "from": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+    "gas": "0x4c4b40",
+    "gasUsed": "0x7f4d8",
+    "to": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+    "input": "0xb438689f00000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c293600000000000000000000000000000000000000000000000000000000000001000a3d213dffe898d9419083bfcb98bcbe839e638a1fe73b56dd7e2c73a8ebfd0220eccacadcc9d234f9d2aa58f0626ae09faa12ba654c0e8821f7336cf464964a000000000000000000000000b5eba8cf74975dd7c2973471f10e5b29a6da69a5000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef0000000000000000000000000000000000000000000000000012c33c68e0aa400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010022a2c406f9a5bd4d87afebcc024bc1603221ef0cf625440ac99e4c689746e98b2108062d7891e9e7e1280703caeb514ceb14ea1698d4aa7c53adf296515673942ece42531b412ac86c9e186e4f63ffdd496ba4bc2aa0b31ebe86431a5fe44ec10c53e620302713d80a9a37dc3096e363340b55d2f9265011e69a20e3d41f0df3256d44337e4038b6c3498c9388220f2fd0510e522d5965f95dc43774ef14dcb42c28fb377abdf9dd20ba5edb759ca7c68898663dda21208b3a04684e0444ffec0b1ae3a0582a6379700fdfc1d0a2e1cf6a3691f406b26fc7d4a77c7972e2ece901bc4f195116026f71b3cd7cf08ead76a110d45256161b09d50b72fda6fb603e",
+    "calls": [
+     {
+      "from": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+      "gas": "0x4ab5a9",
+      "gasUsed": "0x2063",
+      "to": "0xb20c66c4de72433f3ce747b58b86830c459ca911",
+      "input": "0x032bb44300000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "output": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e",
+      "calls": [
+       {
+        "from": "0xb20c66c4de72433f3ce747b58b86830c459ca911",
+        "gas": "0x497643",
+        "gasUsed": "0xb45",
+        "to": "0x2573bac39ebe2901b4389cd468f2872cf7767faf",
+        "input": "0x032bb44300000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+        "output": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001e",
+        "value": "0x0",
+        "type": "DELEGATECALL"
+       }
+      ],
+      "type": "STATICCALL"
+     },
+     {
+      "from": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+      "gas": "0x4a8654",
+      "gasUsed": "0x133b1",
+      "to": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+      "input": "0x45a11cec000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef00000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "calls": [
+       {
+        "from": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+        "gas": "0x4947a3",
+        "gasUsed": "0x11e9f",
+        "to": "0x84b0c75c1f6211450fec7289c32d717adadd702a",
+        "input": "0x45a11cec000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef00000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+        "calls": [
+         {
+          "from": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+          "gas": "0x47ff85",
+          "gasUsed": "0x307a",
+          "to": "0x5f6c97c6ad7bdd0ae7e0dd4ca33a4ed3fdabd4d7",
+          "input": "0x2efbf38400000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+          "output": "0x0000000000000000000000000000000000000000000000001226454381aa94a5",
+          "calls": [
+           {
+            "from": "0x5f6c97c6ad7bdd0ae7e0dd4ca33a4ed3fdabd4d7",
+            "gas": "0x46caf8",
+            "gasUsed": "0x1b6e",
+            "to": "0xf4b067dd14e95bab89be928c07cb22e3c94e0daa",
+            "input": "0x2efbf38400000000000000000000000047ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+            "output": "0x0000000000000000000000000000000000000000000000001226454381aa94a5",
+            "value": "0x0",
+            "type": "DELEGATECALL"
+           }
+          ],
+          "value": "0x0",
+          "type": "CALL"
+         },
+         {
+          "from": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+          "gas": "0x479122",
+          "gasUsed": "0x8484",
+          "to": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+          "input": "0x338610af0000000000000000000000000000000000000000000000001226454381aa94a5",
+          "calls": [
+           {
+            "from": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+            "gas": "0x465e4f",
+            "gasUsed": "0x6f7b",
+            "to": "0x9c97be37840f0e754bb7adb1b16fd0954a2ba248",
+            "input": "0x338610af0000000000000000000000000000000000000000000000001226454381aa94a5",
+            "calls": [
+             {
+              "from": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+              "gas": "0x4536bc",
+              "gasUsed": "0x171d",
+              "to": "0x5efda50f22d34f262c29268506c5fa42cb56a1ce",
+              "input": "0x9daafec7",
+              "output": "0x0000000000000000000000002f50508a8a3d323b91336fa3ea6ae50e55f32185",
+              "calls": [
+               {
+                "from": "0x5efda50f22d34f262c29268506c5fa42cb56a1ce",
+                "gas": "0x440d2b",
+                "gasUsed": "0x1e9",
+                "to": "0xbf46f2222c0712caf2f13b8590732dbd964ce395",
+                "input": "0x9daafec7",
+                "output": "0x0000000000000000000000002f50508a8a3d323b91336fa3ea6ae50e55f32185",
+                "value": "0x0",
+                "type": "DELEGATECALL"
+               }
+              ],
+              "type": "STATICCALL"
+             },
+             {
+              "from": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+              "gas": "0x45121e",
+              "gasUsed": "0xa76",
+              "to": "0x77777feddddffc19ff86db637967013e6c6a116c",
+              "input": "0x70a082310000000000000000000000002f50508a8a3d323b91336fa3ea6ae50e55f32185",
+              "output": "0x0000000000000000000000000000000000000000000224719e7f684265dac812",
+              "type": "STATICCALL"
+             }
+            ],
+            "value": "0x0",
+            "type": "DELEGATECALL"
+           }
+          ],
+          "value": "0x0",
+          "type": "CALL"
+         }
+        ],
+        "value": "0x0",
+        "type": "DELEGATECALL"
+       }
+      ],
+      "value": "0x0",
+      "type": "CALL"
+     },
+     {
+      "from": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+      "gas": "0x4948e4",
+      "gasUsed": "0x61c08",
+      "to": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "input": "0x21a0adb600000000000000000000000000000000000000000000000000000000000000e00a3d213dffe898d9419083bfcb98bcbe839e638a1fe73b56dd7e2c73a8ebfd0220eccacadcc9d234f9d2aa58f0626ae09faa12ba654c0e8821f7336cf464964a000000000000000000000000b5eba8cf74975dd7c2973471f10e5b29a6da69a5000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef0000000000000000000000000000000000000000000000000012c33c68e0aa400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010022a2c406f9a5bd4d87afebcc024bc1603221ef0cf625440ac99e4c689746e98b2108062d7891e9e7e1280703caeb514ceb14ea1698d4aa7c53adf296515673942ece42531b412ac86c9e186e4f63ffdd496ba4bc2aa0b31ebe86431a5fe44ec10c53e620302713d80a9a37dc3096e363340b55d2f9265011e69a20e3d41f0df3256d44337e4038b6c3498c9388220f2fd0510e522d5965f95dc43774ef14dcb42c28fb377abdf9dd20ba5edb759ca7c68898663dda21208b3a04684e0444ffec0b1ae3a0582a6379700fdfc1d0a2e1cf6a3691f406b26fc7d4a77c7972e2ece901bc4f195116026f71b3cd7cf08ead76a110d45256161b09d50b72fda6fb603e",
+      "calls": [
+       {
+        "from": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+        "gas": "0x47b949",
+        "gasUsed": "0x3ac1a",
+        "to": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+        "input": "0x695ef6f900000000000000000000000000000000000000000000000000000000000000e00a3d213dffe898d9419083bfcb98bcbe839e638a1fe73b56dd7e2c73a8ebfd0220eccacadcc9d234f9d2aa58f0626ae09faa12ba654c0e8821f7336cf464964a000000000000000000000000b5eba8cf74975dd7c2973471f10e5b29a6da69a5000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef0000000000000000000000000000000000000000000000000012c33c68e0aa400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010022a2c406f9a5bd4d87afebcc024bc1603221ef0cf625440ac99e4c689746e98b2108062d7891e9e7e1280703caeb514ceb14ea1698d4aa7c53adf296515673942ece42531b412ac86c9e186e4f63ffdd496ba4bc2aa0b31ebe86431a5fe44ec10c53e620302713d80a9a37dc3096e363340b55d2f9265011e69a20e3d41f0df3256d44337e4038b6c3498c9388220f2fd0510e522d5965f95dc43774ef14dcb42c28fb377abdf9dd20ba5edb759ca7c68898663dda21208b3a04684e0444ffec0b1ae3a0582a6379700fdfc1d0a2e1cf6a3691f406b26fc7d4a77c7972e2ece901bc4f195116026f71b3cd7cf08ead76a110d45256161b09d50b72fda6fb603e",
+        "output": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "calls": [
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x467972",
+          "gasUsed": "0x96",
+          "to": "0x0000000000000000000000000000000000000006",
+          "input": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000023df1bc9165e9c1c9b2bc036d8ebdd10e7aeae7e5e8019fde68aec7c818bb23e0b6c92080d37c5fb2ddf30892a33665e5478432ef3f71ac8768ecbbe62c7789200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x23df1bc9165e9c1c9b2bc036d8ebdd10e7aeae7e5e8019fde68aec7c818bb23e0b6c92080d37c5fb2ddf30892a33665e5478432ef3f71ac8768ecbbe62c77892",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x467646",
+          "gasUsed": "0x1770",
+          "to": "0x0000000000000000000000000000000000000007",
+          "input": "0x1c7b2adf45e046caea000956b2ecb2d8617e710d2a7bb201a95ea276f92307b42b15f07536f45948cf4abe6596637d902ffabb18c8c2f5c151544c294ce4a6720a3d213dffe898d9419083bfcb98bcbe839e638a1fe73b56dd7e2c73a8ebfd020000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x0ac150bdaec9090d5cfae204c7814599b411e1fa472f3be97f6de759186a5cb41ff96bc0b686b86ea9db6d7d176da6c148ead040daf4b8054f1560dd5ac7db0b",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x465d45",
+          "gasUsed": "0x96",
+          "to": "0x0000000000000000000000000000000000000006",
+          "input": "0x23df1bc9165e9c1c9b2bc036d8ebdd10e7aeae7e5e8019fde68aec7c818bb23e0b6c92080d37c5fb2ddf30892a33665e5478432ef3f71ac8768ecbbe62c778920ac150bdaec9090d5cfae204c7814599b411e1fa472f3be97f6de759186a5cb41ff96bc0b686b86ea9db6d7d176da6c148ead040daf4b8054f1560dd5ac7db0b00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x1f85fdd5da45be8a364400d1893c819ac26155bbc65528e429d807180347b1502e2fc657b13cce28d0c9f5acf33e34b73f87783cd9287a67e6ee4c1e0c97892e",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x465a0b",
+          "gasUsed": "0x1770",
+          "to": "0x0000000000000000000000000000000000000007",
+          "input": "0x1cecfe92882a8c835a47bf01bfa655cf628cbba7f81cf4042179fd13edcd6a390154bfbb2cb786ca247d4b69183d1751f267bbc7656be8d0f0e7a5a47e2c110120eccacadcc9d234f9d2aa58f0626ae09faa12ba654c0e8821f7336cf464964a0000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x1fd4cb2f888e36385b5454c03aefd6b74bfe4bcc38638a264445e8d8a81d440208b18344e9f8c66373baae8b2f78c1fbeb1883f2ec691c52631269814f53c4cf",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x464108",
+          "gasUsed": "0x96",
+          "to": "0x0000000000000000000000000000000000000006",
+          "input": "0x1f85fdd5da45be8a364400d1893c819ac26155bbc65528e429d807180347b1502e2fc657b13cce28d0c9f5acf33e34b73f87783cd9287a67e6ee4c1e0c97892e1fd4cb2f888e36385b5454c03aefd6b74bfe4bcc38638a264445e8d8a81d440208b18344e9f8c66373baae8b2f78c1fbeb1883f2ec691c52631269814f53c4cf00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x063c68946acb2efdd6ecd58059fd6734ea0d7ab8bc904e91806ee930d5c84cfc1255e4e85570747acd618555a5dc3a81b93c5030ad4e9b5b5869186b593198bc",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x463dcf",
+          "gasUsed": "0x1770",
+          "to": "0x0000000000000000000000000000000000000007",
+          "input": "0x1584616a7423efcc72f69ea84fa0b2bc01433677297f4e8351bebfc15bcd0cda0623755b1488526daa9fecf0e11b110dd6df12c461579d792e1db65af523c8be000000000000000000000000b5eba8cf74975dd7c2973471f10e5b29a6da69a50000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x04a7e4fd0d39d9f23f749e6501ac5cc7c489ef5dfe4a5f442009571fd066007b0359d449d9c9d8745fd2d0cf83b66a22f18d9dd427ab6b205678b7e72643b87d",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x4624cc",
+          "gasUsed": "0x96",
+          "to": "0x0000000000000000000000000000000000000006",
+          "input": "0x063c68946acb2efdd6ecd58059fd6734ea0d7ab8bc904e91806ee930d5c84cfc1255e4e85570747acd618555a5dc3a81b93c5030ad4e9b5b5869186b593198bc04a7e4fd0d39d9f23f749e6501ac5cc7c489ef5dfe4a5f442009571fd066007b0359d449d9c9d8745fd2d0cf83b66a22f18d9dd427ab6b205678b7e72643b87d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x25df0254b6724439970effbb8e2d6f2176315639050266b95350481525b3ac9e024085dd525b0aaf87d75916da3034bb475ad0dcca23af97d5e30f7c3062f89e",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x462192",
+          "gasUsed": "0x1770",
+          "to": "0x0000000000000000000000000000000000000007",
+          "input": "0x12fbb5bfca9d61357ba2d641604cf4852e21ef54faa180fe539c18994dc1da5a2f09dd9972a1af5f7bcfccf3d7ab600c9d898ea6d6933150ba0ae228ece17e5f000000000000000000000000213cfeb89529efc2eae2a502d4a8253fe4ae76ef0000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x17c90aded190e3509ac3247475fae93f312f2e3867d92e9ea5833bb44111af0a05bd5c632f477bd794353d12bb43d0e46f1cea4fea3a2400d31a4eb17bc8bd55",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x46088f",
+          "gasUsed": "0x96",
+          "to": "0x0000000000000000000000000000000000000006",
+          "input": "0x25df0254b6724439970effbb8e2d6f2176315639050266b95350481525b3ac9e024085dd525b0aaf87d75916da3034bb475ad0dcca23af97d5e30f7c3062f89e17c90aded190e3509ac3247475fae93f312f2e3867d92e9ea5833bb44111af0a05bd5c632f477bd794353d12bb43d0e46f1cea4fea3a2400d31a4eb17bc8bd5500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x12ec0a67624f1215fd883a3a5fcca8c0785353e9cf56fe6d75e206963501605303d9e14a786059615df95c691c388165e8d834954b589dbbef279125a33a3cfd",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x460555",
+          "gasUsed": "0x1770",
+          "to": "0x0000000000000000000000000000000000000007",
+          "input": "0x0adb513796fdf2103022c64151ce05f7c7a6d9200e8d819fa59e654fc4bfe83c2d64f72ef4eddf9ca032058ed2bf691758387e913a77cf99d6a3cfb37c8ba7ee0000000000000000000000000000000000000000000000000012c33c68e0aa400000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x1a2a828dcccf583c22d64d76fb614e7f7c8e07f81a40e06c29ac3b83f697659819472951a6a2a8aa949b6bb506a1adff999e31409a032ad054f1b15d85889623",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x45ec52",
+          "gasUsed": "0x96",
+          "to": "0x0000000000000000000000000000000000000006",
+          "input": "0x12ec0a67624f1215fd883a3a5fcca8c0785353e9cf56fe6d75e206963501605303d9e14a786059615df95c691c388165e8d834954b589dbbef279125a33a3cfd1a2a828dcccf583c22d64d76fb614e7f7c8e07f81a40e06c29ac3b83f697659819472951a6a2a8aa949b6bb506a1adff999e31409a032ad054f1b15d8588962300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x1ab67027d523194796a572e4bf959633737afe6d10d9e0e53fc3912348223491259697679259fad6deb1ba3e2238eda6efc2a882a01043be89ac2f4f2dbe83bb",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x45e917",
+          "gasUsed": "0x1770",
+          "to": "0x0000000000000000000000000000000000000007",
+          "input": "0x21e7c9bffda74bfd2c4393b6803d775545de6fa89145f4a23476241d9881b6610bbe41e52237ac13eb7b01f3cb999b7394d08734e71b1c3ada62713e17eb560c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x45d013",
+          "gasUsed": "0x96",
+          "to": "0x0000000000000000000000000000000000000006",
+          "input": "0x1ab67027d523194796a572e4bf959633737afe6d10d9e0e53fc3912348223491259697679259fad6deb1ba3e2238eda6efc2a882a01043be89ac2f4f2dbe83bb0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "output": "0x1ab67027d523194796a572e4bf959633737afe6d10d9e0e53fc3912348223491259697679259fad6deb1ba3e2238eda6efc2a882a01043be89ac2f4f2dbe83bb",
+          "type": "STATICCALL"
+         },
+         {
+          "from": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+          "gas": "0x45b5a7",
+          "gasUsed": "0x2c308",
+          "to": "0x0000000000000000000000000000000000000008",
+          "input": "0x22a2c406f9a5bd4d87afebcc024bc1603221ef0cf625440ac99e4c689746e98b0f5c4845689fb641d7283eb2b6960710ac6c807acf9d2010e8729980872689b32ece42531b412ac86c9e186e4f63ffdd496ba4bc2aa0b31ebe86431a5fe44ec10c53e620302713d80a9a37dc3096e363340b55d2f9265011e69a20e3d41f0df3256d44337e4038b6c3498c9388220f2fd0510e522d5965f95dc43774ef14dcb42c28fb377abdf9dd20ba5edb759ca7c68898663dda21208b3a04684e0444ffec2dbfc3ec62a3eee5a3b4b464bcf1f8527bbca12adea0f1f12033cd4f61b0e09119e55bd0b72c126da18665039556776642ff82e2f347f24fcea2475f4db087df1ae724ab134e5a7c6bd8a116fa5505b259522c0f164a5e8126e3ec7d34465f6e009f1bcdc853f8e3531756bb625b0d1dc014f4ab57c3f79f4f4e2e7ef7e0ead623a8ca5760457e726365b92fd0ceb486665797cd68c35dcffd8e4ae8066691e913ec7182c9fd68331a10f8be0fe885d730de5c7f89aa7d0b7bafaa009bbc9e3e1ab67027d523194796a572e4bf959633737afe6d10d9e0e53fc3912348223491259697679259fad6deb1ba3e2238eda6efc2a882a01043be89ac2f4f2dbe83bb198e9393920d483a7260bfb731fb5d25f1aa493335a9e71297e485b7aef312c21800deef121f1e76426a00665e5c4479674322d4f75edadd46debd5cd992f6ed090689d0585ff075ec9e99ad690c3395bc4b313370b38ef355acdadcd122975b12c85ea5db8c6deb4aab71808dcb408fe3d1e7690c43d37b4ce6cc0166fa7daa0b1ae3a0582a6379700fdfc1d0a2e1cf6a3691f406b26fc7d4a77c7972e2ece901bc4f195116026f71b3cd7cf08ead76a110d45256161b09d50b72fda6fb603e2f0c63d0c53b3dfbca27b6b43ae7fbf55a38d78a21470996485b03128accc20800556502356e37ed150db2e36531b0f275fd6835c0fc1945922e270b48c48a8602644c27b5dbd793592a70b735e22c798a5e309fa17a992a7dc2a050e01b298f194776b6a53439d7336f389d2a8f6651e40885f5ca2538b0dc9cb534fb23f7fa",
+          "output": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "type": "STATICCALL"
+         }
+        ],
+        "value": "0x0",
+        "type": "CALL"
+       },
+       {
+        "from": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+        "gas": "0x424c88",
+        "gasUsed": "0x0",
+        "to": "0xb5eba8cf74975dd7c2973471f10e5b29a6da69a5",
+        "input": "0x",
+        "value": "0xdcdf3773e8355c0",
+        "type": "CALL"
+       },
+       {
+        "from": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+        "gas": "0x4228fa",
+        "gasUsed": "0x0",
+        "to": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+        "input": "0x",
+        "value": "0x12c33c68e0aa40",
+        "type": "CALL"
+       }
+      ],
+      "value": "0x0",
+      "type": "CALL"
+     }
+    ],
+    "value": "0x0",
+    "type": "CALL"
+   },
+   "calls": {
+    "frames": [
+     {
+      "depth": 1,
+      "type": "CALL",
+      "to": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+      "gas": 5000000,
+      "gas_used": 521432,
+      "input_bytes": 548,
+      "selector": "0xb438689f",
+      "value": 0
+     },
+     {
+      "depth": 2,
+      "type": "STATICCALL",
+      "to": "0xb20c66c4de72433f3ce747b58b86830c459ca911",
+      "gas": 4896169,
+      "gas_used": 8291,
+      "input_bytes": 36,
+      "selector": "0x032bb443",
+      "value": 0
+     },
+     {
+      "depth": 3,
+      "type": "DELEGATECALL",
+      "to": "0x2573bac39ebe2901b4389cd468f2872cf7767faf",
+      "gas": 4814403,
+      "gas_used": 2885,
+      "input_bytes": 36,
+      "selector": "0x032bb443",
+      "value": 0
+     },
+     {
+      "depth": 2,
+      "type": "CALL",
+      "to": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+      "gas": 4884052,
+      "gas_used": 78769,
+      "input_bytes": 100,
+      "selector": "0x45a11cec",
+      "value": 0
+     },
+     {
+      "depth": 3,
+      "type": "DELEGATECALL",
+      "to": "0x84b0c75c1f6211450fec7289c32d717adadd702a",
+      "gas": 4802467,
+      "gas_used": 73375,
+      "input_bytes": 100,
+      "selector": "0x45a11cec",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "CALL",
+      "to": "0x5f6c97c6ad7bdd0ae7e0dd4ca33a4ed3fdabd4d7",
+      "gas": 4718469,
+      "gas_used": 12410,
+      "input_bytes": 36,
+      "selector": "0x2efbf384",
+      "value": 0
+     },
+     {
+      "depth": 5,
+      "type": "DELEGATECALL",
+      "to": "0xf4b067dd14e95bab89be928c07cb22e3c94e0daa",
+      "gas": 4639480,
+      "gas_used": 7022,
+      "input_bytes": 36,
+      "selector": "0x2efbf384",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "CALL",
+      "to": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+      "gas": 4690210,
+      "gas_used": 33924,
+      "input_bytes": 36,
+      "selector": "0x338610af",
+      "value": 0
+     },
+     {
+      "depth": 5,
+      "type": "DELEGATECALL",
+      "to": "0x9c97be37840f0e754bb7adb1b16fd0954a2ba248",
+      "gas": 4611663,
+      "gas_used": 28539,
+      "input_bytes": 36,
+      "selector": "0x338610af",
+      "value": 0
+     },
+     {
+      "depth": 6,
+      "type": "STATICCALL",
+      "to": "0x5efda50f22d34f262c29268506c5fa42cb56a1ce",
+      "gas": 4535996,
+      "gas_used": 5917,
+      "input_bytes": 4,
+      "selector": "0x9daafec7",
+      "value": 0
+     },
+     {
+      "depth": 7,
+      "type": "DELEGATECALL",
+      "to": "0xbf46f2222c0712caf2f13b8590732dbd964ce395",
+      "gas": 4459819,
+      "gas_used": 489,
+      "input_bytes": 4,
+      "selector": "0x9daafec7",
+      "value": 0
+     },
+     {
+      "depth": 6,
+      "type": "STATICCALL",
+      "to": "0x77777feddddffc19ff86db637967013e6c6a116c",
+      "gas": 4526622,
+      "gas_used": 2678,
+      "input_bytes": 36,
+      "selector": "0x70a08231",
+      "value": 0
+     },
+     {
+      "depth": 2,
+      "type": "CALL",
+      "to": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "gas": 4802788,
+      "gas_used": 400392,
+      "input_bytes": 516,
+      "selector": "0x21a0adb6",
+      "value": 0
+     },
+     {
+      "depth": 3,
+      "type": "CALL",
+      "to": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+      "gas": 4700489,
+      "gas_used": 240666,
+      "input_bytes": 516,
+      "selector": "0x695ef6f9",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "gas": 4618610,
+      "gas_used": 150,
+      "input_bytes": 192,
+      "selector": "0x00000000",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "gas": 4617798,
+      "gas_used": 6000,
+      "input_bytes": 128,
+      "selector": "0x1c7b2adf",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "gas": 4611397,
+      "gas_used": 150,
+      "input_bytes": 192,
+      "selector": "0x23df1bc9",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "gas": 4610571,
+      "gas_used": 6000,
+      "input_bytes": 128,
+      "selector": "0x1cecfe92",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "gas": 4604168,
+      "gas_used": 150,
+      "input_bytes": 192,
+      "selector": "0x1f85fdd5",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "gas": 4603343,
+      "gas_used": 6000,
+      "input_bytes": 128,
+      "selector": "0x1584616a",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "gas": 4596940,
+      "gas_used": 150,
+      "input_bytes": 192,
+      "selector": "0x063c6894",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "gas": 4596114,
+      "gas_used": 6000,
+      "input_bytes": 128,
+      "selector": "0x12fbb5bf",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "gas": 4589711,
+      "gas_used": 150,
+      "input_bytes": 192,
+      "selector": "0x25df0254",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "gas": 4588885,
+      "gas_used": 6000,
+      "input_bytes": 128,
+      "selector": "0x0adb5137",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "gas": 4582482,
+      "gas_used": 150,
+      "input_bytes": 192,
+      "selector": "0x12ec0a67",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "gas": 4581655,
+      "gas_used": 6000,
+      "input_bytes": 128,
+      "selector": "0x21e7c9bf",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "gas": 4575251,
+      "gas_used": 150,
+      "input_bytes": 192,
+      "selector": "0x1ab67027",
+      "value": 0
+     },
+     {
+      "depth": 4,
+      "type": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000008",
+      "gas": 4568487,
+      "gas_used": 181000,
+      "input_bytes": 768,
+      "selector": "0x22a2c406",
+      "value": 0
+     },
+     {
+      "depth": 3,
+      "type": "CALL",
+      "to": "0xb5eba8cf74975dd7c2973471f10e5b29a6da69a5",
+      "gas": 4344968,
+      "gas_used": 0,
+      "input_bytes": 0,
+      "selector": "0x",
+      "value": 994718786194200000
+     },
+     {
+      "depth": 3,
+      "type": "CALL",
+      "to": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+      "gas": 4335866,
+      "gas_used": 0,
+      "input_bytes": 0,
+      "selector": "0x",
+      "value": 5281213805800000
+     }
+    ],
+    "verifier": {
+     "frame_to": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+     "frame_type": "CALL",
+     "frame_depth": 3,
+     "frame_gas_used": 240666,
+     "frame_selector": "0x695ef6f9",
+     "frame_input_bytes": 516,
+     "precompile_calls": [
+      [
+       "ecAdd",
+       150
+      ],
+      [
+       "ecMul",
+       6000
+      ],
+      [
+       "ecAdd",
+       150
+      ],
+      [
+       "ecMul",
+       6000
+      ],
+      [
+       "ecAdd",
+       150
+      ],
+      [
+       "ecMul",
+       6000
+      ],
+      [
+       "ecAdd",
+       150
+      ],
+      [
+       "ecMul",
+       6000
+      ],
+      [
+       "ecAdd",
+       150
+      ],
+      [
+       "ecMul",
+       6000
+      ],
+      [
+       "ecAdd",
+       150
+      ],
+      [
+       "ecMul",
+       6000
+      ],
+      [
+       "ecAdd",
+       150
+      ],
+      [
+       "ecPairing",
+       181000
+      ]
+     ],
+     "precompile_gas": 218050,
+     "ec_mul_calls": 6,
+     "ec_add_calls": 7,
+     "pairing_input_bytes": 768,
+     "pairs": 4
+    },
+    "errors": []
+   },
+   "struct_trace_gas": 521432,
+   "step_trace": {
+    "steps": 9878,
+    "gas_at_first_step": 4978092,
+    "reservoir_values": [
+     0
+    ],
+    "depth_first": 1,
+    "sstores": [
+     {
+      "i": 1841,
+      "depth": 3,
+      "address": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+      "key": "0x710f570bd011b26c1a69d4014ae9b8e08611652a4fa96c5336c52a5f365b42d9",
+      "value": "0x216112f568e34427eb8",
+      "gas_cost": 10100,
+      "state_gas": 0
+     },
+     {
+      "i": 2766,
+      "depth": 5,
+      "address": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+      "key": "0x1",
+      "value": "0xaeb5e447ff8bbd31b2bcf",
+      "gas_cost": 10100,
+      "state_gas": 0
+     },
+     {
+      "i": 3244,
+      "depth": 2,
+      "address": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "key": "0x68",
+      "value": "0x2ff6c",
+      "gas_cost": 10100,
+      "state_gas": 0
+     },
+     {
+      "i": 9668,
+      "depth": 2,
+      "address": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "key": "0x29f3e66208a4f4ef1487ce0d291cf5a21b1b13c3070ac93116657d6b46e0225c",
+      "value": "0x1",
+      "gas_cost": 10100,
+      "state_gas": 97920
+     }
+    ],
+    "state_gas_steps": [
+     {
+      "op": "CALL",
+      "depth": 1,
+      "i": 3088,
+      "own_state_gas": 0,
+      "reported": 97920,
+      "sstore_state_gas_inside": 97920
+     },
+     {
+      "op": "SSTORE",
+      "depth": 2,
+      "i": 9668,
+      "own_state_gas": 97920
+     }
+    ],
+    "calls": [
+     {
+      "i": 299,
+      "depth": 1,
+      "op": "STATICCALL",
+      "to": "0xb20c66c4de72433f3ce747b58b86830c459ca911",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4973994,
+      "gas_after": 4965594,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 364,
+      "depth": 2,
+      "op": "DELEGATECALL",
+      "to": "0x2573bac39ebe2901b4389cd468f2872cf7767faf",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4893822,
+      "gas_after": 4887937,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 849,
+      "depth": 1,
+      "op": "CALL",
+      "to": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4961676,
+      "gas_after": 4882807,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 914,
+      "depth": 2,
+      "op": "DELEGATECALL",
+      "to": "0x84b0c75c1f6211450fec7289c32d717adadd702a",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4881696,
+      "gas_after": 4805321,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 1393,
+      "depth": 3,
+      "op": "CALL",
+      "to": "0x5f6c97c6ad7bdd0ae7e0dd4ca33a4ed3fdabd4d7",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4793465,
+      "gas_after": 4780955,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 1458,
+      "depth": 4,
+      "op": "DELEGATECALL",
+      "to": "0xf4b067dd14e95bab89be928c07cb22e3c94e0daa",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4716122,
+      "gas_after": 4706100,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 1924,
+      "depth": 3,
+      "op": "CALL",
+      "to": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4764757,
+      "gas_after": 4730733,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 1989,
+      "depth": 4,
+      "op": "DELEGATECALL",
+      "to": "0x9c97be37840f0e754bb7adb1b16fd0954a2ba248",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4687863,
+      "gas_after": 4656324,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 2127,
+      "depth": 5,
+      "op": "STATICCALL",
+      "to": "0x5efda50f22d34f262c29268506c5fa42cb56a1ce",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4608095,
+      "gas_after": 4602078,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 2201,
+      "depth": 6,
+      "op": "DELEGATECALL",
+      "to": "0xbf46f2222c0712caf2f13b8590732dbd964ce395",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4533609,
+      "gas_after": 4530120,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 2478,
+      "depth": 5,
+      "op": "STATICCALL",
+      "to": "0x77777feddddffc19ff86db637967013e6c6a116c",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4598573,
+      "gas_after": 4595795,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 3088,
+      "depth": 1,
+      "op": "CALL",
+      "to": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4879122,
+      "gas_after": 4478630,
+      "state_gas_reported": 97920
+     },
+     {
+      "i": 3596,
+      "depth": 2,
+      "op": "CALL",
+      "to": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+      "value": 0,
+      "entered": true,
+      "gas_before": 4775199,
+      "gas_after": 4534433,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 5979,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4692029,
+      "gas_after": 4691771,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 6146,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4691200,
+      "gas_after": 4685096,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 6262,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4684701,
+      "gas_after": 4684443,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 6432,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4683858,
+      "gas_after": 4677754,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 6548,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4677358,
+      "gas_after": 4677100,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 6718,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4676515,
+      "gas_after": 4670411,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 6834,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4670015,
+      "gas_after": 4669757,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 7004,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4669171,
+      "gas_after": 4663068,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 7120,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4662671,
+      "gas_after": 4662413,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 7290,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4661828,
+      "gas_after": 4655724,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 7406,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4655327,
+      "gas_after": 4655069,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 7576,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000007",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4654483,
+      "gas_after": 4648379,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 7692,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000006",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4647982,
+      "gas_after": 4647724,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 9563,
+      "depth": 3,
+      "op": "STATICCALL",
+      "to": "0x0000000000000000000000000000000000000008",
+      "value": 0,
+      "entered": false,
+      "gas_before": 4641102,
+      "gas_after": 4460002,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 9713,
+      "depth": 2,
+      "op": "CALL",
+      "to": "0xb5eba8cf74975dd7c2973471f10e5b29a6da69a5",
+      "value": 994718786194200000,
+      "entered": false,
+      "gas_before": 4425899,
+      "gas_after": 4413899,
+      "state_gas_reported": 0
+     },
+     {
+      "i": 9761,
+      "depth": 2,
+      "op": "CALL",
+      "to": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+      "value": 5281213805800000,
+      "entered": false,
+      "gas_before": 4413752,
+      "gas_after": 4404652,
+      "state_gas_reported": 0
+     }
+    ],
+    "refund_counter_last": 0,
+    "gas_cost_by_op": {
+     "ADD": [
+      633,
+      1899
+     ],
+     "AND": [
+      103,
+      309
+     ],
+     "CALL": [
+      7,
+      32498442
+     ],
+     "CALLDATACOPY": [
+      9,
+      242
+     ],
+     "CALLDATALOAD": [
+      40,
+      120
+     ],
+     "CALLDATASIZE": [
+      32,
+      64
+     ],
+     "CALLER": [
+      4,
+      8
+     ],
+     "CALLVALUE": [
+      9,
+      18
+     ],
+     "CODECOPY": [
+      38,
+      1040
+     ],
+     "CODESIZE": [
+      38,
+      76
+     ],
+     "DELEGATECALL": [
+      5,
+      23342832
+     ],
+     "DIV": [
+      10,
+      50
+     ],
+     "DUP1": [
+      495,
+      1485
+     ],
+     "DUP10": [
+      7,
+      21
+     ],
+     "DUP11": [
+      18,
+      54
+     ],
+     "DUP12": [
+      1,
+      3
+     ],
+     "DUP13": [
+      3,
+      9
+     ],
+     "DUP14": [
+      13,
+      39
+     ],
+     "DUP16": [
+      1,
+      3
+     ],
+     "DUP2": [
+      575,
+      1725
+     ],
+     "DUP3": [
+      238,
+      714
+     ],
+     "DUP4": [
+      217,
+      651
+     ],
+     "DUP5": [
+      107,
+      321
+     ],
+     "DUP6": [
+      85,
+      255
+     ],
+     "DUP7": [
+      44,
+      132
+     ],
+     "DUP8": [
+      27,
+      81
+     ],
+     "DUP9": [
+      6,
+      18
+     ],
+     "EQ": [
+      56,
+      168
+     ],
+     "EXP": [
+      2,
+      70
+     ],
+     "EXTCODESIZE": [
+      8,
+      24800
+     ],
+     "GAS": [
+      29,
+      58
+     ],
+     "GT": [
+      41,
+      123
+     ],
+     "ISZERO": [
+      132,
+      396
+     ],
+     "JUMP": [
+      442,
+      3536
+     ],
+     "JUMPDEST": [
+      715,
+      715
+     ],
+     "JUMPI": [
+      346,
+      3460
+     ],
+     "KECCAK256": [
+      9,
+      378
+     ],
+     "LOG1": [
+      1,
+      1262
+     ],
+     "LOG2": [
+      1,
+      1893
+     ],
+     "LT": [
+      147,
+      441
+     ],
+     "MLOAD": [
+      359,
+      1077
+     ],
+     "MOD": [
+      1,
+      5
+     ],
+     "MSTORE": [
+      482,
+      2244
+     ],
+     "MUL": [
+      134,
+      670
+     ],
+     "NOT": [
+      7,
+      21
+     ],
+     "OR": [
+      3,
+      9
+     ],
+     "POP": [
+      626,
+      1252
+     ],
+     "PUSH1": [
+      1454,
+      4362
+     ],
+     "PUSH2": [
+      819,
+      2457
+     ],
+     "PUSH20": [
+      24,
+      72
+     ],
+     "PUSH3": [
+      4,
+      12
+     ],
+     "PUSH31": [
+      2,
+      6
+     ],
+     "PUSH32": [
+      62,
+      186
+     ],
+     "PUSH4": [
+      74,
+      222
+     ],
+     "PUSH5": [
+      2,
+      6
+     ],
+     "PUSH8": [
+      3,
+      9
+     ],
+     "RETURN": [
+      10,
+      0
+     ],
+     "RETURNDATACOPY": [
+      5,
+      42
+     ],
+     "RETURNDATASIZE": [
+      17,
+      34
+     ],
+     "SHL": [
+      40,
+      120
+     ],
+     "SHR": [
+      14,
+      42
+     ],
+     "SLOAD": [
+      23,
+      42300
+     ],
+     "SLT": [
+      11,
+      33
+     ],
+     "SSTORE": [
+      4,
+      40400
+     ],
+     "STATICCALL": [
+      17,
+      78305987
+     ],
+     "STOP": [
+      4,
+      0
+     ],
+     "SUB": [
+      99,
+      297
+     ],
+     "SWAP1": [
+      482,
+      1446
+     ],
+     "SWAP10": [
+      1,
+      3
+     ],
+     "SWAP13": [
+      1,
+      3
+     ],
+     "SWAP14": [
+      1,
+      3
+     ],
+     "SWAP2": [
+      240,
+      720
+     ],
+     "SWAP3": [
+      105,
+      315
+     ],
+     "SWAP4": [
+      22,
+      66
+     ],
+     "SWAP5": [
+      8,
+      24
+     ],
+     "SWAP6": [
+      12,
+      36
+     ],
+     "SWAP7": [
+      3,
+      9
+     ],
+     "SWAP8": [
+      2,
+      6
+     ],
+     "SWAP9": [
+      6,
+      18
+     ],
+     "TIMESTAMP": [
+      1,
+      2
+     ]
+    },
+    "written_slots": [
+     {
+      "address": "0x58e8dcc13be9780fc42e8723d8ead4cf46943df2",
+      "key": "0x710f570bd011b26c1a69d4014ae9b8e08611652a4fa96c5336c52a5f365b42d9",
+      "before": "0x00000000000000000000000000000000000000000000021623559bd1b5ed135d",
+      "after": "0x000000000000000000000000000000000000000000000216112f568e34427eb8",
+      "zero_to_nonzero": false,
+      "nonzero_to_zero": false
+     },
+     {
+      "address": "0x5b3f656c80e8ddb9ec01dd9018815576e9238c29",
+      "key": "0x1",
+      "before": "0x0000000000000000000000000000000000000000000aeb5dfe6c614e43d8f9f0",
+      "after": "0x0000000000000000000000000000000000000000000aeb5e447ff8bbd31b2bcf",
+      "zero_to_nonzero": false,
+      "nonzero_to_zero": false
+     },
+     {
+      "address": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "key": "0x68",
+      "before": "0x000000000000000000000000000000000000000000000000000000000002ff6b",
+      "after": "0x000000000000000000000000000000000000000000000000000000000002ff6c",
+      "zero_to_nonzero": false,
+      "nonzero_to_zero": false
+     },
+     {
+      "address": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "key": "0x29f3e66208a4f4ef1487ce0d291cf5a21b1b13c3070ac93116657d6b46e0225c",
+      "before": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "after": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "zero_to_nonzero": true,
+      "nonzero_to_zero": false
+     }
+    ],
+    "slots_zero_to_nonzero": 1,
+    "value_transfers": [
+     {
+      "to": "0xb5eba8cf74975dd7c2973471f10e5b29a6da69a5",
+      "value": 994718786194200000,
+      "depth": 2,
+      "existed_before": true,
+      "state_gas_reported_on_call": 0
+     },
+     {
+      "to": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+      "value": 5281213805800000,
+      "depth": 2,
+      "existed_before": true,
+      "state_gas_reported_on_call": 0
+     }
+    ]
+   },
+   "intrinsic_gas": 21908
+  }
+ },
+ "checks": {
+  "control_original_limit_gas_equals_mined": true,
+  "control_gas_equals_mined": true,
+  "control_logs_equal_mined": true,
+  "amsterdam_logs_equal_mined_without_eth_transfer_logs": true,
+  "amsterdam_eth_transfer_logs": 2,
+  "control_status": "0x1",
+  "amsterdam_status": "0x1",
+  "gas_difference_control_minus_mined": 0,
+  "control_call_frames_equal_mined": true,
+  "control_verifier_frame_gas_equals_mined": true,
+  "control_new_slots_equal_mined_state_diff": true,
+  "amsterdam_new_slots_charged_equal_zero_to_nonzero": true,
+  "amsterdam_verifier_gas_equals_control": true
+ },
+ "split": {
+  "control": {
+   "rules": "osaka",
+   "receipt_gas": 406812,
+   "intrinsic_base": 21000,
+   "intrinsic_calldata": 6908,
+   "intrinsic_gas": 27908,
+   "intrinsic_matches_formula": true,
+   "access_list_entries": 0,
+   "verifier": 240666,
+   "verifier_kind": "gasUsed of the verifier contract's call frame",
+   "verifier_precompile_gas": 218050,
+   "state_gas_new_storage": 0,
+   "new_slots_charged": 0,
+   "state_gas_new_accounts": 0,
+   "new_accounts_charged": 0,
+   "everything_else_net_of_refund": 138238,
+   "refund_counter": 0,
+   "calldata_floor": 38270,
+   "floor_binds": false
+  },
+  "amsterdam": {
+   "rules": "amsterdam",
+   "receipt_gas": 521432,
+   "intrinsic_base": 15000,
+   "intrinsic_calldata": 6908,
+   "intrinsic_gas": 21908,
+   "intrinsic_matches_formula": true,
+   "access_list_entries": 0,
+   "verifier": 240666,
+   "verifier_kind": "gasUsed of the verifier contract's call frame",
+   "verifier_precompile_gas": 218050,
+   "state_gas_new_storage": 97920,
+   "new_slots_charged": 1,
+   "state_gas_new_accounts": 0,
+   "new_accounts_charged": 0,
+   "everything_else_net_of_refund": 160938,
+   "refund_counter": 0,
+   "calldata_floor": 50072,
+   "floor_binds": false
+  }
+ },
+ "amsterdam_minus_control": {
+  "same_step_count": true,
+  "same_opcode_counts": true,
+  "receipt_gas": 114620,
+  "intrinsic": -6000,
+  "state_gas": 97920,
+  "refund": 0,
+  "regular_gas_of_non_call_opcodes": {
+   "EXTCODESIZE": 4000,
+   "SSTORE": 11700
+  },
+  "residual_on_call_opcodes": 7000
+ }
+}

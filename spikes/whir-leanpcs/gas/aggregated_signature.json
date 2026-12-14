@@ -1,0 +1,105 @@
+{
+  "four_slot_totals": [
+    {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 784475
+    },
+    {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 667113
+    },
+    {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 940960
+    },
+    {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 1012544
+    },
+    {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 812719
+    },
+    {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 695357
+    }
+  ],
+  "aggregated_cases": [
+    {
+      "auth": "leanSPHINCS aggregated",
+      "pcs": false,
+      "slots": 4,
+      "rlp_bytes": [
+        109,
+        11,
+        2603
+      ],
+      "content_bytes": 2723,
+      "standard_ex_state": 421039,
+      "floor_ex_state": 216272,
+      "state": 391680,
+      "total": 812719
+    },
+    {
+      "auth": "leanSPHINCS aggregated",
+      "pcs": true,
+      "slots": 4,
+      "rlp_bytes": [
+        109,
+        181,
+        11,
+        2603
+      ],
+      "content_bytes": 2904,
+      "standard_ex_state": 303677,
+      "floor_ex_state": 287856,
+      "state": 391680,
+      "total": 695357
+    },
+    {
+      "auth": "leanSPHINCS aggregated",
+      "pcs": false,
+      "slots": 1,
+      "rlp_bytes": [
+        109,
+        11,
+        2603
+      ],
+      "content_bytes": 2723,
+      "standard_ex_state": 421039,
+      "floor_ex_state": 216272,
+      "state": 97920,
+      "total": 518959
+    },
+    {
+      "auth": "leanSPHINCS aggregated",
+      "pcs": true,
+      "slots": 1,
+      "rlp_bytes": [
+        109,
+        181,
+        11,
+        2603
+      ],
+      "content_bytes": 2904,
+      "standard_ex_state": 303677,
+      "floor_ex_state": 287856,
+      "state": 97920,
+      "total": 401597
+    }
+  ],
+  "margin_over_floor_leanpcs": 15821,
+  "with_two_ml_kem_ciphertexts": {
+    "standard_ex_state": 337469,
+    "floor_ex_state": 423024,
+    "total": 814704
+  },
+  "max_calldata_bytes_under_cap": 262144
+}

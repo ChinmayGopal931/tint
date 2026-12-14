@@ -1,0 +1,1310 @@
+{
+  "prague_recorded_anvil_1.3.1": {
+    "rules": "pre",
+    "verifier_call_gas": 201218,
+    "median_receipt_gas": {
+      "transfer_change_0": 402814,
+      "transfer_change_3": 432840,
+      "withdrawal_change_0": 335554,
+      "withdrawal_change_3": 339619
+    },
+    "receipt_gas_by_seed": {
+      "transfer_change_0": [
+        402814,
+        402814,
+        402778
+      ],
+      "transfer_change_3": [
+        432828,
+        432840,
+        432840
+      ],
+      "withdrawal_change_0": [
+        335554,
+        335554,
+        335554
+      ],
+      "withdrawal_change_3": [
+        339619,
+        339655,
+        339607
+      ]
+    },
+    "split": {
+      "transfer_change_0": {
+        "median": {
+          "receipt_gas": 402814,
+          "intrinsic_and_calldata": 38948,
+          "verifier_call": 201218,
+          "state_gas": 0,
+          "everything_else_net_of_refund": 162648,
+          "regular_gas": 402814,
+          "calldata_floor": 65870,
+          "floor_binds": false,
+          "refund": null
+        },
+        "by_seed": [
+          {
+            "seed": 1,
+            "receipt_gas": 402814,
+            "intrinsic_and_calldata": 38948,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 162648,
+            "refund": null,
+            "regular_gas": 402814,
+            "calldata_floor": 65870,
+            "floor_binds": false,
+            "tx_data_bytes": 2276,
+            "zero_bytes": 1539,
+            "block_gas_used": null,
+            "intrinsic_state_refund_source": "computed"
+          },
+          {
+            "seed": 2,
+            "receipt_gas": 402814,
+            "intrinsic_and_calldata": 38948,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 162648,
+            "refund": null,
+            "regular_gas": 402814,
+            "calldata_floor": 65870,
+            "floor_binds": false,
+            "tx_data_bytes": 2276,
+            "zero_bytes": 1539,
+            "block_gas_used": null,
+            "intrinsic_state_refund_source": "computed"
+          },
+          {
+            "seed": 3,
+            "receipt_gas": 402778,
+            "intrinsic_and_calldata": 38912,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 162648,
+            "refund": null,
+            "regular_gas": 402778,
+            "calldata_floor": 65780,
+            "floor_binds": false,
+            "tx_data_bytes": 2276,
+            "zero_bytes": 1542,
+            "block_gas_used": null,
+            "intrinsic_state_refund_source": "computed"
+          }
+        ]
+      },
+      "transfer_change_3": {
+        "median": {
+          "receipt_gas": 432840,
+          "intrinsic_and_calldata": 43616,
+          "verifier_call": 201218,
+          "state_gas": 0,
+          "everything_else_net_of_refund": 188006,
+          "regular_gas": 432840,
+          "calldata_floor": 77540,
+          "floor_binds": false,
+          "refund": null
+        },
+        "by_seed": [
+          {
+            "seed": 1,
+            "receipt_gas": 432828,
+            "intrinsic_and_calldata": 43604,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 188006,
+            "refund": null,
+            "regular_gas": 432828,
+            "calldata_floor": 77510,
+            "floor_binds": false,
+            "tx_data_bytes": 2564,
+            "zero_bytes": 1535,
+            "block_gas_used": null,
+            "intrinsic_state_refund_source": "computed"
+          },
+          {
+            "seed": 2,
+            "receipt_gas": 432840,
+            "intrinsic_and_calldata": 43616,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 188006,
+            "refund": null,
+            "regular_gas": 432840,
+            "calldata_floor": 77540,
+            "floor_binds": false,
+            "tx_data_bytes": 2564,
+            "zero_bytes": 1534,
+            "block_gas_used": null,
+            "intrinsic_state_refund_source": "computed"
+          },
+          {
+            "seed": 3,
+            "receipt_gas": 432840,
+            "intrinsic_and_calldata": 43616,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 188006,
+            "refund": null,
+            "regular_gas": 432840,
+            "calldata_floor": 77540,
+            "floor_binds": false,
+            "tx_data_bytes": 2564,
+            "zero_bytes": 1534,
+            "block_gas_used": null,
+            "intrinsic_state_refund_source": "computed"
+          }
+        ]
+      },
+      "withdrawal_change_0": {
+        "median": {
+          "receipt_gas": 335554,
+          "intrinsic_and_calldata": 35248,
+          "verifier_call": 201218,
+          "state_gas": 0,
+          "everything_else_net_of_refund": 99088,
+          "regular_gas": 335554,
+          "calldata_floor": 56620,
+          "floor_binds": false,
+          "refund": null
+        },
+        "by_seed": [
+          {
+            "seed": 1,
+            "receipt_gas": 335554,
+            "intrinsic_and_calldata": 35248,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 99088,
+            "refund": null,
+            "regular_gas": 335554,
+            "calldata_floor": 56620,
+            "floor_binds": false,
+            "tx_data_bytes": 2020,
+            "zero_bytes": 1506,
+            "block_gas_used": null,
+            "intrinsic_state_refund_source": "computed"
+          },
+          {
+            "seed": 2,
+            "receipt_gas": 335554,
+            "intrinsic_and_calldata": 35248,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 99088,
+            "refund": null,
+            "regular_gas": 335554,
+            "calldata_floor": 56620,
+            "floor_binds": false,
+            "tx_data_bytes": 2020,
+            "zero_bytes": 1506,
+            "block_gas_used": null,
+            "intrinsic_state_refund_source": "computed"
+          },
+          {
+            "seed": 3,
+            "receipt_gas": 335554,
+            "intrinsic_and_calldata": 35248,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 99088,
+            "refund": null,
+            "regular_gas": 335554,
+            "calldata_floor": 56620,
+            "floor_binds": false,
+            "tx_data_bytes": 2020,
+            "zero_bytes": 1506,
+            "block_gas_used": null,
+            "intrinsic_state_refund_source": "computed"
+          }
+        ]
+      },
+      "withdrawal_change_3": {
+        "median": {
+          "receipt_gas": 339619,
+          "intrinsic_and_calldata": 34712,
+          "verifier_call": 201218,
+          "state_gas": 0,
+          "everything_else_net_of_refund": 103689,
+          "regular_gas": 339619,
+          "calldata_floor": 55280,
+          "floor_binds": false,
+          "refund": null
+        },
+        "by_seed": [
+          {
+            "seed": 1,
+            "receipt_gas": 339619,
+            "intrinsic_and_calldata": 34712,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 103689,
+            "refund": null,
+            "regular_gas": 339619,
+            "calldata_floor": 55280,
+            "floor_binds": false,
+            "tx_data_bytes": 1988,
+            "zero_bytes": 1508,
+            "block_gas_used": null,
+            "intrinsic_state_refund_source": "computed"
+          },
+          {
+            "seed": 2,
+            "receipt_gas": 339655,
+            "intrinsic_and_calldata": 34748,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 103689,
+            "refund": null,
+            "regular_gas": 339655,
+            "calldata_floor": 55370,
+            "floor_binds": false,
+            "tx_data_bytes": 1988,
+            "zero_bytes": 1505,
+            "block_gas_used": null,
+            "intrinsic_state_refund_source": "computed"
+          },
+          {
+            "seed": 3,
+            "receipt_gas": 339607,
+            "intrinsic_and_calldata": 34700,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 103689,
+            "refund": null,
+            "regular_gas": 339607,
+            "calldata_floor": 55250,
+            "floor_binds": false,
+            "tx_data_bytes": 1988,
+            "zero_bytes": 1509,
+            "block_gas_used": null,
+            "intrinsic_state_refund_source": "computed"
+          }
+        ]
+      }
+    },
+    "rows_identical_to_recorded_prague": true
+  },
+  "prague_anvil_1.10.1": {
+    "rules": "pre",
+    "verifier_call_gas": 201218,
+    "median_receipt_gas": {
+      "transfer_change_0": 402814,
+      "transfer_change_3": 432840,
+      "withdrawal_change_0": 335554,
+      "withdrawal_change_3": 339619
+    },
+    "receipt_gas_by_seed": {
+      "transfer_change_0": [
+        402814,
+        402814,
+        402778
+      ],
+      "transfer_change_3": [
+        432828,
+        432840,
+        432840
+      ],
+      "withdrawal_change_0": [
+        335554,
+        335554,
+        335554
+      ],
+      "withdrawal_change_3": [
+        339619,
+        339655,
+        339607
+      ]
+    },
+    "client": [
+      "anvil/v1.10.1"
+    ],
+    "hardfork_reported": [
+      "Prague"
+    ],
+    "receipt_keys": [
+      "blockHash",
+      "blockNumber",
+      "blockTimestamp",
+      "contractAddress",
+      "cumulativeGasUsed",
+      "effectiveGasPrice",
+      "from",
+      "gasUsed",
+      "logs",
+      "logsBloom",
+      "status",
+      "to",
+      "transactionHash",
+      "transactionIndex",
+      "type"
+    ],
+    "block_gas_used_equals_receipt_gas_in_every_row": true,
+    "split": {
+      "transfer_change_0": {
+        "median": {
+          "receipt_gas": 402814,
+          "intrinsic_and_calldata": 38948,
+          "verifier_call": 201218,
+          "state_gas": 0,
+          "everything_else_net_of_refund": 162648,
+          "regular_gas": 402814,
+          "calldata_floor": 65870,
+          "floor_binds": false,
+          "refund": 0
+        },
+        "by_seed": [
+          {
+            "seed": 1,
+            "receipt_gas": 402814,
+            "intrinsic_and_calldata": 38948,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 162648,
+            "refund": 0,
+            "regular_gas": 402814,
+            "calldata_floor": 65870,
+            "floor_binds": false,
+            "tx_data_bytes": 2276,
+            "zero_bytes": 1539,
+            "block_gas_used": 402814,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 2,
+            "receipt_gas": 402814,
+            "intrinsic_and_calldata": 38948,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 162648,
+            "refund": 0,
+            "regular_gas": 402814,
+            "calldata_floor": 65870,
+            "floor_binds": false,
+            "tx_data_bytes": 2276,
+            "zero_bytes": 1539,
+            "block_gas_used": 402814,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 3,
+            "receipt_gas": 402778,
+            "intrinsic_and_calldata": 38912,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 162648,
+            "refund": 0,
+            "regular_gas": 402778,
+            "calldata_floor": 65780,
+            "floor_binds": false,
+            "tx_data_bytes": 2276,
+            "zero_bytes": 1542,
+            "block_gas_used": 402778,
+            "intrinsic_state_refund_source": "step trace"
+          }
+        ]
+      },
+      "transfer_change_3": {
+        "median": {
+          "receipt_gas": 432840,
+          "intrinsic_and_calldata": 43616,
+          "verifier_call": 201218,
+          "state_gas": 0,
+          "everything_else_net_of_refund": 188006,
+          "regular_gas": 432840,
+          "calldata_floor": 77540,
+          "floor_binds": false,
+          "refund": 0
+        },
+        "by_seed": [
+          {
+            "seed": 1,
+            "receipt_gas": 432828,
+            "intrinsic_and_calldata": 43604,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 188006,
+            "refund": 0,
+            "regular_gas": 432828,
+            "calldata_floor": 77510,
+            "floor_binds": false,
+            "tx_data_bytes": 2564,
+            "zero_bytes": 1535,
+            "block_gas_used": 432828,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 2,
+            "receipt_gas": 432840,
+            "intrinsic_and_calldata": 43616,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 188006,
+            "refund": 0,
+            "regular_gas": 432840,
+            "calldata_floor": 77540,
+            "floor_binds": false,
+            "tx_data_bytes": 2564,
+            "zero_bytes": 1534,
+            "block_gas_used": 432840,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 3,
+            "receipt_gas": 432840,
+            "intrinsic_and_calldata": 43616,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 188006,
+            "refund": 0,
+            "regular_gas": 432840,
+            "calldata_floor": 77540,
+            "floor_binds": false,
+            "tx_data_bytes": 2564,
+            "zero_bytes": 1534,
+            "block_gas_used": 432840,
+            "intrinsic_state_refund_source": "step trace"
+          }
+        ]
+      },
+      "withdrawal_change_0": {
+        "median": {
+          "receipt_gas": 335554,
+          "intrinsic_and_calldata": 35248,
+          "verifier_call": 201218,
+          "state_gas": 0,
+          "everything_else_net_of_refund": 99088,
+          "regular_gas": 335554,
+          "calldata_floor": 56620,
+          "floor_binds": false,
+          "refund": 4800
+        },
+        "by_seed": [
+          {
+            "seed": 1,
+            "receipt_gas": 335554,
+            "intrinsic_and_calldata": 35248,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 99088,
+            "refund": 4800,
+            "regular_gas": 335554,
+            "calldata_floor": 56620,
+            "floor_binds": false,
+            "tx_data_bytes": 2020,
+            "zero_bytes": 1506,
+            "block_gas_used": 335554,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 2,
+            "receipt_gas": 335554,
+            "intrinsic_and_calldata": 35248,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 99088,
+            "refund": 4800,
+            "regular_gas": 335554,
+            "calldata_floor": 56620,
+            "floor_binds": false,
+            "tx_data_bytes": 2020,
+            "zero_bytes": 1506,
+            "block_gas_used": 335554,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 3,
+            "receipt_gas": 335554,
+            "intrinsic_and_calldata": 35248,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 99088,
+            "refund": 4800,
+            "regular_gas": 335554,
+            "calldata_floor": 56620,
+            "floor_binds": false,
+            "tx_data_bytes": 2020,
+            "zero_bytes": 1506,
+            "block_gas_used": 335554,
+            "intrinsic_state_refund_source": "step trace"
+          }
+        ]
+      },
+      "withdrawal_change_3": {
+        "median": {
+          "receipt_gas": 339619,
+          "intrinsic_and_calldata": 34712,
+          "verifier_call": 201218,
+          "state_gas": 0,
+          "everything_else_net_of_refund": 103689,
+          "regular_gas": 339619,
+          "calldata_floor": 55280,
+          "floor_binds": false,
+          "refund": 0
+        },
+        "by_seed": [
+          {
+            "seed": 1,
+            "receipt_gas": 339619,
+            "intrinsic_and_calldata": 34712,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 103689,
+            "refund": 0,
+            "regular_gas": 339619,
+            "calldata_floor": 55280,
+            "floor_binds": false,
+            "tx_data_bytes": 1988,
+            "zero_bytes": 1508,
+            "block_gas_used": 339619,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 2,
+            "receipt_gas": 339655,
+            "intrinsic_and_calldata": 34748,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 103689,
+            "refund": 0,
+            "regular_gas": 339655,
+            "calldata_floor": 55370,
+            "floor_binds": false,
+            "tx_data_bytes": 1988,
+            "zero_bytes": 1505,
+            "block_gas_used": 339655,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 3,
+            "receipt_gas": 339607,
+            "intrinsic_and_calldata": 34700,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 103689,
+            "refund": 0,
+            "regular_gas": 339607,
+            "calldata_floor": 55250,
+            "floor_binds": false,
+            "tx_data_bytes": 1988,
+            "zero_bytes": 1509,
+            "block_gas_used": 339607,
+            "intrinsic_state_refund_source": "step trace"
+          }
+        ]
+      }
+    },
+    "rows_identical_to_recorded_prague": true
+  },
+  "osaka_anvil_1.10.1": {
+    "rules": "pre",
+    "verifier_call_gas": 201218,
+    "median_receipt_gas": {
+      "transfer_change_0": 402814,
+      "transfer_change_3": 432840,
+      "withdrawal_change_0": 335554,
+      "withdrawal_change_3": 339619
+    },
+    "receipt_gas_by_seed": {
+      "transfer_change_0": [
+        402814,
+        402814,
+        402778
+      ],
+      "transfer_change_3": [
+        432828,
+        432840,
+        432840
+      ],
+      "withdrawal_change_0": [
+        335554,
+        335554,
+        335554
+      ],
+      "withdrawal_change_3": [
+        339619,
+        339655,
+        339607
+      ]
+    },
+    "client": [
+      "anvil/v1.10.1"
+    ],
+    "hardfork_reported": [
+      "Osaka"
+    ],
+    "receipt_keys": [
+      "blockHash",
+      "blockNumber",
+      "blockTimestamp",
+      "contractAddress",
+      "cumulativeGasUsed",
+      "effectiveGasPrice",
+      "from",
+      "gasUsed",
+      "logs",
+      "logsBloom",
+      "status",
+      "to",
+      "transactionHash",
+      "transactionIndex",
+      "type"
+    ],
+    "block_gas_used_equals_receipt_gas_in_every_row": true,
+    "split": {
+      "transfer_change_0": {
+        "median": {
+          "receipt_gas": 402814,
+          "intrinsic_and_calldata": 38948,
+          "verifier_call": 201218,
+          "state_gas": 0,
+          "everything_else_net_of_refund": 162648,
+          "regular_gas": 402814,
+          "calldata_floor": 65870,
+          "floor_binds": false,
+          "refund": 0
+        },
+        "by_seed": [
+          {
+            "seed": 1,
+            "receipt_gas": 402814,
+            "intrinsic_and_calldata": 38948,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 162648,
+            "refund": 0,
+            "regular_gas": 402814,
+            "calldata_floor": 65870,
+            "floor_binds": false,
+            "tx_data_bytes": 2276,
+            "zero_bytes": 1539,
+            "block_gas_used": 402814,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 2,
+            "receipt_gas": 402814,
+            "intrinsic_and_calldata": 38948,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 162648,
+            "refund": 0,
+            "regular_gas": 402814,
+            "calldata_floor": 65870,
+            "floor_binds": false,
+            "tx_data_bytes": 2276,
+            "zero_bytes": 1539,
+            "block_gas_used": 402814,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 3,
+            "receipt_gas": 402778,
+            "intrinsic_and_calldata": 38912,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 162648,
+            "refund": 0,
+            "regular_gas": 402778,
+            "calldata_floor": 65780,
+            "floor_binds": false,
+            "tx_data_bytes": 2276,
+            "zero_bytes": 1542,
+            "block_gas_used": 402778,
+            "intrinsic_state_refund_source": "step trace"
+          }
+        ]
+      },
+      "transfer_change_3": {
+        "median": {
+          "receipt_gas": 432840,
+          "intrinsic_and_calldata": 43616,
+          "verifier_call": 201218,
+          "state_gas": 0,
+          "everything_else_net_of_refund": 188006,
+          "regular_gas": 432840,
+          "calldata_floor": 77540,
+          "floor_binds": false,
+          "refund": 0
+        },
+        "by_seed": [
+          {
+            "seed": 1,
+            "receipt_gas": 432828,
+            "intrinsic_and_calldata": 43604,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 188006,
+            "refund": 0,
+            "regular_gas": 432828,
+            "calldata_floor": 77510,
+            "floor_binds": false,
+            "tx_data_bytes": 2564,
+            "zero_bytes": 1535,
+            "block_gas_used": 432828,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 2,
+            "receipt_gas": 432840,
+            "intrinsic_and_calldata": 43616,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 188006,
+            "refund": 0,
+            "regular_gas": 432840,
+            "calldata_floor": 77540,
+            "floor_binds": false,
+            "tx_data_bytes": 2564,
+            "zero_bytes": 1534,
+            "block_gas_used": 432840,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 3,
+            "receipt_gas": 432840,
+            "intrinsic_and_calldata": 43616,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 188006,
+            "refund": 0,
+            "regular_gas": 432840,
+            "calldata_floor": 77540,
+            "floor_binds": false,
+            "tx_data_bytes": 2564,
+            "zero_bytes": 1534,
+            "block_gas_used": 432840,
+            "intrinsic_state_refund_source": "step trace"
+          }
+        ]
+      },
+      "withdrawal_change_0": {
+        "median": {
+          "receipt_gas": 335554,
+          "intrinsic_and_calldata": 35248,
+          "verifier_call": 201218,
+          "state_gas": 0,
+          "everything_else_net_of_refund": 99088,
+          "regular_gas": 335554,
+          "calldata_floor": 56620,
+          "floor_binds": false,
+          "refund": 4800
+        },
+        "by_seed": [
+          {
+            "seed": 1,
+            "receipt_gas": 335554,
+            "intrinsic_and_calldata": 35248,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 99088,
+            "refund": 4800,
+            "regular_gas": 335554,
+            "calldata_floor": 56620,
+            "floor_binds": false,
+            "tx_data_bytes": 2020,
+            "zero_bytes": 1506,
+            "block_gas_used": 335554,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 2,
+            "receipt_gas": 335554,
+            "intrinsic_and_calldata": 35248,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 99088,
+            "refund": 4800,
+            "regular_gas": 335554,
+            "calldata_floor": 56620,
+            "floor_binds": false,
+            "tx_data_bytes": 2020,
+            "zero_bytes": 1506,
+            "block_gas_used": 335554,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 3,
+            "receipt_gas": 335554,
+            "intrinsic_and_calldata": 35248,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 99088,
+            "refund": 4800,
+            "regular_gas": 335554,
+            "calldata_floor": 56620,
+            "floor_binds": false,
+            "tx_data_bytes": 2020,
+            "zero_bytes": 1506,
+            "block_gas_used": 335554,
+            "intrinsic_state_refund_source": "step trace"
+          }
+        ]
+      },
+      "withdrawal_change_3": {
+        "median": {
+          "receipt_gas": 339619,
+          "intrinsic_and_calldata": 34712,
+          "verifier_call": 201218,
+          "state_gas": 0,
+          "everything_else_net_of_refund": 103689,
+          "regular_gas": 339619,
+          "calldata_floor": 55280,
+          "floor_binds": false,
+          "refund": 0
+        },
+        "by_seed": [
+          {
+            "seed": 1,
+            "receipt_gas": 339619,
+            "intrinsic_and_calldata": 34712,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 103689,
+            "refund": 0,
+            "regular_gas": 339619,
+            "calldata_floor": 55280,
+            "floor_binds": false,
+            "tx_data_bytes": 1988,
+            "zero_bytes": 1508,
+            "block_gas_used": 339619,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 2,
+            "receipt_gas": 339655,
+            "intrinsic_and_calldata": 34748,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 103689,
+            "refund": 0,
+            "regular_gas": 339655,
+            "calldata_floor": 55370,
+            "floor_binds": false,
+            "tx_data_bytes": 1988,
+            "zero_bytes": 1505,
+            "block_gas_used": 339655,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 3,
+            "receipt_gas": 339607,
+            "intrinsic_and_calldata": 34700,
+            "verifier_call": 201218,
+            "state_gas": 0,
+            "everything_else_net_of_refund": 103689,
+            "refund": 0,
+            "regular_gas": 339607,
+            "calldata_floor": 55250,
+            "floor_binds": false,
+            "tx_data_bytes": 1988,
+            "zero_bytes": 1509,
+            "block_gas_used": 339607,
+            "intrinsic_state_refund_source": "step trace"
+          }
+        ]
+      }
+    },
+    "rows_identical_to_recorded_prague": true
+  },
+  "amsterdam_anvil_1.10.1": {
+    "rules": "amsterdam",
+    "verifier_call_gas": 201218,
+    "median_receipt_gas": {
+      "transfer_change_0": 764094,
+      "transfer_change_3": 808520,
+      "withdrawal_change_0": 514078,
+      "withdrawal_change_3": 524959
+    },
+    "receipt_gas_by_seed": {
+      "transfer_change_0": [
+        764094,
+        764094,
+        764058
+      ],
+      "transfer_change_3": [
+        808508,
+        808520,
+        808520
+      ],
+      "withdrawal_change_0": [
+        514078,
+        514078,
+        514078
+      ],
+      "withdrawal_change_3": [
+        524959,
+        524995,
+        524947
+      ]
+    },
+    "client": [
+      "anvil/v1.10.1"
+    ],
+    "hardfork_reported": [
+      "Amsterdam"
+    ],
+    "receipt_keys": [
+      "blockHash",
+      "blockNumber",
+      "blockTimestamp",
+      "contractAddress",
+      "cumulativeGasUsed",
+      "effectiveGasPrice",
+      "from",
+      "gasUsed",
+      "logs",
+      "logsBloom",
+      "status",
+      "to",
+      "transactionHash",
+      "transactionIndex",
+      "type"
+    ],
+    "block_gas_used_equals_receipt_gas_in_every_row": true,
+    "split": {
+      "transfer_change_0": {
+        "median": {
+          "receipt_gas": 764094,
+          "intrinsic_and_calldata": 32948,
+          "verifier_call": 201218,
+          "state_gas": 391680,
+          "everything_else_net_of_refund": 138248,
+          "regular_gas": 372414,
+          "calldata_floor": 160664,
+          "floor_binds": false,
+          "refund": 0
+        },
+        "by_seed": [
+          {
+            "seed": 1,
+            "receipt_gas": 764094,
+            "intrinsic_and_calldata": 32948,
+            "verifier_call": 201218,
+            "state_gas": 391680,
+            "everything_else_net_of_refund": 138248,
+            "refund": 0,
+            "regular_gas": 372414,
+            "calldata_floor": 160664,
+            "floor_binds": false,
+            "tx_data_bytes": 2276,
+            "zero_bytes": 1539,
+            "block_gas_used": 764094,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 2,
+            "receipt_gas": 764094,
+            "intrinsic_and_calldata": 32948,
+            "verifier_call": 201218,
+            "state_gas": 391680,
+            "everything_else_net_of_refund": 138248,
+            "refund": 0,
+            "regular_gas": 372414,
+            "calldata_floor": 160664,
+            "floor_binds": false,
+            "tx_data_bytes": 2276,
+            "zero_bytes": 1539,
+            "block_gas_used": 764094,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 3,
+            "receipt_gas": 764058,
+            "intrinsic_and_calldata": 32912,
+            "verifier_call": 201218,
+            "state_gas": 391680,
+            "everything_else_net_of_refund": 138248,
+            "refund": 0,
+            "regular_gas": 372378,
+            "calldata_floor": 160664,
+            "floor_binds": false,
+            "tx_data_bytes": 2276,
+            "zero_bytes": 1542,
+            "block_gas_used": 764058,
+            "intrinsic_state_refund_source": "step trace"
+          }
+        ]
+      },
+      "transfer_change_3": {
+        "median": {
+          "receipt_gas": 808520,
+          "intrinsic_and_calldata": 37616,
+          "verifier_call": 201218,
+          "state_gas": 391680,
+          "everything_else_net_of_refund": 178006,
+          "regular_gas": 416840,
+          "calldata_floor": 179096,
+          "floor_binds": false,
+          "refund": 0
+        },
+        "by_seed": [
+          {
+            "seed": 1,
+            "receipt_gas": 808508,
+            "intrinsic_and_calldata": 37604,
+            "verifier_call": 201218,
+            "state_gas": 391680,
+            "everything_else_net_of_refund": 178006,
+            "refund": 0,
+            "regular_gas": 416828,
+            "calldata_floor": 179096,
+            "floor_binds": false,
+            "tx_data_bytes": 2564,
+            "zero_bytes": 1535,
+            "block_gas_used": 808508,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 2,
+            "receipt_gas": 808520,
+            "intrinsic_and_calldata": 37616,
+            "verifier_call": 201218,
+            "state_gas": 391680,
+            "everything_else_net_of_refund": 178006,
+            "refund": 0,
+            "regular_gas": 416840,
+            "calldata_floor": 179096,
+            "floor_binds": false,
+            "tx_data_bytes": 2564,
+            "zero_bytes": 1534,
+            "block_gas_used": 808520,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 3,
+            "receipt_gas": 808520,
+            "intrinsic_and_calldata": 37616,
+            "verifier_call": 201218,
+            "state_gas": 391680,
+            "everything_else_net_of_refund": 178006,
+            "refund": 0,
+            "regular_gas": 416840,
+            "calldata_floor": 179096,
+            "floor_binds": false,
+            "tx_data_bytes": 2564,
+            "zero_bytes": 1534,
+            "block_gas_used": 808520,
+            "intrinsic_state_refund_source": "step trace"
+          }
+        ]
+      },
+      "withdrawal_change_0": {
+        "median": {
+          "receipt_gas": 514078,
+          "intrinsic_and_calldata": 29248,
+          "verifier_call": 201218,
+          "state_gas": 195840,
+          "everything_else_net_of_refund": 87772,
+          "regular_gas": 318238,
+          "calldata_floor": 144280,
+          "floor_binds": false,
+          "refund": 11616
+        },
+        "by_seed": [
+          {
+            "seed": 1,
+            "receipt_gas": 514078,
+            "intrinsic_and_calldata": 29248,
+            "verifier_call": 201218,
+            "state_gas": 195840,
+            "everything_else_net_of_refund": 87772,
+            "refund": 11616,
+            "regular_gas": 318238,
+            "calldata_floor": 144280,
+            "floor_binds": false,
+            "tx_data_bytes": 2020,
+            "zero_bytes": 1506,
+            "block_gas_used": 514078,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 2,
+            "receipt_gas": 514078,
+            "intrinsic_and_calldata": 29248,
+            "verifier_call": 201218,
+            "state_gas": 195840,
+            "everything_else_net_of_refund": 87772,
+            "refund": 11616,
+            "regular_gas": 318238,
+            "calldata_floor": 144280,
+            "floor_binds": false,
+            "tx_data_bytes": 2020,
+            "zero_bytes": 1506,
+            "block_gas_used": 514078,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 3,
+            "receipt_gas": 514078,
+            "intrinsic_and_calldata": 29248,
+            "verifier_call": 201218,
+            "state_gas": 195840,
+            "everything_else_net_of_refund": 87772,
+            "refund": 11616,
+            "regular_gas": 318238,
+            "calldata_floor": 144280,
+            "floor_binds": false,
+            "tx_data_bytes": 2020,
+            "zero_bytes": 1506,
+            "block_gas_used": 514078,
+            "intrinsic_state_refund_source": "step trace"
+          }
+        ]
+      },
+      "withdrawal_change_3": {
+        "median": {
+          "receipt_gas": 524959,
+          "intrinsic_and_calldata": 28712,
+          "verifier_call": 201218,
+          "state_gas": 195840,
+          "everything_else_net_of_refund": 99189,
+          "regular_gas": 329119,
+          "calldata_floor": 142232,
+          "floor_binds": false,
+          "refund": 0
+        },
+        "by_seed": [
+          {
+            "seed": 1,
+            "receipt_gas": 524959,
+            "intrinsic_and_calldata": 28712,
+            "verifier_call": 201218,
+            "state_gas": 195840,
+            "everything_else_net_of_refund": 99189,
+            "refund": 0,
+            "regular_gas": 329119,
+            "calldata_floor": 142232,
+            "floor_binds": false,
+            "tx_data_bytes": 1988,
+            "zero_bytes": 1508,
+            "block_gas_used": 524959,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 2,
+            "receipt_gas": 524995,
+            "intrinsic_and_calldata": 28748,
+            "verifier_call": 201218,
+            "state_gas": 195840,
+            "everything_else_net_of_refund": 99189,
+            "refund": 0,
+            "regular_gas": 329155,
+            "calldata_floor": 142232,
+            "floor_binds": false,
+            "tx_data_bytes": 1988,
+            "zero_bytes": 1505,
+            "block_gas_used": 524995,
+            "intrinsic_state_refund_source": "step trace"
+          },
+          {
+            "seed": 3,
+            "receipt_gas": 524947,
+            "intrinsic_and_calldata": 28700,
+            "verifier_call": 201218,
+            "state_gas": 195840,
+            "everything_else_net_of_refund": 99189,
+            "refund": 0,
+            "regular_gas": 329107,
+            "calldata_floor": 142232,
+            "floor_binds": false,
+            "tx_data_bytes": 1988,
+            "zero_bytes": 1509,
+            "block_gas_used": 524947,
+            "intrinsic_state_refund_source": "step trace"
+          }
+        ]
+      }
+    },
+    "rows_identical_to_recorded_prague": false
+  },
+  "amsterdam_minus_prague_anvil_1.10.1": {
+    "transfer_change_0": {
+      "receipt_gas": 361280,
+      "intrinsic": -6000,
+      "state_gas": 391680,
+      "refund": 0,
+      "regular_gas_of_non_call_opcodes": {
+        "EXTCODESIZE": 500,
+        "SSTORE": -25300
+      },
+      "residual_on_call_opcodes": 400,
+      "verifier_call_gas": 0
+    },
+    "transfer_change_3": {
+      "receipt_gas": 375680,
+      "intrinsic": -6000,
+      "state_gas": 391680,
+      "refund": 0,
+      "regular_gas_of_non_call_opcodes": {
+        "EXTCODESIZE": 500,
+        "SSTORE": -10900
+      },
+      "residual_on_call_opcodes": 400,
+      "verifier_call_gas": 0
+    },
+    "withdrawal_change_0": {
+      "receipt_gas": 178524,
+      "intrinsic": -6000,
+      "state_gas": 195840,
+      "refund": -6816,
+      "regular_gas_of_non_call_opcodes": {
+        "EXTCODESIZE": 500,
+        "SSTORE": -5400
+      },
+      "residual_on_call_opcodes": 400,
+      "verifier_call_gas": 0
+    },
+    "withdrawal_change_3": {
+      "receipt_gas": 185340,
+      "intrinsic": -6000,
+      "state_gas": 195840,
+      "refund": 0,
+      "regular_gas_of_non_call_opcodes": {
+        "EXTCODESIZE": 500,
+        "SSTORE": -5400
+      },
+      "residual_on_call_opcodes": 400,
+      "verifier_call_gas": 0
+    }
+  },
+  "osaka_minus_prague_anvil_1.10.1": {
+    "transfer_change_0": {
+      "receipt_gas": 0,
+      "intrinsic": 0,
+      "state_gas": 0,
+      "refund": 0,
+      "regular_gas_of_non_call_opcodes": {},
+      "residual_on_call_opcodes": 0,
+      "verifier_call_gas": 0
+    },
+    "transfer_change_3": {
+      "receipt_gas": 0,
+      "intrinsic": 0,
+      "state_gas": 0,
+      "refund": 0,
+      "regular_gas_of_non_call_opcodes": {},
+      "residual_on_call_opcodes": 0,
+      "verifier_call_gas": 0
+    },
+    "withdrawal_change_0": {
+      "receipt_gas": 0,
+      "intrinsic": 0,
+      "state_gas": 0,
+      "refund": 0,
+      "regular_gas_of_non_call_opcodes": {},
+      "residual_on_call_opcodes": 0,
+      "verifier_call_gas": 0
+    },
+    "withdrawal_change_3": {
+      "receipt_gas": 0,
+      "intrinsic": 0,
+      "state_gas": 0,
+      "refund": 0,
+      "regular_gas_of_non_call_opcodes": {},
+      "residual_on_call_opcodes": 0,
+      "verifier_call_gas": 0
+    }
+  }
+}

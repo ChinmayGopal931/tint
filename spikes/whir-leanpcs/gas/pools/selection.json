@@ -1,0 +1,38 @@
+{
+  "notes": [
+    "Candidates come from find_txs.py over blocks 26,610,341 to 26,630,340 (raw/candidates.json).",
+    "prescreen.py read the receipts of the newest eight of each kind (raw/prescreen.json).",
+    "The transactions below are the newest of each kind, with these choices made by hand: relayed Tornado withdrawals from two pool sizes, one withdrawal to an account that did not exist yet for Tornado and for Privacy Pools, and three RAILGUN shapes plus one two-in three-out transfer.",
+    "Every chosen transaction reproduced its mined gas exactly in the control replay, so none had to be replaced."
+  ],
+  "tornado": [
+    {"hash": "0x71678bc8a17bfafc169493536a8ddd00cf703c27ee7cc6088e934595bd4ac56e", "kind": "relayer, via router", "note": "0.1 ETH pool"},
+    {"hash": "0xe4e2acd29efd8f71d4e6a9e2a7df5320044e392ad0507b23d350dd35f513b427", "kind": "relayer, via router", "note": "1 ETH pool"},
+    {"hash": "0x4d9fc7e45f68bad9bea52287a10d0c67d77c50c6e553449146c2b4a8cefe29a2", "kind": "relayer, via router", "note": "1 ETH pool"},
+    {"hash": "0x2828d8586fad1deaf0d71c6ad967b3476cbbcc9e0e2167d4eb43ae5fedc35dd0", "kind": "relayer, via router, new recipient", "note": "0.1 ETH pool, recipient account did not exist"},
+    {"hash": "0xefc2b432ea7ee798212427220021f62e5706b031b4dda303ab0eda28de2cedd2", "kind": "direct, via router", "note": "10 ETH pool, relayer field zero"},
+    {"hash": "0x9016b23717d7fa10d89d841e2c906a7bde3ae3c5f767627ef42b4d8de95596a8", "kind": "direct, via router", "note": "1 ETH pool, relayer field zero"},
+    {"hash": "0x08b1ea5c2387bb52c05b06bfcf672e2805662f0d229fe80b961a02e14c9c5d35", "kind": "direct, to the pool", "note": "100 ETH pool, relayer field zero"},
+    {"hash": "0xe975faa6016b119a917577f5273c45a81954f25080e9805959851b2fbd848aa4", "kind": "direct, to the pool", "note": "100 ETH pool, relayer field zero"}
+  ],
+  "railgun": [
+    {"hash": "0x5fa94b4d10965ba7b023c07cabf72ab3186661afe7f0dc562309af388b975eeb", "kind": "1 in, 2 out", "public_inputs_from_calldata": 5},
+    {"hash": "0xcb87616676fff2b9533be8ab718d2434f57c3c381b94e0bfe7c66015f0fdd945", "kind": "1 in, 2 out", "public_inputs_from_calldata": 5, "note": "spends from tree 4"},
+    {"hash": "0x30e6ad31ec2a2a2404a564d4eeb244133840b91cb2d7bd4d3446e383a29b5d61", "kind": "1 in, 2 out", "public_inputs_from_calldata": 5},
+    {"hash": "0x8ea0e04c507dba7a6feea4aa676796639f00058a04b897cccadef4e10afdc1b1", "kind": "2 in, 2 out", "public_inputs_from_calldata": 6},
+    {"hash": "0x27c947799c042ab8cad40a042c0cc86287c517bb15a65663b6cd78ed2daffb00", "kind": "2 in, 2 out", "public_inputs_from_calldata": 6},
+    {"hash": "0xe87d3a618f1710397bd4ebe3f1be3c37c68847f72b6fcb60bdd67751b68a0680", "kind": "2 in, 2 out", "public_inputs_from_calldata": 6},
+    {"hash": "0x0a1401b341fc17c5550b6a77e9a20249baf1510eb44ce1d8092a8f1e901e62e3", "kind": "1 in, 3 out", "public_inputs_from_calldata": 6},
+    {"hash": "0x65cba848ffb65cfae88aad68fd8b31d32ce16a0fb6191161481229c528d56efc", "kind": "1 in, 3 out", "public_inputs_from_calldata": 6},
+    {"hash": "0x34c0a2e4103721fa7b7447c9434a7e93bb4b09ce016b61e0ba9c3df2e957bebe", "kind": "1 in, 3 out", "public_inputs_from_calldata": 6},
+    {"hash": "0x61febde46e0b2131fb6dba46d50014f0b36c6302c064d075f21d4227136c5688", "kind": "2 in, 3 out", "public_inputs_from_calldata": 7}
+  ],
+  "privacy_pools": [
+    {"hash": "0xb632baa09bb1e0804e2c6a79ae1a6598dfc88115e6afa42b896aca4e70b9fc4a", "kind": "relay, ETH pool", "note": "the root index moves from 0 to 1, which fills one more empty slot"},
+    {"hash": "0x1507532e4002894df88c18ff78880ca77c8465774ee81d51a52846eea5641aaf", "kind": "relay, ETH pool"},
+    {"hash": "0xdb4f61683646e5b7dfd0ad8db01b644ce8c1d554803931ccded2023e2ad1b301", "kind": "relay, ETH pool"},
+    {"hash": "0x3e365f13e415161a848d4a2c7269acad09b24d33adecd86ecfd193467b49ef16", "kind": "relay, ETH pool"},
+    {"hash": "0xd1937a43dbf9c6884a5871f0e14ac28b336768f15719e1cf2a76f008e95b1144", "kind": "relay, ETH pool, new recipient", "note": "recipient account did not exist"}
+  ],
+  "set_aside": []
+}

@@ -1,0 +1,50 @@
+{
+ "block": 26630392,
+ "tornado": {
+  "0.1": {
+   "pool": "0x12D66f87A04A9E220743712cE6d9bB1B5616B8Fc",
+   "denomination_wei": 100000000000000000,
+   "verifier": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+   "code_bytes": 6615
+  },
+  "1": {
+   "pool": "0x47CE0C6eD5B0Ce3d3A51fdb1C52DC66a7c3c2936",
+   "denomination_wei": 1000000000000000000,
+   "verifier": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+   "code_bytes": 5191
+  },
+  "10": {
+   "pool": "0x910Cbd523D972eb0a6f4cAe4618aD62622b39DbF",
+   "denomination_wei": 10000000000000000000,
+   "verifier": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+   "code_bytes": 5191
+  },
+  "100": {
+   "pool": "0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
+   "denomination_wei": 100000000000000000000,
+   "verifier": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+   "code_bytes": 5191
+  },
+  "router_code_bytes": 5725
+ },
+ "railgun": {
+  "proxy": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+  "eip1967_implementation": "0xd662c4b1f22aceb0beacdf3a493de6f478686a0c",
+  "code_bytes": 1646
+ },
+ "privacy_pools": {
+  "eth_pool_ENTRYPOINT": "0x6818809eefce719e480a7526d76bd3e561526b46",
+  "eth_pool_WITHDRAWAL_VERIFIER": "0x022891f938ae7fdc8ab9ead0fbf50aba8c897d6d",
+  "eth_pool_ASSET": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "eth_pool_SCOPE": "0x0adeaec0e1538a417bf70421cc25c90da5269c128097beb58d8cbc22dadfae43",
+  "entrypoint_eip1967_implementation": "0x15e355024de1cdc74addea7ebdf98418ba5b1a2c",
+  "entrypoint_scopeToPool": "0xf241d57c6debae225c0f2e6ea1529373c9a9c9fb"
+ },
+ "matches": {
+  "privacy_pools_pool_points_at_entrypoint": true,
+  "privacy_pools_pool_points_at_verifier": true,
+  "privacy_pools_entrypoint_implementation": false,
+  "privacy_pools_entrypoint_maps_scope_to_pool": true,
+  "tornado_denominations": true
+ }
+}

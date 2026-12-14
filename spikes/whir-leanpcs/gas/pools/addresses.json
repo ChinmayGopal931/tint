@@ -1,0 +1,32 @@
+{
+  "tornado": {
+    "eth_pools": {
+      "0.1": "0x12D66f87A04A9E220743712cE6d9bB1B5616B8Fc",
+      "1": "0x47CE0C6eD5B0Ce3d3A51fdb1C52DC66a7c3c2936",
+      "10": "0x910Cbd523D972eb0a6f4cAe4618aD62622b39DbF",
+      "100": "0xA160cdAB225685dA1d56aa342Ad8841c3b53f291"
+    },
+    "router": "0xd90e2f925DA726b50C4Ed8D0Fb90Ad053324F31b",
+    "relayer_registry_proxy": "0x58E8dCC13BE9780fC42E8723D8EaD4CF46943dF2",
+    "source": [
+      "https://github.com/tornadocash/tornado-cli/blob/378ddf8b8b92a4924037d7b64a94dbfd5a7dd6e8/config.js (netId1.eth.instanceAddress, netId1.proxy)",
+      "https://github.com/tornadocash/docs/blob/b91f1a469ff7c7094e535fd41c4586d1080869c4/general/tornado-cash-smart-contracts.md (pool table, Tornado Router, relayer registry proxy; branch en)",
+      "https://github.com/tornadocash/tornado-classic-ui/blob/a83fae0772c8da084c0e76b3a756b456f5b9f5bb/networkConfig.js (netId1 instanceAddress, tornado-router.contract.tornadocash.eth)"
+    ]
+  },
+  "railgun": {
+    "proxy": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+    "source": [
+      "https://github.com/Railgun-Community/shared-models/blob/b37e643ef38e3df554deffa33f40530b20ce9065/src/models/network-config.ts (RailgunProxyContract[NetworkName.Ethereum])"
+    ]
+  },
+  "privacy_pools": {
+    "entrypoint": "0x6818809eefce719e480a7526d76bd3e561526b46",
+    "entrypoint_implementation": "0xdd8aa0560a08e39c0b3a84bba356bc025afbd4c1",
+    "eth_pool": "0xf241d57c6debae225c0f2e6ea1529373c9a9c9fb",
+    "withdrawal_verifier": "0x022891f938ae7fdc8ab9ead0fbf50aba8c897d6d",
+    "source": [
+      "https://github.com/0xbow-io/privacy-pools-core/blob/6f82c0b7ca0e8cfdbcb693cc15af35a457ab978a/docs/docs/deployments.md (Ethereum Mainnet table)"
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+anvil Version: 1.3.1-nightly | Commit SHA: d24e733a32a027d2e8732bb2cfc5998d0efc56ca | Build Timestamp: 2025-08-09T06:02:16.059183000Z (1754719336) | Build Profile: maxperf
+anvil/v1.3.1  --hardfork prague  reports hardFork=Prague
+probe                                           observed       pre      glam glam state block obs block pred  matches
+value transfer to existing EOA                     21000     21000     21000          0     21000      21000  both
+zero-value call to existing EOA                    21000     21000     15000          0     21000      15000  prague_osaka
+value transfer to self                             21000     21000     12000          0     21000      12000  prague_osaka
+value transfer creating a new account              21000     21000    204600     183600     21000     183600  prague_osaka
+zero-value call to non-existent account            21000     21000     15000          0     21000      15000  prague_osaka
+1000 nonzero calldata bytes to EOA                 61000     61000     79000          0     61000      79000  prague_osaka
+1000 zero calldata bytes to EOA                    31000     31000     79000          0     31000      79000  prague_osaka
+deploy store probe (8 bytes of code)               54856     54856    220102     195840     54856     195840  prague_osaka
+deploy bal probe (6 bytes of code)                 54424     54424    217010     192780     54424     192780  prague_osaka
+deploy ext probe (6 bytes of code)                 54424     54424    217010     192780     54424     192780  prague_osaka
+deploy call probe (15 bytes of code)               56320     56320    230876     206550     56320     206550  prague_osaka
+deploy fwd probe (24 bytes of code)                58254     58254    244780     220320     58254     220320  prague_osaka
+SSTORE 0 -> 1 in a fresh slot                      43392     43392    125312      97920     43392      97920  prague_osaka
+SSTORE 1 -> 2 in an existing slot                  26292     26292     27392          0     26292      27392  prague_osaka
+SSTORE 2 -> 0 clearing a slot                      21670     21670     21904          0     21670      27380  prague_osaka
+SSTORE 0 -> 1 in a fresh slot, gas limit 20,00     43392     43392    125312      97920     43392      97920  prague_osaka
+BALANCE of a cold account                          23772     23772     18172          0     23772      18172  prague_osaka
+EXTCODESIZE of a cold account                      23772     23772     18272          0     23772      18272  prague_osaka
+STATICCALL to a cold account                       23786     23786     18186          0     23786      18186  prague_osaka
+nested CALL whose callee writes a fresh slot       46409     46409    128729      97920     46409      97920  prague_osaka
+step trace fresh_slot:
+    {"depth": 1, "gas": 978720, "gasCost": 3, "op": "PUSH1", "pc": 0}
+    {"depth": 1, "gas": 978717, "gasCost": 3, "op": "CALLDATALOAD", "pc": 2}
+    {"depth": 1, "gas": 978714, "gasCost": 3, "op": "PUSH1", "pc": 3}
+    {"depth": 1, "gas": 978711, "gasCost": 3, "op": "CALLDATALOAD", "pc": 5}
+    {"depth": 1, "gas": 978708, "gasCost": 22100, "op": "SSTORE", "pc": 6}
+    {"depth": 1, "gas": 956608, "gasCost": 0, "op": "STOP", "pc": 7}
+step trace clear_slot:
+    {"depth": 1, "gas": 978732, "gasCost": 3, "op": "PUSH1", "pc": 0}
+    {"depth": 1, "gas": 978729, "gasCost": 3, "op": "CALLDATALOAD", "pc": 2}
+    {"depth": 1, "gas": 978726, "gasCost": 3, "op": "PUSH1", "pc": 3}
+    {"depth": 1, "gas": 978723, "gasCost": 3, "op": "CALLDATALOAD", "pc": 5}
+    {"depth": 1, "gas": 978720, "gasCost": 5000, "op": "SSTORE", "pc": 6}
+    {"depth": 1, "gas": 973720, "gasCost": 0, "op": "STOP", "pc": 7, "refund": 4800}
+step trace fresh_slot_gas_limit_20m:
+    {"depth": 1, "gas": 19978720, "gasCost": 3, "op": "PUSH1", "pc": 0}
+    {"depth": 1, "gas": 19978717, "gasCost": 3, "op": "CALLDATALOAD", "pc": 2}
+    {"depth": 1, "gas": 19978714, "gasCost": 3, "op": "PUSH1", "pc": 3}
+    {"depth": 1, "gas": 19978711, "gasCost": 3, "op": "CALLDATALOAD", "pc": 5}
+    {"depth": 1, "gas": 19978708, "gasCost": 22100, "op": "SSTORE", "pc": 6}
+    {"depth": 1, "gas": 19956608, "gasCost": 0, "op": "STOP", "pc": 7}
+step trace nested_call_fresh_slot:
+    {"depth": 1, "gas": 978352, "gasCost": 3, "op": "PUSH1", "pc": 0}
+    {"depth": 1, "gas": 978349, "gasCost": 3, "op": "PUSH1", "pc": 2}
+    {"depth": 1, "gas": 978346, "gasCost": 3, "op": "PUSH1", "pc": 4}
+    {"depth": 1, "gas": 978343, "gasCost": 15, "op": "CALLDATACOPY", "pc": 6}
+    {"depth": 1, "gas": 978328, "gasCost": 3, "op": "PUSH1", "pc": 7}
+    {"depth": 1, "gas": 978325, "gasCost": 3, "op": "PUSH1", "pc": 9}
+    {"depth": 1, "gas": 978322, "gasCost": 3, "op": "PUSH1", "pc": 11}
+    {"depth": 1, "gas": 978319, "gasCost": 3, "op": "PUSH1", "pc": 13}
+    {"depth": 1, "gas": 978316, "gasCost": 3, "op": "PUSH1", "pc": 15}
+    {"depth": 1, "gas": 978313, "gasCost": 3, "op": "PUSH1", "pc": 17}
+    {"depth": 1, "gas": 978310, "gasCost": 3, "op": "CALLDATALOAD", "pc": 19}
+    {"depth": 1, "gas": 978307, "gasCost": 2, "op": "GAS", "pc": 20}
+    {"depth": 1, "gas": 978305, "gasCost": 963060, "op": "CALL", "pc": 21}
+    {"depth": 2, "gas": 960460, "gasCost": 3, "op": "PUSH1", "pc": 0}
+    {"depth": 2, "gas": 960457, "gasCost": 3, "op": "CALLDATALOAD", "pc": 2}
+    {"depth": 2, "gas": 960454, "gasCost": 3, "op": "PUSH1", "pc": 3}
+    {"depth": 2, "gas": 960451, "gasCost": 3, "op": "CALLDATALOAD", "pc": 5}
+    {"depth": 2, "gas": 960448, "gasCost": 22100, "op": "SSTORE", "pc": 6}
+    {"depth": 2, "gas": 938348, "gasCost": 0, "op": "STOP", "pc": 7}
+    {"depth": 1, "gas": 953593, "gasCost": 2, "op": "POP", "pc": 22}
+    {"depth": 1, "gas": 953591, "gasCost": 0, "op": "STOP", "pc": 23}
+receipt keys beyond the usual set: []
+block keys: ['baseFeePerGas', 'blobGasUsed', 'difficulty', 'excessBlobGas', 'extraData', 'gasLimit', 'gasUsed', 'hash', 'miner', 'mixHash', 'nonce', 'number', 'parentBeaconBlockRoot', 'parentHash', 'receiptsRoot', 'requestsHash', 'sha3Uncles', 'size', 'stateRoot', 'timestamp', 'totalDifficulty', 'transactions', 'transactionsRoot', 'uncles', 'withdrawals', 'withdrawalsRoot']

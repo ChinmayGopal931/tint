@@ -1,0 +1,359 @@
+--- a/packages/crates/tint/tests/common/anvil.rs
++++ b/packages/crates/tint/tests/common/anvil.rs
+@@ -133,7 +133,15 @@
+ 
+ /// Spawns an anvil instance with a provider signing as its first account.
+ fn spawn() -> anyhow::Result<(AnvilInstance, DynProvider)> {
+-    let anvil = Anvil::new().spawn();
++    // The binary, the hardfork and Anvil's HOME come from the environment, so that
++    // one patch serves every fork and no run writes into the user's ~/.foundry.
++    let bin = std::env::var("ANVIL_BIN").context("ANVIL_BIN")?;
++    let fork = std::env::var("ANVIL_HARDFORK").context("ANVIL_HARDFORK")?;
++    let home = std::env::var("ANVIL_HOME").context("ANVIL_HOME")?;
++    let anvil = Anvil::at(bin)
++        .env("HOME", home)
++        .args(["--hardfork", fork.as_str(), "--steps-tracing"])
++        .spawn();
+     let signer = PrivateKeySigner::from_slice(&anvil.first_key().to_bytes())?;
+     let provider = ProviderBuilder::new()
+         .wallet(signer)
+--- a/packages/crates/tint/tests/transfer.rs
++++ b/packages/crates/tint/tests/transfer.rs
+@@ -20,7 +20,10 @@
+ async fn transfer() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+     init_tracing();
+ 
+-    let mut rng = StdRng::seed_from_u64(1);
++    let seed: u64 = std::env::var("EXAMPLE_SEED")?.parse()?;
++    let change: u128 = std::env::var("EXAMPLE_CHANGE")?.parse()?;
++    assert!(change == 0 || change == 3);
++    let mut rng = StdRng::seed_from_u64(seed);
+     let instance = Instance::setup().await?;
+ 
+     let provider = instance.provider.clone();
+@@ -34,7 +37,7 @@
+     let account_1 = Account::from_seed(&[11u8; 32], Policy::NONE);
+     let account_2 = Account::from_seed(&[22u8; 32], Policy::NONE);
+ 
+-    let amount = 1_000u128;
++    let amount = 10u128;
+     instance
+         .deposit(account_1.pub_account(), amount, &mut rng)
+         .await?;
+@@ -46,14 +49,30 @@
+     info!("Transferring to another account");
+     let notes = snapshot.unspent(&account_1);
+ 
+-    let proven = OperationBuilder::new()
+-        .spend(notes[0].clone())
+-        .output(account_1.pub_account(), asset, 100)
+-        .output(account_2.pub_account(), asset, amount - 100)
++    let mut builder = OperationBuilder::new().spend(notes[0].clone());
++    let mut retained = Vec::new();
++    if change != 0 {
++        builder = builder.output(account_1.pub_account(), asset, change);
++        retained.push((asset, change));
++    }
++    let proven = builder
++        .output(account_2.pub_account(), asset, amount - change)
+         .build(&mut rng)?
+         .prove_with_mmr(&mmr, &artifacts, &mut rng)?;
+     let transfer_receipt = send(&provider, proven.transaction(tint)).await?;
+-    info!("Transferred for {} gas", transfer_receipt.gas_used);
++    record(
++        "transfer",
++        &provider,
++        &transfer_receipt,
++        proven
++            .operation()
++            .context
++            .ciphertexts
++            .iter()
++            .map(|x| x.len())
++            .collect(),
++    )
++    .await?;
+ 
+     info!("Syncing");
+     let (snapshot, transferred_mmr) = instance.sync().await?;
+@@ -62,34 +81,272 @@
+ 
+     // Verify balances
+     info!("Verifying balances");
+-    assert_unspent(&snapshot, &account_1, &[(asset, 100)]);
+-    assert_unspent(&snapshot, &account_2, &[(asset, amount - 100)]);
++    assert_unspent(&snapshot, &account_1, &retained);
++    assert_unspent(&snapshot, &account_2, &[(asset, amount - change)]);
+     assert_eq!(
+         instance.token.balanceOf(tint).call().await?,
+         U256::from(amount)
+     );
+ 
+-    // The recipient's output is the third append, which merges the two leaf roots.
++    // Spend the recipient's actual output and verify the resulting balances.
+     let recipient = Address::repeat_byte(3);
+     let received = snapshot.unspent(&account_2);
+     let unshield = OperationBuilder::new()
+         .spend(received[0].clone())
+-        .withdraw(recipient, asset, amount - 100)
++        .withdraw(recipient, asset, amount - change)
+         .build(&mut rng)?
+         .prove_with_mmr(&transferred_mmr, &artifacts, &mut rng)?;
+-    send(&provider, unshield.transaction(tint)).await?;
++    let wr = send(&provider, unshield.transaction(tint)).await?;
++    record(
++        "withdrawal",
++        &provider,
++        &wr,
++        unshield
++            .operation()
++            .context
++            .ciphertexts
++            .iter()
++            .map(|x| x.len())
++            .collect(),
++    )
++    .await?;
+ 
+     let (snapshot, _) = instance.sync().await?;
+-    assert_unspent(&snapshot, &account_1, &[(asset, 100)]);
++    assert_unspent(&snapshot, &account_1, &retained);
+     assert_unspent(&snapshot, &account_2, &[]);
+     assert_eq!(
+         instance.token.balanceOf(tint).call().await?,
+-        U256::from(100)
++        U256::from(change)
+     );
+     assert_eq!(
+         instance.token.balanceOf(recipient).call().await?,
+-        U256::from(amount - 100)
++        U256::from(amount - change)
+     );
+ 
+     Ok(())
+ }
++
++// Use the fresh Anvil instance created by the integration test.
++async fn record(
++    kind: &str,
++    provider: &alloy_provider::DynProvider,
++    receipt: &alloy_rpc_types_eth::TransactionReceipt,
++    ciphertext_bytes: Vec<usize>,
++) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
++    use alloy_provider::Provider;
++    use serde_json::{Value, json};
++    let trace: Value = provider
++        .raw_request(
++            "debug_traceTransaction".into(),
++            (receipt.transaction_hash, json!({"tracer":"callTracer"})),
++        )
++        .await?;
++    // Only the transfers are used to size new state. In these tests the pool
++    // writes every slot in the top-level call. Read both sides of each write.
++    let mut fresh_slots = None;
++    // Step trace for both kinds. The fresh-slot count below is still transfer-only.
++    let ops: Value = provider
++        .raw_request(
++            "debug_traceTransaction".into(),
++            (
++                receipt.transaction_hash,
++                json!({"disableStorage":true, "enableMemory":false}),
++            ),
++        )
++        .await?;
++    if kind == "transfer" {
++        let mut slots = std::collections::BTreeSet::new();
++        for op in ops["structLogs"].as_array().unwrap() {
++            if op["op"] == "SSTORE" {
++                assert_eq!(op["depth"], 1);
++                let stack = op["stack"].as_array().unwrap();
++                let top = stack.last().unwrap().as_str().unwrap();
++                slots.insert(U256::from_str_radix(top.trim_start_matches("0x"), 16)?);
++            }
++        }
++        assert!(!slots.is_empty());
++        let height = receipt.block_number.unwrap();
++        let mut count = 0;
++        for slot in slots {
++            let mut nonzero = [false; 2];
++            for (i, block) in [height - 1, height].into_iter().enumerate() {
++                let v: U256 = provider
++                    .raw_request(
++                        "eth_getStorageAt".into(),
++                        (receipt.to.unwrap(), slot, format!("0x{block:x}")),
++                    )
++                    .await?;
++                nonzero[i] = v != U256::ZERO;
++            }
++            if nonzero == [false, true] {
++                count += 1;
++            }
++        }
++        fresh_slots = Some(count);
++    }
++    fn count_bytes(value: &Value) -> usize {
++        value["input"]
++            .as_str()
++            .expect("input")
++            .trim_start_matches("0x")
++            .len()
++            / 2
++    }
++    fn field_num(v: &Value) -> u64 {
++        v.as_u64().unwrap_or_else(|| {
++            u64::from_str_radix(v.as_str().expect("gas hex").trim_start_matches("0x"), 16).unwrap()
++        })
++    }
++    fn find_verifier<'a>(node: &'a Value, result: &mut Vec<&'a Value>) {
++        if count_bytes(node) == 4 + 256 + 3 * 32 && node["type"] == "STATICCALL" {
++            result.push(node);
++        }
++        if let Some(children) = node["calls"].as_array() {
++            for child in children {
++                find_verifier(child, result);
++            }
++        }
++    }
++    assert!(receipt.status() && trace["error"].is_null());
++    let mut matches = Vec::new();
++    find_verifier(&trace, &mut matches);
++    assert_eq!(matches.len(), 1);
++    let verifier = matches[0];
++    assert!(verifier["error"].is_null());
++    let input = verifier["input"].as_str().unwrap();
++    assert!(input.starts_with("0xf592f4ce"));
++    let proof = &input[10..10 + 256 * 2];
++    assert!(trace["input"].as_str().unwrap().contains(proof));
++    let proof_zero_bytes = proof
++        .as_bytes()
++        .chunks_exact(2)
++        .filter(|b| *b == b"00")
++        .count();
++    let mut precompiles = Vec::new();
++    for call in verifier["calls"].as_array().into_iter().flatten() {
++        let target = call["to"].as_str().unwrap().trim_start_matches("0x");
++        assert!(call["error"].is_null());
++        precompiles.push(json!([
++            u32::from_str_radix(target, 16).unwrap(),
++            field_num(&call["gasUsed"])
++        ]));
++    }
++    let data = trace["input"]
++        .as_str()
++        .unwrap()
++        .trim_start_matches("0x")
++        .as_bytes();
++    let zero_bytes = data.chunks_exact(2).filter(|b| *b == b"00").count();
++    println!(
++        "RECEIPT {}",
++        json!({
++            "kind": kind,
++            "seed": std::env::var("EXAMPLE_SEED")?.parse::<u64>()?,
++            "change": std::env::var("EXAMPLE_CHANGE")?.parse::<u64>()?,
++            "fresh_slots": fresh_slots,
++            "proof_zero_bytes": proof_zero_bytes,
++            "ok": receipt.status(),
++            "receipt_gas": receipt.gas_used,
++            "verifier_call_gas": field_num(&verifier["gasUsed"]),
++            "verifier_selector": &verifier["input"].as_str().unwrap()[..10],
++            "verifier_call_bytes": count_bytes(verifier),
++            "verifier_children": precompiles,
++            "tx_data_bytes": count_bytes(&trace),
++            "zero_bytes": zero_bytes,
++            "ciphertext_bytes": ciphertext_bytes
++        })
++    );
++    // Sidecar record. Everything in it is read back from the node, nothing is modeled.
++    let version: Value = provider
++        .raw_request("web3_clientVersion".into(), [(); 0])
++        .await?;
++    let node: Value = provider.raw_request("anvil_nodeInfo".into(), [(); 0]).await?;
++    let raw_receipt: Value = provider
++        .raw_request(
++            "eth_getTransactionReceipt".into(),
++            (receipt.transaction_hash,),
++        )
++        .await?;
++    let tx: Value = provider
++        .raw_request(
++            "eth_getTransactionByHash".into(),
++            (receipt.transaction_hash,),
++        )
++        .await?;
++    let block: Value = provider
++        .raw_request(
++            "eth_getBlockByNumber".into(),
++            (format!("0x{:x}", receipt.block_number.unwrap()), false),
++        )
++        .await?;
++    let steps = ops["structLogs"].as_array().unwrap();
++    let first = &steps[0];
++    assert_eq!(first["depth"], 1);
++    // With an empty reservoir the gas at the first step is the limit less the intrinsic gas.
++    let reservoir = first.get("stateGasReservoir").map_or(0, field_num);
++    assert_eq!(reservoir, 0);
++    let limit = field_num(&tx["gas"]);
++    // Anvil reports a call's state gas on the CALL step as well as on the callee's
++    // own steps, so only SSTORE steps are summed. Every other step that carries
++    // state gas is listed, and no opcode other than SSTORE and CALL may carry any.
++    let mut state_gas = 0;
++    let mut state_steps = Vec::new();
++    let mut sstores = Vec::new();
++    let mut calls = Vec::new();
++    let mut refund = 0;
++    let mut by_op = std::collections::BTreeMap::<String, (u64, u64)>::new();
++    for op in steps {
++        let name = op["op"].as_str().unwrap();
++        let cost = field_num(&op["gasCost"]);
++        let state = op.get("stateGasCost").map_or(0, field_num);
++        let entry = by_op.entry(name.to_string()).or_default();
++        entry.0 += 1;
++        entry.1 += cost;
++        if state != 0 {
++            assert!(name == "SSTORE" || name == "CALL");
++            state_steps.push(json!([name, op["depth"], state]));
++        }
++        if name == "SSTORE" {
++            state_gas += state;
++            sstores.push(json!([op["depth"], cost, state]));
++        }
++        if name.ends_with("CALL") {
++            calls.push(json!([name, op["depth"], cost, state]));
++        }
++        if let Some(r) = op.get("refund") {
++            refund = field_num(r);
++        }
++    }
++    println!(
++        "EXTRA {}",
++        json!({
++            "kind": kind,
++            "seed": std::env::var("EXAMPLE_SEED")?.parse::<u64>()?,
++            "change": std::env::var("EXAMPLE_CHANGE")?.parse::<u64>()?,
++            "client": version,
++            "hardfork_flag": std::env::var("ANVIL_HARDFORK")?,
++            "hardfork_reported": node["hardFork"],
++            "block_gas_limit": field_num(&block["gasLimit"]),
++            "block_gas_used": field_num(&block["gasUsed"]),
++            "block_tx_count": block["transactions"].as_array().unwrap().len(),
++            "receipt_keys": raw_receipt.as_object().unwrap().keys().collect::<Vec<_>>(),
++            "receipt_gas": field_num(&raw_receipt["gasUsed"]),
++            "trace_gas": field_num(&trace["gasUsed"]),
++            "struct_trace_gas": field_num(&ops["gas"]),
++            "tx_type": tx["type"],
++            "tx_gas_limit": limit,
++            "gas_at_first_step": field_num(&first["gas"]),
++            "intrinsic_gas": limit - field_num(&first["gas"]),
++            "state_gas": state_gas,
++            "state_gas_steps": state_steps,
++            "sstores_depth_regular_state": sstores,
++            "calls_op_depth_cost_state": calls,
++            "refund_counter_last": refund,
++            "verifier_call_gas": field_num(&verifier["gasUsed"]),
++            "verifier_call_gas_given": field_num(&verifier["gas"]),
++            "steps": steps.len(),
++            "regular_gas_cost_by_op": by_op
++        })
++    );
++    Ok(())
++}

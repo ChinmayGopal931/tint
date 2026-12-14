@@ -1,0 +1,192 @@
+{
+  "measured": {
+    "medians": {
+      "transfer_after_change_0": 402814,
+      "transfer_after_change_3": 432840,
+      "withdrawal_after_change_0": 335554,
+      "withdrawal_after_change_3": 339619
+    },
+    "verifier": 201218,
+    "precompiles": 199450,
+    "other_execution_prague": 188006,
+    "change_payment_bytes": 2564,
+    "zero_bytes": 1534,
+    "fresh_slots": 4
+  },
+  "reduction_plus_dependency": {
+    "membership": {
+      "reduction": 15753,
+      "claims": 3,
+      "one_frame": 75753,
+      "frame_per_proof": 75753
+    },
+    "withdrawal": {
+      "reduction": 15753,
+      "claims": 3,
+      "one_frame": 75753,
+      "frame_per_proof": 75753
+    },
+    "change": {
+      "reduction": 16013,
+      "claims": 3,
+      "one_frame": 76013,
+      "frame_per_proof": 76013
+    },
+    "two_mmr": {
+      "reduction": 47278,
+      "claims": 9,
+      "one_frame": 107278,
+      "frame_per_proof": 227278
+    }
+  },
+  "model": {
+    "assumed_common_execution": 150000,
+    "cases": [
+      {
+        "auth": "secp256k1",
+        "pcs": false,
+        "slots": 4,
+        "rlp_bytes": [
+          162,
+          11,
+          2603
+        ],
+        "content_bytes": 2776,
+        "validation_budget_used": 29000,
+        "standard_ex_state": 392795,
+        "floor_ex_state": 189664,
+        "state": 391680,
+        "minimum_for_layout": 581344,
+        "total": 784475
+      },
+      {
+        "auth": "secp256k1",
+        "pcs": true,
+        "slots": 4,
+        "rlp_bytes": [
+          162,
+          181,
+          11,
+          2603
+        ],
+        "content_bytes": 2957,
+        "validation_budget_used": 64000,
+        "standard_ex_state": 275433,
+        "floor_ex_state": 261248,
+        "state": 391680,
+        "minimum_for_layout": 652928,
+        "total": 667113,
+        "equal_cost_common_gas": 18453
+      },
+      {
+        "auth": "leanSPHINCS",
+        "pcs": false,
+        "slots": 4,
+        "rlp_bytes": [
+          5781,
+          11,
+          2603
+        ],
+        "content_bytes": 8395,
+        "validation_budget_used": 47000,
+        "standard_ex_state": 500811,
+        "floor_ex_state": 549280,
+        "state": 391680,
+        "minimum_for_layout": 940960,
+        "total": 940960
+      },
+      {
+        "auth": "leanSPHINCS",
+        "pcs": true,
+        "slots": 4,
+        "rlp_bytes": [
+          5781,
+          181,
+          11,
+          2603
+        ],
+        "content_bytes": 8576,
+        "validation_budget_used": 82000,
+        "standard_ex_state": 383449,
+        "floor_ex_state": 620864,
+        "state": 391680,
+        "minimum_for_layout": 1012544,
+        "total": 1012544,
+        "equal_cost_common_gas": 270053
+      },
+      {
+        "auth": "secp256k1",
+        "pcs": false,
+        "slots": 1,
+        "rlp_bytes": [
+          162,
+          11,
+          2603
+        ],
+        "content_bytes": 2776,
+        "validation_budget_used": 29000,
+        "standard_ex_state": 392795,
+        "floor_ex_state": 189664,
+        "state": 97920,
+        "minimum_for_layout": 287584,
+        "total": 490715
+      },
+      {
+        "auth": "secp256k1",
+        "pcs": true,
+        "slots": 1,
+        "rlp_bytes": [
+          162,
+          181,
+          11,
+          2603
+        ],
+        "content_bytes": 2957,
+        "validation_budget_used": 64000,
+        "standard_ex_state": 275433,
+        "floor_ex_state": 261248,
+        "state": 97920,
+        "minimum_for_layout": 359168,
+        "total": 373353,
+        "equal_cost_common_gas": 18453
+      },
+      {
+        "auth": "leanSPHINCS",
+        "pcs": false,
+        "slots": 1,
+        "rlp_bytes": [
+          5781,
+          11,
+          2603
+        ],
+        "content_bytes": 8395,
+        "validation_budget_used": 47000,
+        "standard_ex_state": 500811,
+        "floor_ex_state": 549280,
+        "state": 97920,
+        "minimum_for_layout": 647200,
+        "total": 647200
+      },
+      {
+        "auth": "leanSPHINCS",
+        "pcs": true,
+        "slots": 1,
+        "rlp_bytes": [
+          5781,
+          181,
+          11,
+          2603
+        ],
+        "content_bytes": 8576,
+        "validation_budget_used": 82000,
+        "standard_ex_state": 383449,
+        "floor_ex_state": 620864,
+        "state": 97920,
+        "minimum_for_layout": 718784,
+        "total": 718784,
+        "equal_cost_common_gas": 270053
+      }
+    ]
+  },
+  "max_content_bytes_for_750k_one_slot_pcs": 9063
+}

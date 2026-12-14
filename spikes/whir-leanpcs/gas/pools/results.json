@@ -1,0 +1,4900 @@
+{
+ "labels": {
+  "ran": "addresses checks, scan, every field under transactions[].mined, .control, .amsterdam, .amsterdam_minus_control and the railgun fields: read from a public endpoint or produced by a local Anvil 1.10.1 replay",
+  "estimate": "transactions[].frame_estimates and medians_by_kind[].frame_estimates: computed by ../model.py and ../aggregated_signature.py from draft rules; nothing executes them",
+  "read": "addresses (from the projects' repositories) and constants_read_from_drafts",
+  "inferred": "transactions[].mempool_budget: arithmetic on measured gas and draft constants"
+ },
+ "selection": [
+  "Candidates come from find_txs.py over blocks 26,610,341 to 26,630,340 (raw/candidates.json).",
+  "prescreen.py read the receipts of the newest eight of each kind (raw/prescreen.json).",
+  "The transactions below are the newest of each kind, with these choices made by hand: relayed Tornado withdrawals from two pool sizes, one withdrawal to an account that did not exist yet for Tornado and for Privacy Pools, and three RAILGUN shapes plus one two-in three-out transfer.",
+  "Every chosen transaction reproduced its mined gas exactly in the control replay, so none had to be replaced."
+ ],
+ "set_aside": [],
+ "addresses": {
+  "tornado": {
+   "eth_pools": {
+    "0.1": "0x12D66f87A04A9E220743712cE6d9bB1B5616B8Fc",
+    "1": "0x47CE0C6eD5B0Ce3d3A51fdb1C52DC66a7c3c2936",
+    "10": "0x910Cbd523D972eb0a6f4cAe4618aD62622b39DbF",
+    "100": "0xA160cdAB225685dA1d56aa342Ad8841c3b53f291"
+   },
+   "router": "0xd90e2f925DA726b50C4Ed8D0Fb90Ad053324F31b",
+   "relayer_registry_proxy": "0x58E8dCC13BE9780fC42E8723D8EaD4CF46943dF2",
+   "source": [
+    "https://github.com/tornadocash/tornado-cli/blob/378ddf8b8b92a4924037d7b64a94dbfd5a7dd6e8/config.js (netId1.eth.instanceAddress, netId1.proxy)",
+    "https://github.com/tornadocash/docs/blob/b91f1a469ff7c7094e535fd41c4586d1080869c4/general/tornado-cash-smart-contracts.md (pool table, Tornado Router, relayer registry proxy; branch en)",
+    "https://github.com/tornadocash/tornado-classic-ui/blob/a83fae0772c8da084c0e76b3a756b456f5b9f5bb/networkConfig.js (netId1 instanceAddress, tornado-router.contract.tornadocash.eth)"
+   ]
+  },
+  "railgun": {
+   "proxy": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+   "source": [
+    "https://github.com/Railgun-Community/shared-models/blob/b37e643ef38e3df554deffa33f40530b20ce9065/src/models/network-config.ts (RailgunProxyContract[NetworkName.Ethereum])"
+   ]
+  },
+  "privacy_pools": {
+   "entrypoint": "0x6818809eefce719e480a7526d76bd3e561526b46",
+   "entrypoint_implementation": "0xdd8aa0560a08e39c0b3a84bba356bc025afbd4c1",
+   "eth_pool": "0xf241d57c6debae225c0f2e6ea1529373c9a9c9fb",
+   "withdrawal_verifier": "0x022891f938ae7fdc8ab9ead0fbf50aba8c897d6d",
+   "source": [
+    "https://github.com/0xbow-io/privacy-pools-core/blob/6f82c0b7ca0e8cfdbcb693cc15af35a457ab978a/docs/docs/deployments.md (Ethereum Mainnet table)"
+   ]
+  }
+ },
+ "address_checks": {
+  "block": 26630392,
+  "tornado": {
+   "0.1": {
+    "pool": "0x12D66f87A04A9E220743712cE6d9bB1B5616B8Fc",
+    "denomination_wei": 100000000000000000,
+    "verifier": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+    "code_bytes": 6615
+   },
+   "1": {
+    "pool": "0x47CE0C6eD5B0Ce3d3A51fdb1C52DC66a7c3c2936",
+    "denomination_wei": 1000000000000000000,
+    "verifier": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+    "code_bytes": 5191
+   },
+   "10": {
+    "pool": "0x910Cbd523D972eb0a6f4cAe4618aD62622b39DbF",
+    "denomination_wei": 10000000000000000000,
+    "verifier": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+    "code_bytes": 5191
+   },
+   "100": {
+    "pool": "0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
+    "denomination_wei": 100000000000000000000,
+    "verifier": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+    "code_bytes": 5191
+   },
+   "router_code_bytes": 5725
+  },
+  "railgun": {
+   "proxy": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+   "eip1967_implementation": "0xd662c4b1f22aceb0beacdf3a493de6f478686a0c",
+   "code_bytes": 1646
+  },
+  "privacy_pools": {
+   "eth_pool_ENTRYPOINT": "0x6818809eefce719e480a7526d76bd3e561526b46",
+   "eth_pool_WITHDRAWAL_VERIFIER": "0x022891f938ae7fdc8ab9ead0fbf50aba8c897d6d",
+   "eth_pool_ASSET": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+   "eth_pool_SCOPE": "0x0adeaec0e1538a417bf70421cc25c90da5269c128097beb58d8cbc22dadfae43",
+   "entrypoint_eip1967_implementation": "0x15e355024de1cdc74addea7ebdf98418ba5b1a2c",
+   "entrypoint_scopeToPool": "0xf241d57c6debae225c0f2e6ea1529373c9a9c9fb"
+  },
+  "matches": {
+   "privacy_pools_pool_points_at_entrypoint": true,
+   "privacy_pools_pool_points_at_verifier": true,
+   "privacy_pools_entrypoint_implementation": false,
+   "privacy_pools_entrypoint_maps_scope_to_pool": true,
+   "tornado_denominations": true
+  }
+ },
+ "scan": {
+  "blocks": [
+   26610341,
+   26630340
+  ],
+  "candidates_by_kind": {
+   "tornado": {
+    "direct_via_router": 260,
+    "relayer_via_router": 257,
+    "direct_via_pool": 23
+   },
+   "railgun": {
+    "1x2": 43,
+    "1x3": 23,
+    "1x1": 6,
+    "2x2": 9,
+    "2x3": 4,
+    "4x3": 1,
+    "4x2": 1,
+    "3x3": 1,
+    "3x2": 4,
+    "5x2": 1,
+    "7x3": 1
+   },
+   "privacy_pools": {
+    "relay_eth_pool": 11,
+    "relay_other_pool": 10
+   }
+  },
+  "skipped": {
+   "tornado: relayer field set but sender is someone else": 222,
+   "railgun: transact with an unshield or shield event": 186,
+   "railgun: reached through another address, selector 0x3e12cc2e": 492,
+   "railgun: reached through another address, selector 0x28223a77": 125,
+   "railgun: reached through another address, selector 0x578d36be": 133,
+   "railgun: reached through another address, selector 0x7a0dc2a5": 6,
+   "railgun: 3 proofs in one call": 2,
+   "railgun: reached through another address, selector 0x13d79a0b": 11,
+   "railgun: reached through another address, selector 0x4a7cf362": 1,
+   "railgun: 2 proofs in one call": 5,
+   "railgun: reached through another address, selector 0x6d7b7040": 1
+  },
+  "skipped_distinct_targets": {
+   "railgun: reached through another address, selector 0x3e12cc2e": 163,
+   "railgun: reached through another address, selector 0x28223a77": 1,
+   "railgun: reached through another address, selector 0x578d36be": 1,
+   "railgun: reached through another address, selector 0x7a0dc2a5": 6,
+   "railgun: reached through another address, selector 0x13d79a0b": 1,
+   "railgun: reached through another address, selector 0x4a7cf362": 1,
+   "railgun: reached through another address, selector 0x6d7b7040": 1
+  },
+  "privacy_pools_eth_pool_withdrawals": {
+   "total": 13,
+   "through_entrypoint_relay": 11
+  }
+ },
+ "constants_read_from_drafts": {
+  "MAX_VERIFY_GAS": 100000,
+  "PCS_VERIFY_GAS": 30000,
+  "PCS_STATEMENT_GAS": 60000,
+  "COLD_ACCOUNT_ACCESS": 3000,
+  "leanpcs_check_gas_placeholder": 16013,
+  "state_gas_per_new_slot": 97920,
+  "state_gas_per_new_account": 183600
+ },
+ "transactions": [
+  {
+   "protocol": "tornado",
+   "kind": "relayer, via router",
+   "note": "0.1 ETH pool",
+   "hash": "0x71678bc8a17bfafc169493536a8ddd00cf703c27ee7cc6088e934595bd4ac56e",
+   "block": 26630063,
+   "transaction_index": 77,
+   "from": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+   "to": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+   "mined": {
+    "gas_used": 412866,
+    "gas_limit": 900000,
+    "type": "0x2",
+    "calldata_bytes": 548,
+    "calldata_zero_bytes": 156,
+    "calldata_nonzero_bytes": 392,
+    "logs": 2,
+    "log_data_bytes": 160,
+    "log_topics": 3,
+    "frame_with_pairing_check": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+    "frame_type": "CALL",
+    "verifier_frame_gas": 240666,
+    "precompile_gas": 218050,
+    "ec_mul_calls": 6,
+    "ec_add_calls": 7,
+    "pairs": 4,
+    "public_inputs": 6,
+    "new_slots": 1,
+    "cleared_slots": 0,
+    "sstore_steps_in_control_replay": 4,
+    "trace_source": "https://eth.drpc.org"
+   },
+   "control": {
+    "hardfork": "Osaka",
+    "gas_original_limit": 412866,
+    "gas_replay_limit": 412866,
+    "replay_gas_limit": 5000000,
+    "equals_mined": true,
+    "difference": 0,
+    "new_slots": 1,
+    "intrinsic_gas": 27896,
+    "verifier": 240666,
+    "everything_else": 144304,
+    "refund": 0
+   },
+   "amsterdam": {
+    "hardfork": "Amsterdam",
+    "receipt_gas": 513086,
+    "intrinsic_base": 15000,
+    "intrinsic_calldata": 6896,
+    "intrinsic_gas": 21896,
+    "verifier": 240666,
+    "verifier_kind": "gasUsed of the verifier contract's call frame",
+    "verifier_precompile_gas": 218050,
+    "state_gas_new_storage": 97920,
+    "new_slots_charged": 1,
+    "state_gas_new_accounts": 0,
+    "new_accounts_charged": 0,
+    "everything_else": 152604,
+    "refund": 0,
+    "calldata_floor": 50072,
+    "floor_binds": false,
+    "logs": 4,
+    "eth_transfer_logs": 2,
+    "increase_over_mined": 100220,
+    "increase_percent": 24.3
+   },
+   "amsterdam_minus_control": {
+    "same_step_count": true,
+    "same_opcode_counts": true,
+    "receipt_gas": 100220,
+    "intrinsic": -6000,
+    "state_gas": 97920,
+    "refund": 0,
+    "regular_gas_of_non_call_opcodes": {
+     "EXTCODESIZE": 4000,
+     "SSTORE": -2700
+    },
+    "residual_on_call_opcodes": 7000
+   },
+   "frame_estimates": {
+    "inputs": {
+     "calldata_bytes": 548,
+     "zero_bytes": 156,
+     "new_slots": 1,
+     "verifier_gas": 240666,
+     "everything_else": 152604,
+     "leanpcs_check_gas_placeholder": 16013,
+     "leanpcs_statement_charge": 60000,
+     "slot_state_gas": 97920
+    },
+    "cases": [
+     {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 517047,
+      "standard_ex_state": 419127,
+      "floor_ex_state": 60640,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 760,
+      "validation_budget_used": 29000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 360237,
+      "standard_ex_state": 262317,
+      "floor_ex_state": 132224,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 941,
+      "validation_budget_used": 64000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 625063,
+      "standard_ex_state": 527143,
+      "floor_ex_state": 420256,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 6379,
+      "validation_budget_used": 47000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 589760,
+      "standard_ex_state": 370333,
+      "floor_ex_state": 491840,
+      "state": 97920,
+      "floor_binds": true,
+      "content_bytes": 6560,
+      "validation_budget_used": 82000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 545291,
+      "standard_ex_state": 447371,
+      "floor_ex_state": 87248,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 707,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 388481,
+      "standard_ex_state": 290561,
+      "floor_ex_state": 158832,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 888,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     }
+    ],
+    "state_gas_new_accounts_not_in_model": 0
+   },
+   "mempool_budget": {
+    "groth16_check_gas": 240666,
+    "groth16_precompile_gas": 218050,
+    "groth16_check_fits": false,
+    "groth16_precompiles_alone_fit": false,
+    "leanpcs_check_plus_statement_allowance": 46013,
+    "leanpcs_fits": true,
+    "left_for_the_rest_of_the_validation_prefix": 53987,
+    "left_after_cold_access_to_the_piop_contract": 50987
+   }
+  },
+  {
+   "protocol": "tornado",
+   "kind": "relayer, via router",
+   "note": "1 ETH pool",
+   "hash": "0xe4e2acd29efd8f71d4e6a9e2a7df5320044e392ad0507b23d350dd35f513b427",
+   "block": 26629941,
+   "transaction_index": 83,
+   "from": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+   "to": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+   "mined": {
+    "gas_used": 406812,
+    "gas_limit": 900000,
+    "type": "0x2",
+    "calldata_bytes": 548,
+    "calldata_zero_bytes": 155,
+    "calldata_nonzero_bytes": 393,
+    "logs": 2,
+    "log_data_bytes": 160,
+    "log_topics": 3,
+    "frame_with_pairing_check": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+    "frame_type": "CALL",
+    "verifier_frame_gas": 240666,
+    "precompile_gas": 218050,
+    "ec_mul_calls": 6,
+    "ec_add_calls": 7,
+    "pairs": 4,
+    "public_inputs": 6,
+    "new_slots": 1,
+    "cleared_slots": 0,
+    "sstore_steps_in_control_replay": 4,
+    "trace_source": "https://eth.drpc.org"
+   },
+   "control": {
+    "hardfork": "Osaka",
+    "gas_original_limit": 406812,
+    "gas_replay_limit": 406812,
+    "replay_gas_limit": 5000000,
+    "equals_mined": true,
+    "difference": 0,
+    "new_slots": 1,
+    "intrinsic_gas": 27908,
+    "verifier": 240666,
+    "everything_else": 138238,
+    "refund": 0
+   },
+   "amsterdam": {
+    "hardfork": "Amsterdam",
+    "receipt_gas": 521432,
+    "intrinsic_base": 15000,
+    "intrinsic_calldata": 6908,
+    "intrinsic_gas": 21908,
+    "verifier": 240666,
+    "verifier_kind": "gasUsed of the verifier contract's call frame",
+    "verifier_precompile_gas": 218050,
+    "state_gas_new_storage": 97920,
+    "new_slots_charged": 1,
+    "state_gas_new_accounts": 0,
+    "new_accounts_charged": 0,
+    "everything_else": 160938,
+    "refund": 0,
+    "calldata_floor": 50072,
+    "floor_binds": false,
+    "logs": 4,
+    "eth_transfer_logs": 2,
+    "increase_over_mined": 114620,
+    "increase_percent": 28.2
+   },
+   "amsterdam_minus_control": {
+    "same_step_count": true,
+    "same_opcode_counts": true,
+    "receipt_gas": 114620,
+    "intrinsic": -6000,
+    "state_gas": 97920,
+    "refund": 0,
+    "regular_gas_of_non_call_opcodes": {
+     "EXTCODESIZE": 4000,
+     "SSTORE": 11700
+    },
+    "residual_on_call_opcodes": 7000
+   },
+   "frame_estimates": {
+    "inputs": {
+     "calldata_bytes": 548,
+     "zero_bytes": 155,
+     "new_slots": 1,
+     "verifier_gas": 240666,
+     "everything_else": 160938,
+     "leanpcs_check_gas_placeholder": 16013,
+     "leanpcs_statement_charge": 60000,
+     "slot_state_gas": 97920
+    },
+    "cases": [
+     {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 525393,
+      "standard_ex_state": 427473,
+      "floor_ex_state": 60640,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 760,
+      "validation_budget_used": 29000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 368583,
+      "standard_ex_state": 270663,
+      "floor_ex_state": 132224,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 941,
+      "validation_budget_used": 64000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 633409,
+      "standard_ex_state": 535489,
+      "floor_ex_state": 420256,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 6379,
+      "validation_budget_used": 47000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 589760,
+      "standard_ex_state": 378679,
+      "floor_ex_state": 491840,
+      "state": 97920,
+      "floor_binds": true,
+      "content_bytes": 6560,
+      "validation_budget_used": 82000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 553637,
+      "standard_ex_state": 455717,
+      "floor_ex_state": 87248,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 707,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 396827,
+      "standard_ex_state": 298907,
+      "floor_ex_state": 158832,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 888,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     }
+    ],
+    "state_gas_new_accounts_not_in_model": 0
+   },
+   "mempool_budget": {
+    "groth16_check_gas": 240666,
+    "groth16_precompile_gas": 218050,
+    "groth16_check_fits": false,
+    "groth16_precompiles_alone_fit": false,
+    "leanpcs_check_plus_statement_allowance": 46013,
+    "leanpcs_fits": true,
+    "left_for_the_rest_of_the_validation_prefix": 53987,
+    "left_after_cold_access_to_the_piop_contract": 50987
+   }
+  },
+  {
+   "protocol": "tornado",
+   "kind": "relayer, via router",
+   "note": "1 ETH pool",
+   "hash": "0x4d9fc7e45f68bad9bea52287a10d0c67d77c50c6e553449146c2b4a8cefe29a2",
+   "block": 26629932,
+   "transaction_index": 133,
+   "from": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+   "to": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+   "mined": {
+    "gas_used": 406788,
+    "gas_limit": 900000,
+    "type": "0x2",
+    "calldata_bytes": 548,
+    "calldata_zero_bytes": 157,
+    "calldata_nonzero_bytes": 391,
+    "logs": 2,
+    "log_data_bytes": 160,
+    "log_topics": 3,
+    "frame_with_pairing_check": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+    "frame_type": "CALL",
+    "verifier_frame_gas": 240666,
+    "precompile_gas": 218050,
+    "ec_mul_calls": 6,
+    "ec_add_calls": 7,
+    "pairs": 4,
+    "public_inputs": 6,
+    "new_slots": 1,
+    "cleared_slots": 0,
+    "sstore_steps_in_control_replay": 4,
+    "trace_source": "https://eth.drpc.org"
+   },
+   "control": {
+    "hardfork": "Osaka",
+    "gas_original_limit": 406788,
+    "gas_replay_limit": 406788,
+    "replay_gas_limit": 5000000,
+    "equals_mined": true,
+    "difference": 0,
+    "new_slots": 1,
+    "intrinsic_gas": 27884,
+    "verifier": 240666,
+    "everything_else": 138238,
+    "refund": 0
+   },
+   "amsterdam": {
+    "hardfork": "Amsterdam",
+    "receipt_gas": 521408,
+    "intrinsic_base": 15000,
+    "intrinsic_calldata": 6884,
+    "intrinsic_gas": 21884,
+    "verifier": 240666,
+    "verifier_kind": "gasUsed of the verifier contract's call frame",
+    "verifier_precompile_gas": 218050,
+    "state_gas_new_storage": 97920,
+    "new_slots_charged": 1,
+    "state_gas_new_accounts": 0,
+    "new_accounts_charged": 0,
+    "everything_else": 160938,
+    "refund": 0,
+    "calldata_floor": 50072,
+    "floor_binds": false,
+    "logs": 4,
+    "eth_transfer_logs": 2,
+    "increase_over_mined": 114620,
+    "increase_percent": 28.2
+   },
+   "amsterdam_minus_control": {
+    "same_step_count": true,
+    "same_opcode_counts": true,
+    "receipt_gas": 114620,
+    "intrinsic": -6000,
+    "state_gas": 97920,
+    "refund": 0,
+    "regular_gas_of_non_call_opcodes": {
+     "EXTCODESIZE": 4000,
+     "SSTORE": 11700
+    },
+    "residual_on_call_opcodes": 7000
+   },
+   "frame_estimates": {
+    "inputs": {
+     "calldata_bytes": 548,
+     "zero_bytes": 157,
+     "new_slots": 1,
+     "verifier_gas": 240666,
+     "everything_else": 160938,
+     "leanpcs_check_gas_placeholder": 16013,
+     "leanpcs_statement_charge": 60000,
+     "slot_state_gas": 97920
+    },
+    "cases": [
+     {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 525369,
+      "standard_ex_state": 427449,
+      "floor_ex_state": 60640,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 760,
+      "validation_budget_used": 29000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 368559,
+      "standard_ex_state": 270639,
+      "floor_ex_state": 132224,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 941,
+      "validation_budget_used": 64000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 633385,
+      "standard_ex_state": 535465,
+      "floor_ex_state": 420256,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 6379,
+      "validation_budget_used": 47000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 589760,
+      "standard_ex_state": 378655,
+      "floor_ex_state": 491840,
+      "state": 97920,
+      "floor_binds": true,
+      "content_bytes": 6560,
+      "validation_budget_used": 82000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 553613,
+      "standard_ex_state": 455693,
+      "floor_ex_state": 87248,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 707,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 396803,
+      "standard_ex_state": 298883,
+      "floor_ex_state": 158832,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 888,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     }
+    ],
+    "state_gas_new_accounts_not_in_model": 0
+   },
+   "mempool_budget": {
+    "groth16_check_gas": 240666,
+    "groth16_precompile_gas": 218050,
+    "groth16_check_fits": false,
+    "groth16_precompiles_alone_fit": false,
+    "leanpcs_check_plus_statement_allowance": 46013,
+    "leanpcs_fits": true,
+    "left_for_the_rest_of_the_validation_prefix": 53987,
+    "left_after_cold_access_to_the_piop_contract": 50987
+   }
+  },
+  {
+   "protocol": "tornado",
+   "kind": "relayer, via router, new recipient",
+   "note": "0.1 ETH pool, recipient account did not exist",
+   "hash": "0x2828d8586fad1deaf0d71c6ad967b3476cbbcc9e0e2167d4eb43ae5fedc35dd0",
+   "block": 26630037,
+   "transaction_index": 99,
+   "from": "0x213cfeb89529efc2eae2a502d4a8253fe4ae76ef",
+   "to": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+   "mined": {
+    "gas_used": 437866,
+    "gas_limit": 900000,
+    "type": "0x2",
+    "calldata_bytes": 548,
+    "calldata_zero_bytes": 156,
+    "calldata_nonzero_bytes": 392,
+    "logs": 2,
+    "log_data_bytes": 160,
+    "log_topics": 3,
+    "frame_with_pairing_check": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+    "frame_type": "CALL",
+    "verifier_frame_gas": 240666,
+    "precompile_gas": 218050,
+    "ec_mul_calls": 6,
+    "ec_add_calls": 7,
+    "pairs": 4,
+    "public_inputs": 6,
+    "new_slots": 1,
+    "cleared_slots": 0,
+    "sstore_steps_in_control_replay": 4,
+    "trace_source": "https://eth.drpc.org"
+   },
+   "control": {
+    "hardfork": "Osaka",
+    "gas_original_limit": 437866,
+    "gas_replay_limit": 437866,
+    "replay_gas_limit": 5000000,
+    "equals_mined": true,
+    "difference": 0,
+    "new_slots": 1,
+    "intrinsic_gas": 27896,
+    "verifier": 240666,
+    "everything_else": 169304,
+    "refund": 0
+   },
+   "amsterdam": {
+    "hardfork": "Amsterdam",
+    "receipt_gas": 696686,
+    "intrinsic_base": 15000,
+    "intrinsic_calldata": 6896,
+    "intrinsic_gas": 21896,
+    "verifier": 240666,
+    "verifier_kind": "gasUsed of the verifier contract's call frame",
+    "verifier_precompile_gas": 218050,
+    "state_gas_new_storage": 97920,
+    "new_slots_charged": 1,
+    "state_gas_new_accounts": 183600,
+    "new_accounts_charged": 1,
+    "everything_else": 152604,
+    "refund": 0,
+    "calldata_floor": 50072,
+    "floor_binds": false,
+    "logs": 4,
+    "eth_transfer_logs": 2,
+    "increase_over_mined": 258820,
+    "increase_percent": 59.1
+   },
+   "amsterdam_minus_control": {
+    "same_step_count": true,
+    "same_opcode_counts": true,
+    "receipt_gas": 258820,
+    "intrinsic": -6000,
+    "state_gas": 281520,
+    "refund": 0,
+    "regular_gas_of_non_call_opcodes": {
+     "EXTCODESIZE": 4000,
+     "SSTORE": -2700
+    },
+    "residual_on_call_opcodes": -18000
+   },
+   "frame_estimates": {
+    "inputs": {
+     "calldata_bytes": 548,
+     "zero_bytes": 156,
+     "new_slots": 1,
+     "verifier_gas": 240666,
+     "everything_else": 152604,
+     "leanpcs_check_gas_placeholder": 16013,
+     "leanpcs_statement_charge": 60000,
+     "slot_state_gas": 97920
+    },
+    "cases": [
+     {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 517047,
+      "standard_ex_state": 419127,
+      "floor_ex_state": 60640,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 760,
+      "validation_budget_used": 29000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 360237,
+      "standard_ex_state": 262317,
+      "floor_ex_state": 132224,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 941,
+      "validation_budget_used": 64000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 625063,
+      "standard_ex_state": 527143,
+      "floor_ex_state": 420256,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 6379,
+      "validation_budget_used": 47000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 589760,
+      "standard_ex_state": 370333,
+      "floor_ex_state": 491840,
+      "state": 97920,
+      "floor_binds": true,
+      "content_bytes": 6560,
+      "validation_budget_used": 82000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 545291,
+      "standard_ex_state": 447371,
+      "floor_ex_state": 87248,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 707,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 388481,
+      "standard_ex_state": 290561,
+      "floor_ex_state": 158832,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 888,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     }
+    ],
+    "state_gas_new_accounts_not_in_model": 183600
+   },
+   "mempool_budget": {
+    "groth16_check_gas": 240666,
+    "groth16_precompile_gas": 218050,
+    "groth16_check_fits": false,
+    "groth16_precompiles_alone_fit": false,
+    "leanpcs_check_plus_statement_allowance": 46013,
+    "leanpcs_fits": true,
+    "left_for_the_rest_of_the_validation_prefix": 53987,
+    "left_after_cold_access_to_the_piop_contract": 50987
+   }
+  },
+  {
+   "protocol": "tornado",
+   "kind": "direct, via router",
+   "note": "10 ETH pool, relayer field zero",
+   "hash": "0xefc2b432ea7ee798212427220021f62e5706b031b4dda303ab0eda28de2cedd2",
+   "block": 26630174,
+   "transaction_index": 194,
+   "from": "0xaebfabd2a91d057b3c6a0f6f3b452ae4785a60b5",
+   "to": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+   "mined": {
+    "gas_used": 349043,
+    "gas_limit": 463994,
+    "type": "0x0",
+    "calldata_bytes": 548,
+    "calldata_zero_bytes": 185,
+    "calldata_nonzero_bytes": 363,
+    "logs": 1,
+    "log_data_bytes": 96,
+    "log_topics": 2,
+    "frame_with_pairing_check": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+    "frame_type": "CALL",
+    "verifier_frame_gas": 240666,
+    "precompile_gas": 218050,
+    "ec_mul_calls": 6,
+    "ec_add_calls": 7,
+    "pairs": 4,
+    "public_inputs": 6,
+    "new_slots": 1,
+    "cleared_slots": 0,
+    "sstore_steps_in_control_replay": 2,
+    "trace_source": "https://eth.drpc.org"
+   },
+   "control": {
+    "hardfork": "Osaka",
+    "gas_original_limit": 349043,
+    "gas_replay_limit": 349043,
+    "replay_gas_limit": 5000000,
+    "equals_mined": true,
+    "difference": 0,
+    "new_slots": 1,
+    "intrinsic_gas": 27548,
+    "verifier": 240666,
+    "everything_else": 80829,
+    "refund": 0
+   },
+   "amsterdam": {
+    "hardfork": "Amsterdam",
+    "receipt_gas": 443363,
+    "intrinsic_base": 15000,
+    "intrinsic_calldata": 6548,
+    "intrinsic_gas": 21548,
+    "verifier": 240666,
+    "verifier_kind": "gasUsed of the verifier contract's call frame",
+    "verifier_precompile_gas": 218050,
+    "state_gas_new_storage": 97920,
+    "new_slots_charged": 1,
+    "state_gas_new_accounts": 0,
+    "new_accounts_charged": 0,
+    "everything_else": 83229,
+    "refund": 0,
+    "calldata_floor": 50072,
+    "floor_binds": false,
+    "logs": 2,
+    "eth_transfer_logs": 1,
+    "increase_over_mined": 94320,
+    "increase_percent": 27.0
+   },
+   "amsterdam_minus_control": {
+    "same_step_count": true,
+    "same_opcode_counts": true,
+    "receipt_gas": 94320,
+    "intrinsic": -6000,
+    "state_gas": 97920,
+    "refund": 0,
+    "regular_gas_of_non_call_opcodes": {
+     "EXTCODESIZE": 2000,
+     "SSTORE": -2700
+    },
+    "residual_on_call_opcodes": 3100
+   },
+   "frame_estimates": {
+    "inputs": {
+     "calldata_bytes": 548,
+     "zero_bytes": 185,
+     "new_slots": 1,
+     "verifier_gas": 240666,
+     "everything_else": 83229,
+     "leanpcs_check_gas_placeholder": 16013,
+     "leanpcs_statement_charge": 60000,
+     "slot_state_gas": 97920
+    },
+    "cases": [
+     {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 447324,
+      "standard_ex_state": 349404,
+      "floor_ex_state": 60640,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 760,
+      "validation_budget_used": 29000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 290514,
+      "standard_ex_state": 192594,
+      "floor_ex_state": 132224,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 941,
+      "validation_budget_used": 64000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 555340,
+      "standard_ex_state": 457420,
+      "floor_ex_state": 420256,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 6379,
+      "validation_budget_used": 47000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 589760,
+      "standard_ex_state": 300610,
+      "floor_ex_state": 491840,
+      "state": 97920,
+      "floor_binds": true,
+      "content_bytes": 6560,
+      "validation_budget_used": 82000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 475568,
+      "standard_ex_state": 377648,
+      "floor_ex_state": 87248,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 707,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 318758,
+      "standard_ex_state": 220838,
+      "floor_ex_state": 158832,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 888,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     }
+    ],
+    "state_gas_new_accounts_not_in_model": 0
+   },
+   "mempool_budget": {
+    "groth16_check_gas": 240666,
+    "groth16_precompile_gas": 218050,
+    "groth16_check_fits": false,
+    "groth16_precompiles_alone_fit": false,
+    "leanpcs_check_plus_statement_allowance": 46013,
+    "leanpcs_fits": true,
+    "left_for_the_rest_of_the_validation_prefix": 53987,
+    "left_after_cold_access_to_the_piop_contract": 50987
+   }
+  },
+  {
+   "protocol": "tornado",
+   "kind": "direct, via router",
+   "note": "1 ETH pool, relayer field zero",
+   "hash": "0x9016b23717d7fa10d89d841e2c906a7bde3ae3c5f767627ef42b4d8de95596a8",
+   "block": 26629276,
+   "transaction_index": 181,
+   "from": "0xaebfabd2a91d057b3c6a0f6f3b452ae4785a60b5",
+   "to": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+   "mined": {
+    "gas_used": 349043,
+    "gas_limit": 463994,
+    "type": "0x0",
+    "calldata_bytes": 548,
+    "calldata_zero_bytes": 185,
+    "calldata_nonzero_bytes": 363,
+    "logs": 1,
+    "log_data_bytes": 96,
+    "log_topics": 2,
+    "frame_with_pairing_check": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+    "frame_type": "CALL",
+    "verifier_frame_gas": 240666,
+    "precompile_gas": 218050,
+    "ec_mul_calls": 6,
+    "ec_add_calls": 7,
+    "pairs": 4,
+    "public_inputs": 6,
+    "new_slots": 1,
+    "cleared_slots": 0,
+    "sstore_steps_in_control_replay": 2,
+    "trace_source": "https://eth.drpc.org"
+   },
+   "control": {
+    "hardfork": "Osaka",
+    "gas_original_limit": 349043,
+    "gas_replay_limit": 349043,
+    "replay_gas_limit": 5000000,
+    "equals_mined": true,
+    "difference": 0,
+    "new_slots": 1,
+    "intrinsic_gas": 27548,
+    "verifier": 240666,
+    "everything_else": 80829,
+    "refund": 0
+   },
+   "amsterdam": {
+    "hardfork": "Amsterdam",
+    "receipt_gas": 443363,
+    "intrinsic_base": 15000,
+    "intrinsic_calldata": 6548,
+    "intrinsic_gas": 21548,
+    "verifier": 240666,
+    "verifier_kind": "gasUsed of the verifier contract's call frame",
+    "verifier_precompile_gas": 218050,
+    "state_gas_new_storage": 97920,
+    "new_slots_charged": 1,
+    "state_gas_new_accounts": 0,
+    "new_accounts_charged": 0,
+    "everything_else": 83229,
+    "refund": 0,
+    "calldata_floor": 50072,
+    "floor_binds": false,
+    "logs": 2,
+    "eth_transfer_logs": 1,
+    "increase_over_mined": 94320,
+    "increase_percent": 27.0
+   },
+   "amsterdam_minus_control": {
+    "same_step_count": true,
+    "same_opcode_counts": true,
+    "receipt_gas": 94320,
+    "intrinsic": -6000,
+    "state_gas": 97920,
+    "refund": 0,
+    "regular_gas_of_non_call_opcodes": {
+     "EXTCODESIZE": 2000,
+     "SSTORE": -2700
+    },
+    "residual_on_call_opcodes": 3100
+   },
+   "frame_estimates": {
+    "inputs": {
+     "calldata_bytes": 548,
+     "zero_bytes": 185,
+     "new_slots": 1,
+     "verifier_gas": 240666,
+     "everything_else": 83229,
+     "leanpcs_check_gas_placeholder": 16013,
+     "leanpcs_statement_charge": 60000,
+     "slot_state_gas": 97920
+    },
+    "cases": [
+     {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 447324,
+      "standard_ex_state": 349404,
+      "floor_ex_state": 60640,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 760,
+      "validation_budget_used": 29000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 290514,
+      "standard_ex_state": 192594,
+      "floor_ex_state": 132224,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 941,
+      "validation_budget_used": 64000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 555340,
+      "standard_ex_state": 457420,
+      "floor_ex_state": 420256,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 6379,
+      "validation_budget_used": 47000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 589760,
+      "standard_ex_state": 300610,
+      "floor_ex_state": 491840,
+      "state": 97920,
+      "floor_binds": true,
+      "content_bytes": 6560,
+      "validation_budget_used": 82000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 475568,
+      "standard_ex_state": 377648,
+      "floor_ex_state": 87248,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 707,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 318758,
+      "standard_ex_state": 220838,
+      "floor_ex_state": 158832,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 888,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     }
+    ],
+    "state_gas_new_accounts_not_in_model": 0
+   },
+   "mempool_budget": {
+    "groth16_check_gas": 240666,
+    "groth16_precompile_gas": 218050,
+    "groth16_check_fits": false,
+    "groth16_precompiles_alone_fit": false,
+    "leanpcs_check_plus_statement_allowance": 46013,
+    "leanpcs_fits": true,
+    "left_for_the_rest_of_the_validation_prefix": 53987,
+    "left_after_cold_access_to_the_piop_contract": 50987
+   }
+  },
+  {
+   "protocol": "tornado",
+   "kind": "direct, to the pool",
+   "note": "100 ETH pool, relayer field zero",
+   "hash": "0x08b1ea5c2387bb52c05b06bfcf672e2805662f0d229fe80b961a02e14c9c5d35",
+   "block": 26628982,
+   "transaction_index": 9,
+   "from": "0x253de3ae120caf066f0ba98d70c74124f1eea44a",
+   "to": "0xa160cdab225685da1d56aa342ad8841c3b53f291",
+   "mined": {
+    "gas_used": 319787,
+    "gas_limit": 357594,
+    "type": "0x2",
+    "calldata_bytes": 516,
+    "calldata_zero_bytes": 171,
+    "calldata_nonzero_bytes": 345,
+    "logs": 1,
+    "log_data_bytes": 96,
+    "log_topics": 2,
+    "frame_with_pairing_check": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+    "frame_type": "CALL",
+    "verifier_frame_gas": 240666,
+    "precompile_gas": 218050,
+    "ec_mul_calls": 6,
+    "ec_add_calls": 7,
+    "pairs": 4,
+    "public_inputs": 6,
+    "new_slots": 1,
+    "cleared_slots": 0,
+    "sstore_steps_in_control_replay": 2,
+    "trace_source": "https://eth.drpc.org"
+   },
+   "control": {
+    "hardfork": "Osaka",
+    "gas_original_limit": 319787,
+    "gas_replay_limit": 319787,
+    "replay_gas_limit": 5000000,
+    "equals_mined": true,
+    "difference": 0,
+    "new_slots": 1,
+    "intrinsic_gas": 27204,
+    "verifier": 240666,
+    "everything_else": 51917,
+    "refund": 0
+   },
+   "amsterdam": {
+    "hardfork": "Amsterdam",
+    "receipt_gas": 411807,
+    "intrinsic_base": 15000,
+    "intrinsic_calldata": 6204,
+    "intrinsic_gas": 21204,
+    "verifier": 240666,
+    "verifier_kind": "gasUsed of the verifier contract's call frame",
+    "verifier_precompile_gas": 218050,
+    "state_gas_new_storage": 97920,
+    "new_slots_charged": 1,
+    "state_gas_new_accounts": 0,
+    "new_accounts_charged": 0,
+    "everything_else": 52017,
+    "refund": 0,
+    "calldata_floor": 48024,
+    "floor_binds": false,
+    "logs": 2,
+    "eth_transfer_logs": 1,
+    "increase_over_mined": 92020,
+    "increase_percent": 28.8,
+    "gas_before_verifier_call": 29932
+   },
+   "amsterdam_minus_control": {
+    "same_step_count": true,
+    "same_opcode_counts": true,
+    "receipt_gas": 92020,
+    "intrinsic": -6000,
+    "state_gas": 97920,
+    "refund": 0,
+    "regular_gas_of_non_call_opcodes": {
+     "EXTCODESIZE": 500,
+     "SSTORE": -2700
+    },
+    "residual_on_call_opcodes": 2300
+   },
+   "frame_estimates": {
+    "inputs": {
+     "calldata_bytes": 516,
+     "zero_bytes": 171,
+     "new_slots": 1,
+     "verifier_gas": 240666,
+     "everything_else": 52017,
+     "leanpcs_check_gas_placeholder": 16013,
+     "leanpcs_statement_charge": 60000,
+     "slot_state_gas": 97920
+    },
+    "cases": [
+     {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 415768,
+      "standard_ex_state": 317848,
+      "floor_ex_state": 58592,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 728,
+      "validation_budget_used": 29000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 258958,
+      "standard_ex_state": 161038,
+      "floor_ex_state": 130176,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 909,
+      "validation_budget_used": 64000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 523784,
+      "standard_ex_state": 425864,
+      "floor_ex_state": 418208,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 6347,
+      "validation_budget_used": 47000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 587712,
+      "standard_ex_state": 269054,
+      "floor_ex_state": 489792,
+      "state": 97920,
+      "floor_binds": true,
+      "content_bytes": 6528,
+      "validation_budget_used": 82000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 444012,
+      "standard_ex_state": 346092,
+      "floor_ex_state": 85200,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 675,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 287202,
+      "standard_ex_state": 189282,
+      "floor_ex_state": 156784,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 856,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     }
+    ],
+    "state_gas_new_accounts_not_in_model": 0
+   },
+   "mempool_budget": {
+    "groth16_check_gas": 240666,
+    "groth16_precompile_gas": 218050,
+    "groth16_check_fits": false,
+    "groth16_precompiles_alone_fit": false,
+    "leanpcs_check_plus_statement_allowance": 46013,
+    "leanpcs_fits": true,
+    "left_for_the_rest_of_the_validation_prefix": 53987,
+    "left_after_cold_access_to_the_piop_contract": 50987
+   }
+  },
+  {
+   "protocol": "tornado",
+   "kind": "direct, to the pool",
+   "note": "100 ETH pool, relayer field zero",
+   "hash": "0xe975faa6016b119a917577f5273c45a81954f25080e9805959851b2fbd848aa4",
+   "block": 26628979,
+   "transaction_index": 26,
+   "from": "0x253de3ae120caf066f0ba98d70c74124f1eea44a",
+   "to": "0xa160cdab225685da1d56aa342ad8841c3b53f291",
+   "mined": {
+    "gas_used": 317456,
+    "gas_limit": 359087,
+    "type": "0x2",
+    "calldata_bytes": 516,
+    "calldata_zero_bytes": 170,
+    "calldata_nonzero_bytes": 346,
+    "logs": 1,
+    "log_data_bytes": 96,
+    "log_topics": 2,
+    "frame_with_pairing_check": "0xce172ce1f20ec0b3728c9965470eaf994a03557a",
+    "frame_type": "CALL",
+    "verifier_frame_gas": 240666,
+    "precompile_gas": 218050,
+    "ec_mul_calls": 6,
+    "ec_add_calls": 7,
+    "pairs": 4,
+    "public_inputs": 6,
+    "new_slots": 1,
+    "cleared_slots": 0,
+    "sstore_steps_in_control_replay": 2,
+    "trace_source": "https://eth.drpc.org"
+   },
+   "control": {
+    "hardfork": "Osaka",
+    "gas_original_limit": 317456,
+    "gas_replay_limit": 317456,
+    "replay_gas_limit": 5000000,
+    "equals_mined": true,
+    "difference": 0,
+    "new_slots": 1,
+    "intrinsic_gas": 27216,
+    "verifier": 240666,
+    "everything_else": 49574,
+    "refund": 0
+   },
+   "amsterdam": {
+    "hardfork": "Amsterdam",
+    "receipt_gas": 409476,
+    "intrinsic_base": 15000,
+    "intrinsic_calldata": 6216,
+    "intrinsic_gas": 21216,
+    "verifier": 240666,
+    "verifier_kind": "gasUsed of the verifier contract's call frame",
+    "verifier_precompile_gas": 218050,
+    "state_gas_new_storage": 97920,
+    "new_slots_charged": 1,
+    "state_gas_new_accounts": 0,
+    "new_accounts_charged": 0,
+    "everything_else": 49674,
+    "refund": 0,
+    "calldata_floor": 48024,
+    "floor_binds": false,
+    "logs": 2,
+    "eth_transfer_logs": 1,
+    "increase_over_mined": 92020,
+    "increase_percent": 29.0,
+    "gas_before_verifier_call": 27589
+   },
+   "amsterdam_minus_control": {
+    "same_step_count": true,
+    "same_opcode_counts": true,
+    "receipt_gas": 92020,
+    "intrinsic": -6000,
+    "state_gas": 97920,
+    "refund": 0,
+    "regular_gas_of_non_call_opcodes": {
+     "EXTCODESIZE": 500,
+     "SSTORE": -2700
+    },
+    "residual_on_call_opcodes": 2300
+   },
+   "frame_estimates": {
+    "inputs": {
+     "calldata_bytes": 516,
+     "zero_bytes": 170,
+     "new_slots": 1,
+     "verifier_gas": 240666,
+     "everything_else": 49674,
+     "leanpcs_check_gas_placeholder": 16013,
+     "leanpcs_statement_charge": 60000,
+     "slot_state_gas": 97920
+    },
+    "cases": [
+     {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 413437,
+      "standard_ex_state": 315517,
+      "floor_ex_state": 58592,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 728,
+      "validation_budget_used": 29000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 256627,
+      "standard_ex_state": 158707,
+      "floor_ex_state": 130176,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 909,
+      "validation_budget_used": 64000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 521453,
+      "standard_ex_state": 423533,
+      "floor_ex_state": 418208,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 6347,
+      "validation_budget_used": 47000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 587712,
+      "standard_ex_state": 266723,
+      "floor_ex_state": 489792,
+      "state": 97920,
+      "floor_binds": true,
+      "content_bytes": 6528,
+      "validation_budget_used": 82000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 441681,
+      "standard_ex_state": 343761,
+      "floor_ex_state": 85200,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 675,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 284871,
+      "standard_ex_state": 186951,
+      "floor_ex_state": 156784,
+      "state": 97920,
+      "floor_binds": false,
+      "content_bytes": 856,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     }
+    ],
+    "state_gas_new_accounts_not_in_model": 0
+   },
+   "mempool_budget": {
+    "groth16_check_gas": 240666,
+    "groth16_precompile_gas": 218050,
+    "groth16_check_fits": false,
+    "groth16_precompiles_alone_fit": false,
+    "leanpcs_check_plus_statement_allowance": 46013,
+    "leanpcs_fits": true,
+    "left_for_the_rest_of_the_validation_prefix": 53987,
+    "left_after_cold_access_to_the_piop_contract": 50987
+   }
+  },
+  {
+   "protocol": "railgun",
+   "kind": "1 in, 2 out",
+   "note": "",
+   "hash": "0x5fa94b4d10965ba7b023c07cabf72ab3186661afe7f0dc562309af388b975eeb",
+   "block": 26630318,
+   "transaction_index": 313,
+   "from": "0xccef06b2e82a184e34b118ed81f5ded120f8136c",
+   "to": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+   "mined": {
+    "gas_used": 1027764,
+    "gas_limit": 1255696,
+    "type": "0x1",
+    "calldata_bytes": 1892,
+    "calldata_zero_bytes": 969,
+    "calldata_nonzero_bytes": 923,
+    "logs": 3,
+    "log_data_bytes": 1440,
+    "log_topics": 3,
+    "frame_with_pairing_check": "0xd662c4b1f22aceb0beacdf3a493de6f478686a0c",
+    "frame_type": "DELEGATECALL",
+    "verifier_frame_gas": null,
+    "precompile_gas": 211900,
+    "ec_mul_calls": 5,
+    "ec_add_calls": 6,
+    "pairs": 4,
+    "public_inputs": 5,
+    "new_slots": 2,
+    "cleared_slots": 0,
+    "sstore_steps_in_control_replay": 17,
+    "trace_source": "https://eth.drpc.org"
+   },
+   "control": {
+    "hardfork": "Osaka",
+    "gas_original_limit": 1027764,
+    "gas_replay_limit": 1027764,
+    "replay_gas_limit": 5000000,
+    "equals_mined": true,
+    "difference": 0,
+    "new_slots": 2,
+    "intrinsic_gas": 39644,
+    "verifier": 286772,
+    "everything_else": 701348,
+    "refund": 0
+   },
+   "amsterdam": {
+    "hardfork": "Amsterdam",
+    "receipt_gas": 1305304,
+    "intrinsic_base": 15000,
+    "intrinsic_calldata": 18644,
+    "intrinsic_gas": 33644,
+    "verifier": 286772,
+    "verifier_kind": "inlined: stored key load plus Snark.verify step ranges (see railgun_segments)",
+    "verifier_precompile_gas": 211900,
+    "state_gas_new_storage": 195840,
+    "new_slots_charged": 2,
+    "state_gas_new_accounts": 0,
+    "new_accounts_charged": 0,
+    "everything_else": 789048,
+    "refund": 0,
+    "calldata_floor": 136088,
+    "floor_binds": false,
+    "logs": 3,
+    "eth_transfer_logs": 0,
+    "increase_over_mined": 277540,
+    "increase_percent": 27.0
+   },
+   "amsterdam_minus_control": {
+    "same_step_count": true,
+    "same_opcode_counts": true,
+    "receipt_gas": 277540,
+    "intrinsic": -6000,
+    "state_gas": 195840,
+    "refund": 0,
+    "regular_gas_of_non_call_opcodes": {
+     "EXTCODESIZE": 500,
+     "SSTORE": 86800
+    },
+    "residual_on_call_opcodes": 400
+   },
+   "railgun_inlined_verifier": {
+    "definition": "key_load = first to last SLOAD of the stored verifying key; snark = first ecMul call to the pairing call inclusive",
+    "key_load_gas": 66381,
+    "key_load_sloads": 31,
+    "key_load_sload_gas": 63100,
+    "sloads_before_key": 1,
+    "snark_gas": 220391,
+    "inlined_verifier_gas": 286772,
+    "steps_between_key_load_and_snark": 2403,
+    "gas_between_key_load_and_snark": 8351
+   },
+   "railgun_hash_library_calls": {
+    "count": 16,
+    "gas": 464080
+   },
+   "frame_estimates": {
+    "inputs": {
+     "calldata_bytes": 1892,
+     "zero_bytes": 969,
+     "new_slots": 2,
+     "verifier_gas": 286772,
+     "everything_else": 789048,
+     "leanpcs_check_gas_placeholder": 16013,
+     "leanpcs_statement_charge": 60000,
+     "slot_state_gas": 97920
+    },
+    "cases": [
+     {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 1309265,
+      "standard_ex_state": 1113425,
+      "floor_ex_state": 146656,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2104,
+      "validation_budget_used": 29000,
+      "outside_model_frame_limits": [
+       "application frame needs 1,075,820 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 1106349,
+      "standard_ex_state": 910509,
+      "floor_ex_state": 218240,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2285,
+      "validation_budget_used": 64000,
+      "outside_model_frame_limits": [
+       "application frame needs 805,061 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 1417281,
+      "standard_ex_state": 1221441,
+      "floor_ex_state": 506272,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 7723,
+      "validation_budget_used": 47000,
+      "outside_model_frame_limits": [
+       "application frame needs 1,075,820 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 1214365,
+      "standard_ex_state": 1018525,
+      "floor_ex_state": 577856,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 7904,
+      "validation_budget_used": 82000,
+      "outside_model_frame_limits": [
+       "application frame needs 805,061 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 1337509,
+      "standard_ex_state": 1141669,
+      "floor_ex_state": 173264,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2051,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 1,075,820 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 1134593,
+      "standard_ex_state": 938753,
+      "floor_ex_state": 244848,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2232,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 805,061 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     }
+    ],
+    "state_gas_new_accounts_not_in_model": 0
+   },
+   "mempool_budget": {
+    "groth16_check_gas": 286772,
+    "groth16_precompile_gas": 211900,
+    "groth16_check_fits": false,
+    "groth16_precompiles_alone_fit": false,
+    "leanpcs_check_plus_statement_allowance": 46013,
+    "leanpcs_fits": true,
+    "left_for_the_rest_of_the_validation_prefix": 53987,
+    "left_after_cold_access_to_the_piop_contract": 50987
+   }
+  },
+  {
+   "protocol": "railgun",
+   "kind": "1 in, 2 out",
+   "note": "spends from tree 4",
+   "hash": "0xcb87616676fff2b9533be8ab718d2434f57c3c381b94e0bfe7c66015f0fdd945",
+   "block": 26630019,
+   "transaction_index": 97,
+   "from": "0x4c4f94b2fa81bac3e33849686f3907d440abf2d2",
+   "to": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+   "mined": {
+    "gas_used": 1057814,
+    "gas_limit": 1255652,
+    "type": "0x1",
+    "calldata_bytes": 1892,
+    "calldata_zero_bytes": 972,
+    "calldata_nonzero_bytes": 920,
+    "logs": 3,
+    "log_data_bytes": 1440,
+    "log_topics": 3,
+    "frame_with_pairing_check": "0xd662c4b1f22aceb0beacdf3a493de6f478686a0c",
+    "frame_type": "DELEGATECALL",
+    "verifier_frame_gas": null,
+    "precompile_gas": 211900,
+    "ec_mul_calls": 5,
+    "ec_add_calls": 6,
+    "pairs": 4,
+    "public_inputs": 5,
+    "new_slots": 2,
+    "cleared_slots": 0,
+    "sstore_steps_in_control_replay": 17,
+    "trace_source": "https://eth.drpc.org"
+   },
+   "control": {
+    "hardfork": "Osaka",
+    "gas_original_limit": 1057814,
+    "gas_replay_limit": 1057814,
+    "replay_gas_limit": 5000000,
+    "equals_mined": true,
+    "difference": 0,
+    "new_slots": 2,
+    "intrinsic_gas": 39608,
+    "verifier": 286772,
+    "everything_else": 731434,
+    "refund": 0
+   },
+   "amsterdam": {
+    "hardfork": "Amsterdam",
+    "receipt_gas": 1335454,
+    "intrinsic_base": 15000,
+    "intrinsic_calldata": 18608,
+    "intrinsic_gas": 33608,
+    "verifier": 286772,
+    "verifier_kind": "inlined: stored key load plus Snark.verify step ranges (see railgun_segments)",
+    "verifier_precompile_gas": 211900,
+    "state_gas_new_storage": 195840,
+    "new_slots_charged": 2,
+    "state_gas_new_accounts": 0,
+    "new_accounts_charged": 0,
+    "everything_else": 819234,
+    "refund": 0,
+    "calldata_floor": 136088,
+    "floor_binds": false,
+    "logs": 3,
+    "eth_transfer_logs": 0,
+    "increase_over_mined": 277640,
+    "increase_percent": 26.2
+   },
+   "amsterdam_minus_control": {
+    "same_step_count": true,
+    "same_opcode_counts": true,
+    "receipt_gas": 277640,
+    "intrinsic": -6000,
+    "state_gas": 195840,
+    "refund": 0,
+    "regular_gas_of_non_call_opcodes": {
+     "EXTCODESIZE": 500,
+     "SSTORE": 86900
+    },
+    "residual_on_call_opcodes": 400
+   },
+   "railgun_inlined_verifier": {
+    "definition": "key_load = first to last SLOAD of the stored verifying key; snark = first ecMul call to the pairing call inclusive",
+    "key_load_gas": 66381,
+    "key_load_sloads": 31,
+    "key_load_sload_gas": 63100,
+    "sloads_before_key": 1,
+    "snark_gas": 220391,
+    "inlined_verifier_gas": 286772,
+    "steps_between_key_load_and_snark": 2403,
+    "gas_between_key_load_and_snark": 8351
+   },
+   "railgun_hash_library_calls": {
+    "count": 17,
+    "gas": 493085
+   },
+   "frame_estimates": {
+    "inputs": {
+     "calldata_bytes": 1892,
+     "zero_bytes": 972,
+     "new_slots": 2,
+     "verifier_gas": 286772,
+     "everything_else": 819234,
+     "leanpcs_check_gas_placeholder": 16013,
+     "leanpcs_statement_charge": 60000,
+     "slot_state_gas": 97920
+    },
+    "cases": [
+     {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 1339415,
+      "standard_ex_state": 1143575,
+      "floor_ex_state": 146656,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2104,
+      "validation_budget_used": 29000,
+      "outside_model_frame_limits": [
+       "application frame needs 1,106,006 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 1136499,
+      "standard_ex_state": 940659,
+      "floor_ex_state": 218240,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2285,
+      "validation_budget_used": 64000,
+      "outside_model_frame_limits": [
+       "application frame needs 835,247 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 1447431,
+      "standard_ex_state": 1251591,
+      "floor_ex_state": 506272,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 7723,
+      "validation_budget_used": 47000,
+      "outside_model_frame_limits": [
+       "application frame needs 1,106,006 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 1244515,
+      "standard_ex_state": 1048675,
+      "floor_ex_state": 577856,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 7904,
+      "validation_budget_used": 82000,
+      "outside_model_frame_limits": [
+       "application frame needs 835,247 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 1367659,
+      "standard_ex_state": 1171819,
+      "floor_ex_state": 173264,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2051,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 1,106,006 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 1164743,
+      "standard_ex_state": 968903,
+      "floor_ex_state": 244848,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2232,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 835,247 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     }
+    ],
+    "state_gas_new_accounts_not_in_model": 0
+   },
+   "mempool_budget": {
+    "groth16_check_gas": 286772,
+    "groth16_precompile_gas": 211900,
+    "groth16_check_fits": false,
+    "groth16_precompiles_alone_fit": false,
+    "leanpcs_check_plus_statement_allowance": 46013,
+    "leanpcs_fits": true,
+    "left_for_the_rest_of_the_validation_prefix": 53987,
+    "left_after_cold_access_to_the_piop_contract": 50987
+   }
+  },
+  {
+   "protocol": "railgun",
+   "kind": "1 in, 2 out",
+   "note": "",
+   "hash": "0x30e6ad31ec2a2a2404a564d4eeb244133840b91cb2d7bd4d3446e383a29b5d61",
+   "block": 26629447,
+   "transaction_index": 10,
+   "from": "0x85a8144d7677ea93c3bdded74e4a8e5c898b6939",
+   "to": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+   "mined": {
+    "gas_used": 1093239,
+    "gas_limit": 1258730,
+    "type": "0x2",
+    "calldata_bytes": 1892,
+    "calldata_zero_bytes": 973,
+    "calldata_nonzero_bytes": 919,
+    "logs": 3,
+    "log_data_bytes": 1440,
+    "log_topics": 3,
+    "frame_with_pairing_check": "0xd662c4b1f22aceb0beacdf3a493de6f478686a0c",
+    "frame_type": "DELEGATECALL",
+    "verifier_frame_gas": null,
+    "precompile_gas": 211900,
+    "ec_mul_calls": 5,
+    "ec_add_calls": 6,
+    "pairs": 4,
+    "public_inputs": 5,
+    "new_slots": 2,
+    "cleared_slots": 0,
+    "sstore_steps_in_control_replay": 18,
+    "trace_source": "https://eth.drpc.org"
+   },
+   "control": {
+    "hardfork": "Osaka",
+    "gas_original_limit": 1093239,
+    "gas_replay_limit": 1093239,
+    "replay_gas_limit": 5000000,
+    "equals_mined": true,
+    "difference": 0,
+    "new_slots": 2,
+    "intrinsic_gas": 39596,
+    "verifier": 286772,
+    "everything_else": 766871,
+    "refund": 0
+   },
+   "amsterdam": {
+    "hardfork": "Amsterdam",
+    "receipt_gas": 1378079,
+    "intrinsic_base": 15000,
+    "intrinsic_calldata": 18596,
+    "intrinsic_gas": 33596,
+    "verifier": 286772,
+    "verifier_kind": "inlined: stored key load plus Snark.verify step ranges (see railgun_segments)",
+    "verifier_precompile_gas": 211900,
+    "state_gas_new_storage": 195840,
+    "new_slots_charged": 2,
+    "state_gas_new_accounts": 0,
+    "new_accounts_charged": 0,
+    "everything_else": 861871,
+    "refund": 0,
+    "calldata_floor": 136088,
+    "floor_binds": false,
+    "logs": 3,
+    "eth_transfer_logs": 0,
+    "increase_over_mined": 284840,
+    "increase_percent": 26.1
+   },
+   "amsterdam_minus_control": {
+    "same_step_count": true,
+    "same_opcode_counts": true,
+    "receipt_gas": 284840,
+    "intrinsic": -6000,
+    "state_gas": 195840,
+    "refund": 0,
+    "regular_gas_of_non_call_opcodes": {
+     "EXTCODESIZE": 500,
+     "SSTORE": 94100
+    },
+    "residual_on_call_opcodes": 400
+   },
+   "railgun_inlined_verifier": {
+    "definition": "key_load = first to last SLOAD of the stored verifying key; snark = first ecMul call to the pairing call inclusive",
+    "key_load_gas": 66381,
+    "key_load_sloads": 31,
+    "key_load_sload_gas": 63100,
+    "sloads_before_key": 1,
+    "snark_gas": 220391,
+    "inlined_verifier_gas": 286772,
+    "steps_between_key_load_and_snark": 2403,
+    "gas_between_key_load_and_snark": 8351
+   },
+   "railgun_hash_library_calls": {
+    "count": 18,
+    "gas": 522090
+   },
+   "frame_estimates": {
+    "inputs": {
+     "calldata_bytes": 1892,
+     "zero_bytes": 973,
+     "new_slots": 2,
+     "verifier_gas": 286772,
+     "everything_else": 861871,
+     "leanpcs_check_gas_placeholder": 16013,
+     "leanpcs_statement_charge": 60000,
+     "slot_state_gas": 97920
+    },
+    "cases": [
+     {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 1382040,
+      "standard_ex_state": 1186200,
+      "floor_ex_state": 146656,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2104,
+      "validation_budget_used": 29000,
+      "outside_model_frame_limits": [
+       "application frame needs 1,148,643 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 1179124,
+      "standard_ex_state": 983284,
+      "floor_ex_state": 218240,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2285,
+      "validation_budget_used": 64000,
+      "outside_model_frame_limits": [
+       "application frame needs 877,884 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 1490056,
+      "standard_ex_state": 1294216,
+      "floor_ex_state": 506272,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 7723,
+      "validation_budget_used": 47000,
+      "outside_model_frame_limits": [
+       "application frame needs 1,148,643 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 1287140,
+      "standard_ex_state": 1091300,
+      "floor_ex_state": 577856,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 7904,
+      "validation_budget_used": 82000,
+      "outside_model_frame_limits": [
+       "application frame needs 877,884 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 1410284,
+      "standard_ex_state": 1214444,
+      "floor_ex_state": 173264,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2051,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 1,148,643 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 1207368,
+      "standard_ex_state": 1011528,
+      "floor_ex_state": 244848,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2232,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 877,884 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     }
+    ],
+    "state_gas_new_accounts_not_in_model": 0
+   },
+   "mempool_budget": {
+    "groth16_check_gas": 286772,
+    "groth16_precompile_gas": 211900,
+    "groth16_check_fits": false,
+    "groth16_precompiles_alone_fit": false,
+    "leanpcs_check_plus_statement_allowance": 46013,
+    "leanpcs_fits": true,
+    "left_for_the_rest_of_the_validation_prefix": 53987,
+    "left_after_cold_access_to_the_piop_contract": 50987
+   }
+  },
+  {
+   "protocol": "railgun",
+   "kind": "2 in, 2 out",
+   "note": "",
+   "hash": "0x8ea0e04c507dba7a6feea4aa676796639f00058a04b897cccadef4e10afdc1b1",
+   "block": 26629951,
+   "transaction_index": 155,
+   "from": "0x2a47f59759e6b0b4ba0e746d72f4122de61fc62f",
+   "to": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+   "mined": {
+    "gas_used": 1127373,
+    "gas_limit": 1383658,
+    "type": "0x2",
+    "calldata_bytes": 2020,
+    "calldata_zero_bytes": 997,
+    "calldata_nonzero_bytes": 1023,
+    "logs": 3,
+    "log_data_bytes": 1568,
+    "log_topics": 3,
+    "frame_with_pairing_check": "0xd662c4b1f22aceb0beacdf3a493de6f478686a0c",
+    "frame_type": "DELEGATECALL",
+    "verifier_frame_gas": null,
+    "precompile_gas": 218050,
+    "ec_mul_calls": 6,
+    "ec_add_calls": 7,
+    "pairs": 4,
+    "public_inputs": 6,
+    "new_slots": 3,
+    "cleared_slots": 0,
+    "sstore_steps_in_control_replay": 18,
+    "trace_source": "https://eth.drpc.org"
+   },
+   "control": {
+    "hardfork": "Osaka",
+    "gas_original_limit": 1127373,
+    "gas_replay_limit": 1127373,
+    "replay_gas_limit": 5000000,
+    "equals_mined": true,
+    "difference": 0,
+    "new_slots": 3,
+    "intrinsic_gas": 41356,
+    "verifier": 298690,
+    "everything_else": 787327,
+    "refund": 0
+   },
+   "amsterdam": {
+    "hardfork": "Amsterdam",
+    "receipt_gas": 1493133,
+    "intrinsic_base": 15000,
+    "intrinsic_calldata": 20356,
+    "intrinsic_gas": 35356,
+    "verifier": 298690,
+    "verifier_kind": "inlined: stored key load plus Snark.verify step ranges (see railgun_segments)",
+    "verifier_precompile_gas": 218050,
+    "state_gas_new_storage": 293760,
+    "new_slots_charged": 3,
+    "state_gas_new_accounts": 0,
+    "new_accounts_charged": 0,
+    "everything_else": 865327,
+    "refund": 0,
+    "calldata_floor": 144280,
+    "floor_binds": false,
+    "logs": 3,
+    "eth_transfer_logs": 0,
+    "increase_over_mined": 365760,
+    "increase_percent": 32.4
+   },
+   "amsterdam_minus_control": {
+    "same_step_count": true,
+    "same_opcode_counts": true,
+    "receipt_gas": 365760,
+    "intrinsic": -6000,
+    "state_gas": 293760,
+    "refund": 0,
+    "regular_gas_of_non_call_opcodes": {
+     "EXTCODESIZE": 500,
+     "SSTORE": 77100
+    },
+    "residual_on_call_opcodes": 400
+   },
+   "railgun_inlined_verifier": {
+    "definition": "key_load = first to last SLOAD of the stored verifying key; snark = first ecMul call to the pairing call inclusive",
+    "key_load_gas": 70790,
+    "key_load_sloads": 33,
+    "key_load_sload_gas": 67300,
+    "sloads_before_key": 1,
+    "snark_gas": 227900,
+    "inlined_verifier_gas": 298690,
+    "steps_between_key_load_and_snark": 2555,
+    "gas_between_key_load_and_snark": 8907
+   },
+   "railgun_hash_library_calls": {
+    "count": 18,
+    "gas": 522090
+   },
+   "frame_estimates": {
+    "inputs": {
+     "calldata_bytes": 2020,
+     "zero_bytes": 997,
+     "new_slots": 3,
+     "verifier_gas": 298690,
+     "everything_else": 865327,
+     "leanpcs_check_gas_placeholder": 16013,
+     "leanpcs_statement_charge": 60000,
+     "slot_state_gas": 97920
+    },
+    "cases": [
+     {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 1497094,
+      "standard_ex_state": 1203334,
+      "floor_ex_state": 154848,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 2232,
+      "validation_budget_used": 29000,
+      "outside_model_frame_limits": [
+       "application frame needs 1,164,017 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 1282260,
+      "standard_ex_state": 988500,
+      "floor_ex_state": 226432,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 2413,
+      "validation_budget_used": 64000,
+      "outside_model_frame_limits": [
+       "application frame needs 881,340 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 1605110,
+      "standard_ex_state": 1311350,
+      "floor_ex_state": 514464,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 7851,
+      "validation_budget_used": 47000,
+      "outside_model_frame_limits": [
+       "application frame needs 1,164,017 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 1390276,
+      "standard_ex_state": 1096516,
+      "floor_ex_state": 586048,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 8032,
+      "validation_budget_used": 82000,
+      "outside_model_frame_limits": [
+       "application frame needs 881,340 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 1525338,
+      "standard_ex_state": 1231578,
+      "floor_ex_state": 181456,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 2179,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 1,164,017 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 1310504,
+      "standard_ex_state": 1016744,
+      "floor_ex_state": 253040,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 2360,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 881,340 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     }
+    ],
+    "state_gas_new_accounts_not_in_model": 0
+   },
+   "mempool_budget": {
+    "groth16_check_gas": 298690,
+    "groth16_precompile_gas": 218050,
+    "groth16_check_fits": false,
+    "groth16_precompiles_alone_fit": false,
+    "leanpcs_check_plus_statement_allowance": 46013,
+    "leanpcs_fits": true,
+    "left_for_the_rest_of_the_validation_prefix": 53987,
+    "left_after_cold_access_to_the_piop_contract": 50987
+   }
+  },
+  {
+   "protocol": "railgun",
+   "kind": "2 in, 2 out",
+   "note": "",
+   "hash": "0x27c947799c042ab8cad40a042c0cc86287c517bb15a65663b6cd78ed2daffb00",
+   "block": 26627588,
+   "transaction_index": 221,
+   "from": "0x2a47f59759e6b0b4ba0e746d72f4122de61fc62f",
+   "to": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+   "mined": {
+    "gas_used": 1040457,
+    "gas_limit": 1277631,
+    "type": "0x2",
+    "calldata_bytes": 2020,
+    "calldata_zero_bytes": 996,
+    "calldata_nonzero_bytes": 1024,
+    "logs": 3,
+    "log_data_bytes": 1568,
+    "log_topics": 3,
+    "frame_with_pairing_check": "0xd662c4b1f22aceb0beacdf3a493de6f478686a0c",
+    "frame_type": "DELEGATECALL",
+    "verifier_frame_gas": null,
+    "precompile_gas": 218050,
+    "ec_mul_calls": 6,
+    "ec_add_calls": 7,
+    "pairs": 4,
+    "public_inputs": 6,
+    "new_slots": 3,
+    "cleared_slots": 0,
+    "sstore_steps_in_control_replay": 13,
+    "trace_source": "https://eth.drpc.org"
+   },
+   "control": {
+    "hardfork": "Osaka",
+    "gas_original_limit": 1040457,
+    "gas_replay_limit": 1040457,
+    "replay_gas_limit": 5000000,
+    "equals_mined": true,
+    "difference": 0,
+    "new_slots": 3,
+    "intrinsic_gas": 41368,
+    "verifier": 298690,
+    "everything_else": 700399,
+    "refund": 0
+   },
+   "amsterdam": {
+    "hardfork": "Amsterdam",
+    "receipt_gas": 1370517,
+    "intrinsic_base": 15000,
+    "intrinsic_calldata": 20368,
+    "intrinsic_gas": 35368,
+    "verifier": 298690,
+    "verifier_kind": "inlined: stored key load plus Snark.verify step ranges (see railgun_segments)",
+    "verifier_precompile_gas": 218050,
+    "state_gas_new_storage": 293760,
+    "new_slots_charged": 3,
+    "state_gas_new_accounts": 0,
+    "new_accounts_charged": 0,
+    "everything_else": 742699,
+    "refund": 0,
+    "calldata_floor": 144280,
+    "floor_binds": false,
+    "logs": 3,
+    "eth_transfer_logs": 0,
+    "increase_over_mined": 330060,
+    "increase_percent": 31.7
+   },
+   "amsterdam_minus_control": {
+    "same_step_count": true,
+    "same_opcode_counts": true,
+    "receipt_gas": 330060,
+    "intrinsic": -6000,
+    "state_gas": 293760,
+    "refund": 0,
+    "regular_gas_of_non_call_opcodes": {
+     "EXTCODESIZE": 500,
+     "SSTORE": 41400
+    },
+    "residual_on_call_opcodes": 400
+   },
+   "railgun_inlined_verifier": {
+    "definition": "key_load = first to last SLOAD of the stored verifying key; snark = first ecMul call to the pairing call inclusive",
+    "key_load_gas": 70790,
+    "key_load_sloads": 33,
+    "key_load_sload_gas": 67300,
+    "sloads_before_key": 1,
+    "snark_gas": 227900,
+    "inlined_verifier_gas": 298690,
+    "steps_between_key_load_and_snark": 2555,
+    "gas_between_key_load_and_snark": 8907
+   },
+   "railgun_hash_library_calls": {
+    "count": 16,
+    "gas": 464080
+   },
+   "frame_estimates": {
+    "inputs": {
+     "calldata_bytes": 2020,
+     "zero_bytes": 996,
+     "new_slots": 3,
+     "verifier_gas": 298690,
+     "everything_else": 742699,
+     "leanpcs_check_gas_placeholder": 16013,
+     "leanpcs_statement_charge": 60000,
+     "slot_state_gas": 97920
+    },
+    "cases": [
+     {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 1374478,
+      "standard_ex_state": 1080718,
+      "floor_ex_state": 154848,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 2232,
+      "validation_budget_used": 29000,
+      "outside_model_frame_limits": [
+       "application frame needs 1,041,389 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 1159644,
+      "standard_ex_state": 865884,
+      "floor_ex_state": 226432,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 2413,
+      "validation_budget_used": 64000,
+      "outside_model_frame_limits": [
+       "application frame needs 758,712 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 1482494,
+      "standard_ex_state": 1188734,
+      "floor_ex_state": 514464,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 7851,
+      "validation_budget_used": 47000,
+      "outside_model_frame_limits": [
+       "application frame needs 1,041,389 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 1267660,
+      "standard_ex_state": 973900,
+      "floor_ex_state": 586048,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 8032,
+      "validation_budget_used": 82000,
+      "outside_model_frame_limits": [
+       "application frame needs 758,712 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 1402722,
+      "standard_ex_state": 1108962,
+      "floor_ex_state": 181456,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 2179,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 1,041,389 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 1187888,
+      "standard_ex_state": 894128,
+      "floor_ex_state": 253040,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 2360,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 758,712 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     }
+    ],
+    "state_gas_new_accounts_not_in_model": 0
+   },
+   "mempool_budget": {
+    "groth16_check_gas": 298690,
+    "groth16_precompile_gas": 218050,
+    "groth16_check_fits": false,
+    "groth16_precompiles_alone_fit": false,
+    "leanpcs_check_plus_statement_allowance": 46013,
+    "leanpcs_fits": true,
+    "left_for_the_rest_of_the_validation_prefix": 53987,
+    "left_after_cold_access_to_the_piop_contract": 50987
+   }
+  },
+  {
+   "protocol": "railgun",
+   "kind": "2 in, 2 out",
+   "note": "",
+   "hash": "0xe87d3a618f1710397bd4ebe3f1be3c37c68847f72b6fcb60bdd67751b68a0680",
+   "block": 26626020,
+   "transaction_index": 286,
+   "from": "0x2a47f59759e6b0b4ba0e746d72f4122de61fc62f",
+   "to": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+   "mined": {
+    "gas_used": 1056498,
+    "gas_limit": 1297244,
+    "type": "0x2",
+    "calldata_bytes": 2020,
+    "calldata_zero_bytes": 997,
+    "calldata_nonzero_bytes": 1023,
+    "logs": 3,
+    "log_data_bytes": 1568,
+    "log_topics": 3,
+    "frame_with_pairing_check": "0xd662c4b1f22aceb0beacdf3a493de6f478686a0c",
+    "frame_type": "DELEGATECALL",
+    "verifier_frame_gas": null,
+    "precompile_gas": 218050,
+    "ec_mul_calls": 6,
+    "ec_add_calls": 7,
+    "pairs": 4,
+    "public_inputs": 6,
+    "new_slots": 3,
+    "cleared_slots": 0,
+    "sstore_steps_in_control_replay": 16,
+    "trace_source": "https://eth.drpc.org"
+   },
+   "control": {
+    "hardfork": "Osaka",
+    "gas_original_limit": 1056498,
+    "gas_replay_limit": 1056498,
+    "replay_gas_limit": 5000000,
+    "equals_mined": true,
+    "difference": 0,
+    "new_slots": 3,
+    "intrinsic_gas": 41356,
+    "verifier": 298690,
+    "everything_else": 716452,
+    "refund": 0
+   },
+   "amsterdam": {
+    "hardfork": "Amsterdam",
+    "receipt_gas": 1407858,
+    "intrinsic_base": 15000,
+    "intrinsic_calldata": 20356,
+    "intrinsic_gas": 35356,
+    "verifier": 298690,
+    "verifier_kind": "inlined: stored key load plus Snark.verify step ranges (see railgun_segments)",
+    "verifier_precompile_gas": 218050,
+    "state_gas_new_storage": 293760,
+    "new_slots_charged": 3,
+    "state_gas_new_accounts": 0,
+    "new_accounts_charged": 0,
+    "everything_else": 780052,
+    "refund": 0,
+    "calldata_floor": 144280,
+    "floor_binds": false,
+    "logs": 3,
+    "eth_transfer_logs": 0,
+    "increase_over_mined": 351360,
+    "increase_percent": 33.3
+   },
+   "amsterdam_minus_control": {
+    "same_step_count": true,
+    "same_opcode_counts": true,
+    "receipt_gas": 351360,
+    "intrinsic": -6000,
+    "state_gas": 293760,
+    "refund": 0,
+    "regular_gas_of_non_call_opcodes": {
+     "EXTCODESIZE": 500,
+     "SSTORE": 62700
+    },
+    "residual_on_call_opcodes": 400
+   },
+   "railgun_inlined_verifier": {
+    "definition": "key_load = first to last SLOAD of the stored verifying key; snark = first ecMul call to the pairing call inclusive",
+    "key_load_gas": 70790,
+    "key_load_sloads": 33,
+    "key_load_sload_gas": 67300,
+    "sloads_before_key": 1,
+    "snark_gas": 227900,
+    "inlined_verifier_gas": 298690,
+    "steps_between_key_load_and_snark": 2555,
+    "gas_between_key_load_and_snark": 8907
+   },
+   "railgun_hash_library_calls": {
+    "count": 16,
+    "gas": 464080
+   },
+   "frame_estimates": {
+    "inputs": {
+     "calldata_bytes": 2020,
+     "zero_bytes": 997,
+     "new_slots": 3,
+     "verifier_gas": 298690,
+     "everything_else": 780052,
+     "leanpcs_check_gas_placeholder": 16013,
+     "leanpcs_statement_charge": 60000,
+     "slot_state_gas": 97920
+    },
+    "cases": [
+     {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 1411819,
+      "standard_ex_state": 1118059,
+      "floor_ex_state": 154848,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 2232,
+      "validation_budget_used": 29000,
+      "outside_model_frame_limits": [
+       "application frame needs 1,078,742 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 1196985,
+      "standard_ex_state": 903225,
+      "floor_ex_state": 226432,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 2413,
+      "validation_budget_used": 64000,
+      "outside_model_frame_limits": [
+       "application frame needs 796,065 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 1519835,
+      "standard_ex_state": 1226075,
+      "floor_ex_state": 514464,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 7851,
+      "validation_budget_used": 47000,
+      "outside_model_frame_limits": [
+       "application frame needs 1,078,742 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 1305001,
+      "standard_ex_state": 1011241,
+      "floor_ex_state": 586048,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 8032,
+      "validation_budget_used": 82000,
+      "outside_model_frame_limits": [
+       "application frame needs 796,065 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 1440063,
+      "standard_ex_state": 1146303,
+      "floor_ex_state": 181456,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 2179,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 1,078,742 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 1225229,
+      "standard_ex_state": 931469,
+      "floor_ex_state": 253040,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 2360,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 796,065 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     }
+    ],
+    "state_gas_new_accounts_not_in_model": 0
+   },
+   "mempool_budget": {
+    "groth16_check_gas": 298690,
+    "groth16_precompile_gas": 218050,
+    "groth16_check_fits": false,
+    "groth16_precompiles_alone_fit": false,
+    "leanpcs_check_plus_statement_allowance": 46013,
+    "leanpcs_fits": true,
+    "left_for_the_rest_of_the_validation_prefix": 53987,
+    "left_after_cold_access_to_the_piop_contract": 50987
+   }
+  },
+  {
+   "protocol": "railgun",
+   "kind": "1 in, 3 out",
+   "note": "",
+   "hash": "0x0a1401b341fc17c5550b6a77e9a20249baf1510eb44ce1d8092a8f1e901e62e3",
+   "block": 26630047,
+   "transaction_index": 31,
+   "from": "0x9b2d5b96764bca81d448456d4a3a4017b71e3ae8",
+   "to": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+   "mined": {
+    "gas_used": 1077590,
+    "gas_limit": 1426140,
+    "type": "0x2",
+    "calldata_bytes": 2340,
+    "calldata_zero_bytes": 1132,
+    "calldata_nonzero_bytes": 1208,
+    "logs": 3,
+    "log_data_bytes": 1888,
+    "log_topics": 3,
+    "frame_with_pairing_check": "0xd662c4b1f22aceb0beacdf3a493de6f478686a0c",
+    "frame_type": "DELEGATECALL",
+    "verifier_frame_gas": null,
+    "precompile_gas": 218050,
+    "ec_mul_calls": 6,
+    "ec_add_calls": 7,
+    "pairs": 4,
+    "public_inputs": 6,
+    "new_slots": 2,
+    "cleared_slots": 0,
+    "sstore_steps_in_control_replay": 16,
+    "trace_source": "https://eth.drpc.org"
+   },
+   "control": {
+    "hardfork": "Osaka",
+    "gas_original_limit": 1077590,
+    "gas_replay_limit": 1077590,
+    "replay_gas_limit": 5000000,
+    "equals_mined": true,
+    "difference": 0,
+    "new_slots": 2,
+    "intrinsic_gas": 44856,
+    "verifier": 298702,
+    "everything_else": 734032,
+    "refund": 0
+   },
+   "amsterdam": {
+    "hardfork": "Amsterdam",
+    "receipt_gas": 1348130,
+    "intrinsic_base": 15000,
+    "intrinsic_calldata": 23856,
+    "intrinsic_gas": 38856,
+    "verifier": 298702,
+    "verifier_kind": "inlined: stored key load plus Snark.verify step ranges (see railgun_segments)",
+    "verifier_precompile_gas": 218050,
+    "state_gas_new_storage": 195840,
+    "new_slots_charged": 2,
+    "state_gas_new_accounts": 0,
+    "new_accounts_charged": 0,
+    "everything_else": 814732,
+    "refund": 0,
+    "calldata_floor": 164760,
+    "floor_binds": false,
+    "logs": 3,
+    "eth_transfer_logs": 0,
+    "increase_over_mined": 270540,
+    "increase_percent": 25.1
+   },
+   "amsterdam_minus_control": {
+    "same_step_count": true,
+    "same_opcode_counts": true,
+    "receipt_gas": 270540,
+    "intrinsic": -6000,
+    "state_gas": 195840,
+    "refund": 0,
+    "regular_gas_of_non_call_opcodes": {
+     "EXTCODESIZE": 500,
+     "SSTORE": 79800
+    },
+    "residual_on_call_opcodes": 400
+   },
+   "railgun_inlined_verifier": {
+    "definition": "key_load = first to last SLOAD of the stored verifying key; snark = first ecMul call to the pairing call inclusive",
+    "key_load_gas": 70793,
+    "key_load_sloads": 33,
+    "key_load_sload_gas": 67300,
+    "sloads_before_key": 1,
+    "snark_gas": 227909,
+    "inlined_verifier_gas": 298702,
+    "steps_between_key_load_and_snark": 2875,
+    "gas_between_key_load_and_snark": 10028
+   },
+   "railgun_hash_library_calls": {
+    "count": 17,
+    "gas": 493085
+   },
+   "frame_estimates": {
+    "inputs": {
+     "calldata_bytes": 2340,
+     "zero_bytes": 1132,
+     "new_slots": 2,
+     "verifier_gas": 298702,
+     "everything_else": 814732,
+     "leanpcs_check_gas_placeholder": 16013,
+     "leanpcs_statement_charge": 60000,
+     "slot_state_gas": 97920
+    },
+    "cases": [
+     {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 1352091,
+      "standard_ex_state": 1156251,
+      "floor_ex_state": 175328,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2552,
+      "validation_budget_used": 29000,
+      "outside_model_frame_limits": [
+       "application frame needs 1,113,434 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 1137245,
+      "standard_ex_state": 941405,
+      "floor_ex_state": 246912,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2733,
+      "validation_budget_used": 64000,
+      "outside_model_frame_limits": [
+       "application frame needs 830,745 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 1460107,
+      "standard_ex_state": 1264267,
+      "floor_ex_state": 534944,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 8171,
+      "validation_budget_used": 47000,
+      "outside_model_frame_limits": [
+       "application frame needs 1,113,434 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 1245261,
+      "standard_ex_state": 1049421,
+      "floor_ex_state": 606528,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 8352,
+      "validation_budget_used": 82000,
+      "outside_model_frame_limits": [
+       "application frame needs 830,745 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 1380335,
+      "standard_ex_state": 1184495,
+      "floor_ex_state": 201936,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2499,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 1,113,434 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 1165489,
+      "standard_ex_state": 969649,
+      "floor_ex_state": 273520,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2680,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 830,745 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     }
+    ],
+    "state_gas_new_accounts_not_in_model": 0
+   },
+   "mempool_budget": {
+    "groth16_check_gas": 298702,
+    "groth16_precompile_gas": 218050,
+    "groth16_check_fits": false,
+    "groth16_precompiles_alone_fit": false,
+    "leanpcs_check_plus_statement_allowance": 46013,
+    "leanpcs_fits": true,
+    "left_for_the_rest_of_the_validation_prefix": 53987,
+    "left_after_cold_access_to_the_piop_contract": 50987
+   }
+  },
+  {
+   "protocol": "railgun",
+   "kind": "1 in, 3 out",
+   "note": "",
+   "hash": "0x65cba848ffb65cfae88aad68fd8b31d32ce16a0fb6191161481229c528d56efc",
+   "block": 26629488,
+   "transaction_index": 171,
+   "from": "0x4c4f94b2fa81bac3e33849686f3907d440abf2d2",
+   "to": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+   "mined": {
+    "gas_used": 1083037,
+    "gas_limit": 1323076,
+    "type": "0x1",
+    "calldata_bytes": 2340,
+    "calldata_zero_bytes": 1124,
+    "calldata_nonzero_bytes": 1216,
+    "logs": 3,
+    "log_data_bytes": 1888,
+    "log_topics": 3,
+    "frame_with_pairing_check": "0xd662c4b1f22aceb0beacdf3a493de6f478686a0c",
+    "frame_type": "DELEGATECALL",
+    "verifier_frame_gas": null,
+    "precompile_gas": 218050,
+    "ec_mul_calls": 6,
+    "ec_add_calls": 7,
+    "pairs": 4,
+    "public_inputs": 6,
+    "new_slots": 2,
+    "cleared_slots": 0,
+    "sstore_steps_in_control_replay": 17,
+    "trace_source": "https://eth.drpc.org"
+   },
+   "control": {
+    "hardfork": "Osaka",
+    "gas_original_limit": 1083037,
+    "gas_replay_limit": 1083037,
+    "replay_gas_limit": 5000000,
+    "equals_mined": true,
+    "difference": 0,
+    "new_slots": 2,
+    "intrinsic_gas": 44952,
+    "verifier": 298702,
+    "everything_else": 739383,
+    "refund": 0
+   },
+   "amsterdam": {
+    "hardfork": "Amsterdam",
+    "receipt_gas": 1360677,
+    "intrinsic_base": 15000,
+    "intrinsic_calldata": 23952,
+    "intrinsic_gas": 38952,
+    "verifier": 298702,
+    "verifier_kind": "inlined: stored key load plus Snark.verify step ranges (see railgun_segments)",
+    "verifier_precompile_gas": 218050,
+    "state_gas_new_storage": 195840,
+    "new_slots_charged": 2,
+    "state_gas_new_accounts": 0,
+    "new_accounts_charged": 0,
+    "everything_else": 827183,
+    "refund": 0,
+    "calldata_floor": 164760,
+    "floor_binds": false,
+    "logs": 3,
+    "eth_transfer_logs": 0,
+    "increase_over_mined": 277640,
+    "increase_percent": 25.6
+   },
+   "amsterdam_minus_control": {
+    "same_step_count": true,
+    "same_opcode_counts": true,
+    "receipt_gas": 277640,
+    "intrinsic": -6000,
+    "state_gas": 195840,
+    "refund": 0,
+    "regular_gas_of_non_call_opcodes": {
+     "EXTCODESIZE": 500,
+     "SSTORE": 86900
+    },
+    "residual_on_call_opcodes": 400
+   },
+   "railgun_inlined_verifier": {
+    "definition": "key_load = first to last SLOAD of the stored verifying key; snark = first ecMul call to the pairing call inclusive",
+    "key_load_gas": 70793,
+    "key_load_sloads": 33,
+    "key_load_sload_gas": 67300,
+    "sloads_before_key": 1,
+    "snark_gas": 227909,
+    "inlined_verifier_gas": 298702,
+    "steps_between_key_load_and_snark": 2875,
+    "gas_between_key_load_and_snark": 10028
+   },
+   "railgun_hash_library_calls": {
+    "count": 17,
+    "gas": 493085
+   },
+   "frame_estimates": {
+    "inputs": {
+     "calldata_bytes": 2340,
+     "zero_bytes": 1124,
+     "new_slots": 2,
+     "verifier_gas": 298702,
+     "everything_else": 827183,
+     "leanpcs_check_gas_placeholder": 16013,
+     "leanpcs_statement_charge": 60000,
+     "slot_state_gas": 97920
+    },
+    "cases": [
+     {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 1364638,
+      "standard_ex_state": 1168798,
+      "floor_ex_state": 175328,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2552,
+      "validation_budget_used": 29000,
+      "outside_model_frame_limits": [
+       "application frame needs 1,125,885 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 1149792,
+      "standard_ex_state": 953952,
+      "floor_ex_state": 246912,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2733,
+      "validation_budget_used": 64000,
+      "outside_model_frame_limits": [
+       "application frame needs 843,196 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 1472654,
+      "standard_ex_state": 1276814,
+      "floor_ex_state": 534944,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 8171,
+      "validation_budget_used": 47000,
+      "outside_model_frame_limits": [
+       "application frame needs 1,125,885 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 1257808,
+      "standard_ex_state": 1061968,
+      "floor_ex_state": 606528,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 8352,
+      "validation_budget_used": 82000,
+      "outside_model_frame_limits": [
+       "application frame needs 843,196 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 1392882,
+      "standard_ex_state": 1197042,
+      "floor_ex_state": 201936,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2499,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 1,125,885 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 1178036,
+      "standard_ex_state": 982196,
+      "floor_ex_state": 273520,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2680,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 843,196 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     }
+    ],
+    "state_gas_new_accounts_not_in_model": 0
+   },
+   "mempool_budget": {
+    "groth16_check_gas": 298702,
+    "groth16_precompile_gas": 218050,
+    "groth16_check_fits": false,
+    "groth16_precompiles_alone_fit": false,
+    "leanpcs_check_plus_statement_allowance": 46013,
+    "leanpcs_fits": true,
+    "left_for_the_rest_of_the_validation_prefix": 53987,
+    "left_after_cold_access_to_the_piop_contract": 50987
+   }
+  },
+  {
+   "protocol": "railgun",
+   "kind": "1 in, 3 out",
+   "note": "",
+   "hash": "0x34c0a2e4103721fa7b7447c9434a7e93bb4b09ce016b61e0ba9c3df2e957bebe",
+   "block": 26629444,
+   "transaction_index": 199,
+   "from": "0x7a2ea6ab500c17fd9e11c5d6f26fd4b2c1afd465",
+   "to": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+   "mined": {
+    "gas_used": 1214025,
+    "gas_limit": 1482757,
+    "type": "0x1",
+    "calldata_bytes": 2340,
+    "calldata_zero_bytes": 1129,
+    "calldata_nonzero_bytes": 1211,
+    "logs": 3,
+    "log_data_bytes": 1888,
+    "log_topics": 3,
+    "frame_with_pairing_check": "0xd662c4b1f22aceb0beacdf3a493de6f478686a0c",
+    "frame_type": "DELEGATECALL",
+    "verifier_frame_gas": null,
+    "precompile_gas": 218050,
+    "ec_mul_calls": 6,
+    "ec_add_calls": 7,
+    "pairs": 4,
+    "public_inputs": 6,
+    "new_slots": 2,
+    "cleared_slots": 0,
+    "sstore_steps_in_control_replay": 19,
+    "trace_source": "https://eth.drpc.org"
+   },
+   "control": {
+    "hardfork": "Osaka",
+    "gas_original_limit": 1214025,
+    "gas_replay_limit": 1214025,
+    "replay_gas_limit": 5000000,
+    "equals_mined": true,
+    "difference": 0,
+    "new_slots": 2,
+    "intrinsic_gas": 44892,
+    "verifier": 298702,
+    "everything_else": 870431,
+    "refund": 0
+   },
+   "amsterdam": {
+    "hardfork": "Amsterdam",
+    "receipt_gas": 1506265,
+    "intrinsic_base": 15000,
+    "intrinsic_calldata": 23892,
+    "intrinsic_gas": 38892,
+    "verifier": 298702,
+    "verifier_kind": "inlined: stored key load plus Snark.verify step ranges (see railgun_segments)",
+    "verifier_precompile_gas": 218050,
+    "state_gas_new_storage": 195840,
+    "new_slots_charged": 2,
+    "state_gas_new_accounts": 0,
+    "new_accounts_charged": 0,
+    "everything_else": 972831,
+    "refund": 0,
+    "calldata_floor": 164760,
+    "floor_binds": false,
+    "logs": 3,
+    "eth_transfer_logs": 0,
+    "increase_over_mined": 292240,
+    "increase_percent": 24.1
+   },
+   "amsterdam_minus_control": {
+    "same_step_count": true,
+    "same_opcode_counts": true,
+    "receipt_gas": 292240,
+    "intrinsic": -6000,
+    "state_gas": 195840,
+    "refund": 0,
+    "regular_gas_of_non_call_opcodes": {
+     "EXTCODESIZE": 500,
+     "SSTORE": 101500
+    },
+    "residual_on_call_opcodes": 400
+   },
+   "railgun_inlined_verifier": {
+    "definition": "key_load = first to last SLOAD of the stored verifying key; snark = first ecMul call to the pairing call inclusive",
+    "key_load_gas": 70793,
+    "key_load_sloads": 33,
+    "key_load_sload_gas": 67300,
+    "sloads_before_key": 1,
+    "snark_gas": 227909,
+    "inlined_verifier_gas": 298702,
+    "steps_between_key_load_and_snark": 2875,
+    "gas_between_key_load_and_snark": 10028
+   },
+   "railgun_hash_library_calls": {
+    "count": 21,
+    "gas": 609105
+   },
+   "frame_estimates": {
+    "inputs": {
+     "calldata_bytes": 2340,
+     "zero_bytes": 1129,
+     "new_slots": 2,
+     "verifier_gas": 298702,
+     "everything_else": 972831,
+     "leanpcs_check_gas_placeholder": 16013,
+     "leanpcs_statement_charge": 60000,
+     "slot_state_gas": 97920
+    },
+    "cases": [
+     {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 1510226,
+      "standard_ex_state": 1314386,
+      "floor_ex_state": 175328,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2552,
+      "validation_budget_used": 29000,
+      "outside_model_frame_limits": [
+       "application frame needs 1,271,533 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 1295380,
+      "standard_ex_state": 1099540,
+      "floor_ex_state": 246912,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2733,
+      "validation_budget_used": 64000,
+      "outside_model_frame_limits": [
+       "application frame needs 988,844 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 1618242,
+      "standard_ex_state": 1422402,
+      "floor_ex_state": 534944,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 8171,
+      "validation_budget_used": 47000,
+      "outside_model_frame_limits": [
+       "application frame needs 1,271,533 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 1403396,
+      "standard_ex_state": 1207556,
+      "floor_ex_state": 606528,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 8352,
+      "validation_budget_used": 82000,
+      "outside_model_frame_limits": [
+       "application frame needs 988,844 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 1538470,
+      "standard_ex_state": 1342630,
+      "floor_ex_state": 201936,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2499,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 1,271,533 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 1323624,
+      "standard_ex_state": 1127784,
+      "floor_ex_state": 273520,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 2680,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 988,844 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     }
+    ],
+    "state_gas_new_accounts_not_in_model": 0
+   },
+   "mempool_budget": {
+    "groth16_check_gas": 298702,
+    "groth16_precompile_gas": 218050,
+    "groth16_check_fits": false,
+    "groth16_precompiles_alone_fit": false,
+    "leanpcs_check_plus_statement_allowance": 46013,
+    "leanpcs_fits": true,
+    "left_for_the_rest_of_the_validation_prefix": 53987,
+    "left_after_cold_access_to_the_piop_contract": 50987
+   }
+  },
+  {
+   "protocol": "railgun",
+   "kind": "2 in, 3 out",
+   "note": "",
+   "hash": "0x61febde46e0b2131fb6dba46d50014f0b36c6302c064d075f21d4227136c5688",
+   "block": 26627394,
+   "transaction_index": 115,
+   "from": "0x7a2ea6ab500c17fd9e11c5d6f26fd4b2c1afd465",
+   "to": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+   "mined": {
+    "gas_used": 1164287,
+    "gas_limit": 1422124,
+    "type": "0x1",
+    "calldata_bytes": 2372,
+    "calldata_zero_bytes": 1129,
+    "calldata_nonzero_bytes": 1243,
+    "logs": 3,
+    "log_data_bytes": 1920,
+    "log_topics": 3,
+    "frame_with_pairing_check": "0xd662c4b1f22aceb0beacdf3a493de6f478686a0c",
+    "frame_type": "DELEGATECALL",
+    "verifier_frame_gas": null,
+    "precompile_gas": 224200,
+    "ec_mul_calls": 7,
+    "ec_add_calls": 8,
+    "pairs": 4,
+    "public_inputs": 7,
+    "new_slots": 3,
+    "cleared_slots": 0,
+    "sstore_steps_in_control_replay": 15,
+    "trace_source": "https://eth.drpc.org"
+   },
+   "control": {
+    "hardfork": "Osaka",
+    "gas_original_limit": 1164287,
+    "gas_replay_limit": 1164287,
+    "replay_gas_limit": 5000000,
+    "equals_mined": true,
+    "difference": 0,
+    "new_slots": 3,
+    "intrinsic_gas": 45404,
+    "verifier": 310620,
+    "everything_else": 808263,
+    "refund": 0
+   },
+   "amsterdam": {
+    "hardfork": "Amsterdam",
+    "receipt_gas": 1508847,
+    "intrinsic_base": 15000,
+    "intrinsic_calldata": 24404,
+    "intrinsic_gas": 39404,
+    "verifier": 310620,
+    "verifier_kind": "inlined: stored key load plus Snark.verify step ranges (see railgun_segments)",
+    "verifier_precompile_gas": 224200,
+    "state_gas_new_storage": 293760,
+    "new_slots_charged": 3,
+    "state_gas_new_accounts": 0,
+    "new_accounts_charged": 0,
+    "everything_else": 865063,
+    "refund": 0,
+    "calldata_floor": 166808,
+    "floor_binds": false,
+    "logs": 3,
+    "eth_transfer_logs": 0,
+    "increase_over_mined": 344560,
+    "increase_percent": 29.6
+   },
+   "amsterdam_minus_control": {
+    "same_step_count": true,
+    "same_opcode_counts": true,
+    "receipt_gas": 344560,
+    "intrinsic": -6000,
+    "state_gas": 293760,
+    "refund": 0,
+    "regular_gas_of_non_call_opcodes": {
+     "EXTCODESIZE": 500,
+     "SSTORE": 55900
+    },
+    "residual_on_call_opcodes": 400
+   },
+   "railgun_inlined_verifier": {
+    "definition": "key_load = first to last SLOAD of the stored verifying key; snark = first ecMul call to the pairing call inclusive",
+    "key_load_gas": 75202,
+    "key_load_sloads": 35,
+    "key_load_sload_gas": 71500,
+    "sloads_before_key": 1,
+    "snark_gas": 235418,
+    "inlined_verifier_gas": 310620,
+    "steps_between_key_load_and_snark": 3027,
+    "gas_between_key_load_and_snark": 10547
+   },
+   "railgun_hash_library_calls": {
+    "count": 19,
+    "gas": 551095
+   },
+   "frame_estimates": {
+    "inputs": {
+     "calldata_bytes": 2372,
+     "zero_bytes": 1129,
+     "new_slots": 3,
+     "verifier_gas": 310620,
+     "everything_else": 865063,
+     "leanpcs_check_gas_placeholder": 16013,
+     "leanpcs_statement_charge": 60000,
+     "slot_state_gas": 97920
+    },
+    "cases": [
+     {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 1512808,
+      "standard_ex_state": 1219048,
+      "floor_ex_state": 177376,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 2584,
+      "validation_budget_used": 29000,
+      "outside_model_frame_limits": [
+       "application frame needs 1,175,683 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 1286044,
+      "standard_ex_state": 992284,
+      "floor_ex_state": 248960,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 2765,
+      "validation_budget_used": 64000,
+      "outside_model_frame_limits": [
+       "application frame needs 881,076 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 1620824,
+      "standard_ex_state": 1327064,
+      "floor_ex_state": 536992,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 8203,
+      "validation_budget_used": 47000,
+      "outside_model_frame_limits": [
+       "application frame needs 1,175,683 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 1394060,
+      "standard_ex_state": 1100300,
+      "floor_ex_state": 608576,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 8384,
+      "validation_budget_used": 82000,
+      "outside_model_frame_limits": [
+       "application frame needs 881,076 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 1541052,
+      "standard_ex_state": 1247292,
+      "floor_ex_state": 203984,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 2531,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 1,175,683 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 1314288,
+      "standard_ex_state": 1020528,
+      "floor_ex_state": 275568,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 2712,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 881,076 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     }
+    ],
+    "state_gas_new_accounts_not_in_model": 0
+   },
+   "mempool_budget": {
+    "groth16_check_gas": 310620,
+    "groth16_precompile_gas": 224200,
+    "groth16_check_fits": false,
+    "groth16_precompiles_alone_fit": false,
+    "leanpcs_check_plus_statement_allowance": 46013,
+    "leanpcs_fits": true,
+    "left_for_the_rest_of_the_validation_prefix": 53987,
+    "left_after_cold_access_to_the_piop_contract": 50987
+   }
+  },
+  {
+   "protocol": "privacy_pools",
+   "kind": "relay, ETH pool",
+   "note": "the root index moves from 0 to 1, which fills one more empty slot",
+   "hash": "0xb632baa09bb1e0804e2c6a79ae1a6598dfc88115e6afa42b896aca4e70b9fc4a",
+   "block": 26629503,
+   "transaction_index": 214,
+   "from": "0xec15c20015e72748f03065ed80c41cb882e3fb66",
+   "to": "0x6818809eefce719e480a7526d76bd3e561526b46",
+   "mined": {
+    "gas_used": 596566,
+    "gas_limit": 733459,
+    "type": "0x2",
+    "calldata_bytes": 772,
+    "calldata_zero_bytes": 248,
+    "calldata_nonzero_bytes": 524,
+    "logs": 3,
+    "log_data_bytes": 256,
+    "log_topics": 7,
+    "frame_with_pairing_check": "0x022891f938ae7fdc8ab9ead0fbf50aba8c897d6d",
+    "frame_type": "CALL",
+    "verifier_frame_gas": 235451,
+    "precompile_gas": 230200,
+    "ec_mul_calls": 8,
+    "ec_add_calls": 8,
+    "pairs": 4,
+    "public_inputs": 8,
+    "new_slots": 3,
+    "cleared_slots": 0,
+    "sstore_steps_in_control_replay": 17,
+    "trace_source": "https://eth.drpc.org"
+   },
+   "control": {
+    "hardfork": "Osaka",
+    "gas_original_limit": 596566,
+    "gas_replay_limit": 596566,
+    "replay_gas_limit": 5000000,
+    "equals_mined": true,
+    "difference": 0,
+    "new_slots": 3,
+    "intrinsic_gas": 30376,
+    "verifier": 235451,
+    "everything_else": 330739,
+    "refund": 2800
+   },
+   "amsterdam": {
+    "hardfork": "Amsterdam",
+    "receipt_gas": 941826,
+    "intrinsic_base": 15000,
+    "intrinsic_calldata": 9376,
+    "intrinsic_gas": 24376,
+    "verifier": 235451,
+    "verifier_kind": "gasUsed of the verifier contract's call frame",
+    "verifier_precompile_gas": 230200,
+    "state_gas_new_storage": 293760,
+    "new_slots_charged": 3,
+    "state_gas_new_accounts": 0,
+    "new_accounts_charged": 0,
+    "everything_else": 388239,
+    "refund": 10000,
+    "calldata_floor": 64408,
+    "floor_binds": false,
+    "logs": 6,
+    "eth_transfer_logs": 3,
+    "increase_over_mined": 345260,
+    "increase_percent": 57.9
+   },
+   "amsterdam_minus_control": {
+    "same_step_count": true,
+    "same_opcode_counts": true,
+    "receipt_gas": 345260,
+    "intrinsic": -6000,
+    "state_gas": 293760,
+    "refund": -7200,
+    "regular_gas_of_non_call_opcodes": {
+     "EXTCODESIZE": 100,
+     "SSTORE": 55700
+    },
+    "residual_on_call_opcodes": 8900
+   },
+   "frame_estimates": {
+    "inputs": {
+     "calldata_bytes": 772,
+     "zero_bytes": 248,
+     "new_slots": 3,
+     "verifier_gas": 235451,
+     "everything_else": 388239,
+     "leanpcs_check_gas_placeholder": 16013,
+     "leanpcs_statement_charge": 60000,
+     "slot_state_gas": 97920
+    },
+    "cases": [
+     {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 945787,
+      "standard_ex_state": 652027,
+      "floor_ex_state": 74976,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 984,
+      "validation_budget_used": 29000,
+      "outside_model_frame_limits": [
+       "application frame needs 623,690 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 794192,
+      "standard_ex_state": 500432,
+      "floor_ex_state": 146560,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 1165,
+      "validation_budget_used": 64000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 1053803,
+      "standard_ex_state": 760043,
+      "floor_ex_state": 434592,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 6603,
+      "validation_budget_used": 47000,
+      "outside_model_frame_limits": [
+       "application frame needs 623,690 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 902208,
+      "standard_ex_state": 608448,
+      "floor_ex_state": 506176,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 6784,
+      "validation_budget_used": 82000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 974031,
+      "standard_ex_state": 680271,
+      "floor_ex_state": 101584,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 931,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 623,690 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 822436,
+      "standard_ex_state": 528676,
+      "floor_ex_state": 173168,
+      "state": 293760,
+      "floor_binds": false,
+      "content_bytes": 1112,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     }
+    ],
+    "state_gas_new_accounts_not_in_model": 0
+   },
+   "mempool_budget": {
+    "groth16_check_gas": 235451,
+    "groth16_precompile_gas": 230200,
+    "groth16_check_fits": false,
+    "groth16_precompiles_alone_fit": false,
+    "leanpcs_check_plus_statement_allowance": 46013,
+    "leanpcs_fits": true,
+    "left_for_the_rest_of_the_validation_prefix": 53987,
+    "left_after_cold_access_to_the_piop_contract": 50987
+   }
+  },
+  {
+   "protocol": "privacy_pools",
+   "kind": "relay, ETH pool",
+   "note": "",
+   "hash": "0x1507532e4002894df88c18ff78880ca77c8465774ee81d51a52846eea5641aaf",
+   "block": 26627296,
+   "transaction_index": 161,
+   "from": "0xec15c20015e72748f03065ed80c41cb882e3fb66",
+   "to": "0x6818809eefce719e480a7526d76bd3e561526b46",
+   "mined": {
+    "gas_used": 646008,
+    "gas_limit": 793731,
+    "type": "0x2",
+    "calldata_bytes": 772,
+    "calldata_zero_bytes": 249,
+    "calldata_nonzero_bytes": 523,
+    "logs": 3,
+    "log_data_bytes": 256,
+    "log_topics": 7,
+    "frame_with_pairing_check": "0x022891f938ae7fdc8ab9ead0fbf50aba8c897d6d",
+    "frame_type": "CALL",
+    "verifier_frame_gas": 235451,
+    "precompile_gas": 230200,
+    "ec_mul_calls": 8,
+    "ec_add_calls": 8,
+    "pairs": 4,
+    "public_inputs": 8,
+    "new_slots": 2,
+    "cleared_slots": 0,
+    "sstore_steps_in_control_replay": 13,
+    "trace_source": "https://eth.drpc.org"
+   },
+   "control": {
+    "hardfork": "Osaka",
+    "gas_original_limit": 646008,
+    "gas_replay_limit": 646008,
+    "replay_gas_limit": 5000000,
+    "equals_mined": true,
+    "difference": 0,
+    "new_slots": 2,
+    "intrinsic_gas": 30364,
+    "verifier": 235451,
+    "everything_else": 380193,
+    "refund": 2800
+   },
+   "amsterdam": {
+    "hardfork": "Amsterdam",
+    "receipt_gas": 882448,
+    "intrinsic_base": 15000,
+    "intrinsic_calldata": 9364,
+    "intrinsic_gas": 24364,
+    "verifier": 235451,
+    "verifier_kind": "gasUsed of the verifier contract's call frame",
+    "verifier_precompile_gas": 230200,
+    "state_gas_new_storage": 195840,
+    "new_slots_charged": 2,
+    "state_gas_new_accounts": 0,
+    "new_accounts_charged": 0,
+    "everything_else": 426793,
+    "refund": 10000,
+    "calldata_floor": 64408,
+    "floor_binds": false,
+    "logs": 6,
+    "eth_transfer_logs": 3,
+    "increase_over_mined": 236440,
+    "increase_percent": 36.6
+   },
+   "amsterdam_minus_control": {
+    "same_step_count": true,
+    "same_opcode_counts": true,
+    "receipt_gas": 236440,
+    "intrinsic": -6000,
+    "state_gas": 195840,
+    "refund": -7200,
+    "regular_gas_of_non_call_opcodes": {
+     "EXTCODESIZE": 100,
+     "SSTORE": 44400
+    },
+    "residual_on_call_opcodes": 9300
+   },
+   "frame_estimates": {
+    "inputs": {
+     "calldata_bytes": 772,
+     "zero_bytes": 249,
+     "new_slots": 2,
+     "verifier_gas": 235451,
+     "everything_else": 426793,
+     "leanpcs_check_gas_placeholder": 16013,
+     "leanpcs_statement_charge": 60000,
+     "slot_state_gas": 97920
+    },
+    "cases": [
+     {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 886409,
+      "standard_ex_state": 690569,
+      "floor_ex_state": 74976,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 984,
+      "validation_budget_used": 29000,
+      "outside_model_frame_limits": [
+       "application frame needs 662,244 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 734814,
+      "standard_ex_state": 538974,
+      "floor_ex_state": 146560,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 1165,
+      "validation_budget_used": 64000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 994425,
+      "standard_ex_state": 798585,
+      "floor_ex_state": 434592,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 6603,
+      "validation_budget_used": 47000,
+      "outside_model_frame_limits": [
+       "application frame needs 662,244 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 842830,
+      "standard_ex_state": 646990,
+      "floor_ex_state": 506176,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 6784,
+      "validation_budget_used": 82000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 914653,
+      "standard_ex_state": 718813,
+      "floor_ex_state": 101584,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 931,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 662,244 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 763058,
+      "standard_ex_state": 567218,
+      "floor_ex_state": 173168,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 1112,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     }
+    ],
+    "state_gas_new_accounts_not_in_model": 0
+   },
+   "mempool_budget": {
+    "groth16_check_gas": 235451,
+    "groth16_precompile_gas": 230200,
+    "groth16_check_fits": false,
+    "groth16_precompiles_alone_fit": false,
+    "leanpcs_check_plus_statement_allowance": 46013,
+    "leanpcs_fits": true,
+    "left_for_the_rest_of_the_validation_prefix": 53987,
+    "left_after_cold_access_to_the_piop_contract": 50987
+   }
+  },
+  {
+   "protocol": "privacy_pools",
+   "kind": "relay, ETH pool",
+   "note": "",
+   "hash": "0xdb4f61683646e5b7dfd0ad8db01b644ce8c1d554803931ccded2023e2ad1b301",
+   "block": 26625983,
+   "transaction_index": 22,
+   "from": "0x6c5816afbe2c0cda91742651e3bb63f80d25a59c",
+   "to": "0x6818809eefce719e480a7526d76bd3e561526b46",
+   "mined": {
+    "gas_used": 636219,
+    "gas_limit": 781797,
+    "type": "0x2",
+    "calldata_bytes": 772,
+    "calldata_zero_bytes": 248,
+    "calldata_nonzero_bytes": 524,
+    "logs": 4,
+    "log_data_bytes": 288,
+    "log_topics": 9,
+    "frame_with_pairing_check": "0x022891f938ae7fdc8ab9ead0fbf50aba8c897d6d",
+    "frame_type": "CALL",
+    "verifier_frame_gas": 235451,
+    "precompile_gas": 230200,
+    "ec_mul_calls": 8,
+    "ec_add_calls": 8,
+    "pairs": 4,
+    "public_inputs": 8,
+    "new_slots": 2,
+    "cleared_slots": 0,
+    "sstore_steps_in_control_replay": 14,
+    "trace_source": "https://eth.drpc.org"
+   },
+   "control": {
+    "hardfork": "Osaka",
+    "gas_original_limit": 636219,
+    "gas_replay_limit": 636219,
+    "replay_gas_limit": 5000000,
+    "equals_mined": true,
+    "difference": 0,
+    "new_slots": 2,
+    "intrinsic_gas": 30376,
+    "verifier": 235451,
+    "everything_else": 370392,
+    "refund": 2800
+   },
+   "amsterdam": {
+    "hardfork": "Amsterdam",
+    "receipt_gas": 880159,
+    "intrinsic_base": 15000,
+    "intrinsic_calldata": 9376,
+    "intrinsic_gas": 24376,
+    "verifier": 235451,
+    "verifier_kind": "gasUsed of the verifier contract's call frame",
+    "verifier_precompile_gas": 230200,
+    "state_gas_new_storage": 195840,
+    "new_slots_charged": 2,
+    "state_gas_new_accounts": 0,
+    "new_accounts_charged": 0,
+    "everything_else": 424492,
+    "refund": 10000,
+    "calldata_floor": 64408,
+    "floor_binds": false,
+    "logs": 7,
+    "eth_transfer_logs": 3,
+    "increase_over_mined": 243940,
+    "increase_percent": 38.3
+   },
+   "amsterdam_minus_control": {
+    "same_step_count": true,
+    "same_opcode_counts": true,
+    "receipt_gas": 243940,
+    "intrinsic": -6000,
+    "state_gas": 195840,
+    "refund": -7200,
+    "regular_gas_of_non_call_opcodes": {
+     "EXTCODESIZE": 100,
+     "SSTORE": 51500
+    },
+    "residual_on_call_opcodes": 9700
+   },
+   "frame_estimates": {
+    "inputs": {
+     "calldata_bytes": 772,
+     "zero_bytes": 248,
+     "new_slots": 2,
+     "verifier_gas": 235451,
+     "everything_else": 424492,
+     "leanpcs_check_gas_placeholder": 16013,
+     "leanpcs_statement_charge": 60000,
+     "slot_state_gas": 97920
+    },
+    "cases": [
+     {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 884120,
+      "standard_ex_state": 688280,
+      "floor_ex_state": 74976,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 984,
+      "validation_budget_used": 29000,
+      "outside_model_frame_limits": [
+       "application frame needs 659,943 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 732525,
+      "standard_ex_state": 536685,
+      "floor_ex_state": 146560,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 1165,
+      "validation_budget_used": 64000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 992136,
+      "standard_ex_state": 796296,
+      "floor_ex_state": 434592,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 6603,
+      "validation_budget_used": 47000,
+      "outside_model_frame_limits": [
+       "application frame needs 659,943 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 840541,
+      "standard_ex_state": 644701,
+      "floor_ex_state": 506176,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 6784,
+      "validation_budget_used": 82000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 912364,
+      "standard_ex_state": 716524,
+      "floor_ex_state": 101584,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 931,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 659,943 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 760769,
+      "standard_ex_state": 564929,
+      "floor_ex_state": 173168,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 1112,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     }
+    ],
+    "state_gas_new_accounts_not_in_model": 0
+   },
+   "mempool_budget": {
+    "groth16_check_gas": 235451,
+    "groth16_precompile_gas": 230200,
+    "groth16_check_fits": false,
+    "groth16_precompiles_alone_fit": false,
+    "leanpcs_check_plus_statement_allowance": 46013,
+    "leanpcs_fits": true,
+    "left_for_the_rest_of_the_validation_prefix": 53987,
+    "left_after_cold_access_to_the_piop_contract": 50987
+   }
+  },
+  {
+   "protocol": "privacy_pools",
+   "kind": "relay, ETH pool",
+   "note": "",
+   "hash": "0x3e365f13e415161a848d4a2c7269acad09b24d33adecd86ecfd193467b49ef16",
+   "block": 26625764,
+   "transaction_index": 12,
+   "from": "0x6c5816afbe2c0cda91742651e3bb63f80d25a59c",
+   "to": "0x6818809eefce719e480a7526d76bd3e561526b46",
+   "mined": {
+    "gas_used": 652158,
+    "gas_limit": 801228,
+    "type": "0x2",
+    "calldata_bytes": 772,
+    "calldata_zero_bytes": 251,
+    "calldata_nonzero_bytes": 521,
+    "logs": 4,
+    "log_data_bytes": 288,
+    "log_topics": 9,
+    "frame_with_pairing_check": "0x022891f938ae7fdc8ab9ead0fbf50aba8c897d6d",
+    "frame_type": "CALL",
+    "verifier_frame_gas": 235451,
+    "precompile_gas": 230200,
+    "ec_mul_calls": 8,
+    "ec_add_calls": 8,
+    "pairs": 4,
+    "public_inputs": 8,
+    "new_slots": 2,
+    "cleared_slots": 0,
+    "sstore_steps_in_control_replay": 13,
+    "trace_source": "https://eth.drpc.org"
+   },
+   "control": {
+    "hardfork": "Osaka",
+    "gas_original_limit": 652158,
+    "gas_replay_limit": 652158,
+    "replay_gas_limit": 5000000,
+    "equals_mined": true,
+    "difference": 0,
+    "new_slots": 2,
+    "intrinsic_gas": 30340,
+    "verifier": 235451,
+    "everything_else": 386367,
+    "refund": 2800
+   },
+   "amsterdam": {
+    "hardfork": "Amsterdam",
+    "receipt_gas": 888998,
+    "intrinsic_base": 15000,
+    "intrinsic_calldata": 9340,
+    "intrinsic_gas": 24340,
+    "verifier": 235451,
+    "verifier_kind": "gasUsed of the verifier contract's call frame",
+    "verifier_precompile_gas": 230200,
+    "state_gas_new_storage": 195840,
+    "new_slots_charged": 2,
+    "state_gas_new_accounts": 0,
+    "new_accounts_charged": 0,
+    "everything_else": 433367,
+    "refund": 10000,
+    "calldata_floor": 64408,
+    "floor_binds": false,
+    "logs": 7,
+    "eth_transfer_logs": 3,
+    "increase_over_mined": 236840,
+    "increase_percent": 36.3
+   },
+   "amsterdam_minus_control": {
+    "same_step_count": true,
+    "same_opcode_counts": true,
+    "receipt_gas": 236840,
+    "intrinsic": -6000,
+    "state_gas": 195840,
+    "refund": -7200,
+    "regular_gas_of_non_call_opcodes": {
+     "EXTCODESIZE": 100,
+     "SSTORE": 44400
+    },
+    "residual_on_call_opcodes": 9700
+   },
+   "frame_estimates": {
+    "inputs": {
+     "calldata_bytes": 772,
+     "zero_bytes": 251,
+     "new_slots": 2,
+     "verifier_gas": 235451,
+     "everything_else": 433367,
+     "leanpcs_check_gas_placeholder": 16013,
+     "leanpcs_statement_charge": 60000,
+     "slot_state_gas": 97920
+    },
+    "cases": [
+     {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 892959,
+      "standard_ex_state": 697119,
+      "floor_ex_state": 74976,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 984,
+      "validation_budget_used": 29000,
+      "outside_model_frame_limits": [
+       "application frame needs 668,818 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 741364,
+      "standard_ex_state": 545524,
+      "floor_ex_state": 146560,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 1165,
+      "validation_budget_used": 64000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 1000975,
+      "standard_ex_state": 805135,
+      "floor_ex_state": 434592,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 6603,
+      "validation_budget_used": 47000,
+      "outside_model_frame_limits": [
+       "application frame needs 668,818 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 849380,
+      "standard_ex_state": 653540,
+      "floor_ex_state": 506176,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 6784,
+      "validation_budget_used": 82000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 921203,
+      "standard_ex_state": 725363,
+      "floor_ex_state": 101584,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 931,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 668,818 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 769608,
+      "standard_ex_state": 573768,
+      "floor_ex_state": 173168,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 1112,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     }
+    ],
+    "state_gas_new_accounts_not_in_model": 0
+   },
+   "mempool_budget": {
+    "groth16_check_gas": 235451,
+    "groth16_precompile_gas": 230200,
+    "groth16_check_fits": false,
+    "groth16_precompiles_alone_fit": false,
+    "leanpcs_check_plus_statement_allowance": 46013,
+    "leanpcs_fits": true,
+    "left_for_the_rest_of_the_validation_prefix": 53987,
+    "left_after_cold_access_to_the_piop_contract": 50987
+   }
+  },
+  {
+   "protocol": "privacy_pools",
+   "kind": "relay, ETH pool, new recipient",
+   "note": "recipient account did not exist",
+   "hash": "0xd1937a43dbf9c6884a5871f0e14ac28b336768f15719e1cf2a76f008e95b1144",
+   "block": 26624917,
+   "transaction_index": 199,
+   "from": "0xec15c20015e72748f03065ed80c41cb882e3fb66",
+   "to": "0x6818809eefce719e480a7526d76bd3e561526b46",
+   "mined": {
+    "gas_used": 652378,
+    "gas_limit": 801496,
+    "type": "0x2",
+    "calldata_bytes": 772,
+    "calldata_zero_bytes": 249,
+    "calldata_nonzero_bytes": 523,
+    "logs": 3,
+    "log_data_bytes": 256,
+    "log_topics": 7,
+    "frame_with_pairing_check": "0x022891f938ae7fdc8ab9ead0fbf50aba8c897d6d",
+    "frame_type": "CALL",
+    "verifier_frame_gas": 235451,
+    "precompile_gas": 230200,
+    "ec_mul_calls": 8,
+    "ec_add_calls": 8,
+    "pairs": 4,
+    "public_inputs": 8,
+    "new_slots": 2,
+    "cleared_slots": 0,
+    "sstore_steps_in_control_replay": 14,
+    "trace_source": "https://eth.drpc.org"
+   },
+   "control": {
+    "hardfork": "Osaka",
+    "gas_original_limit": 652378,
+    "gas_replay_limit": 652378,
+    "replay_gas_limit": 5000000,
+    "equals_mined": true,
+    "difference": 0,
+    "new_slots": 2,
+    "intrinsic_gas": 30364,
+    "verifier": 235451,
+    "everything_else": 386563,
+    "refund": 2800
+   },
+   "amsterdam": {
+    "hardfork": "Amsterdam",
+    "receipt_gas": 1054118,
+    "intrinsic_base": 15000,
+    "intrinsic_calldata": 9364,
+    "intrinsic_gas": 24364,
+    "verifier": 235451,
+    "verifier_kind": "gasUsed of the verifier contract's call frame",
+    "verifier_precompile_gas": 230200,
+    "state_gas_new_storage": 195840,
+    "new_slots_charged": 2,
+    "state_gas_new_accounts": 183600,
+    "new_accounts_charged": 1,
+    "everything_else": 414863,
+    "refund": 10000,
+    "calldata_floor": 64408,
+    "floor_binds": false,
+    "logs": 6,
+    "eth_transfer_logs": 3,
+    "increase_over_mined": 401740,
+    "increase_percent": 61.6
+   },
+   "amsterdam_minus_control": {
+    "same_step_count": true,
+    "same_opcode_counts": true,
+    "receipt_gas": 401740,
+    "intrinsic": -6000,
+    "state_gas": 379440,
+    "refund": -7200,
+    "regular_gas_of_non_call_opcodes": {
+     "EXTCODESIZE": 100,
+     "SSTORE": 51500
+    },
+    "residual_on_call_opcodes": -16100
+   },
+   "frame_estimates": {
+    "inputs": {
+     "calldata_bytes": 772,
+     "zero_bytes": 249,
+     "new_slots": 2,
+     "verifier_gas": 235451,
+     "everything_else": 414863,
+     "leanpcs_check_gas_placeholder": 16013,
+     "leanpcs_statement_charge": 60000,
+     "slot_state_gas": 97920
+    },
+    "cases": [
+     {
+      "signature": "secp256k1, inline",
+      "proof": "Groth16",
+      "total": 874479,
+      "standard_ex_state": 678639,
+      "floor_ex_state": 74976,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 984,
+      "validation_budget_used": 29000,
+      "outside_model_frame_limits": [
+       "application frame needs 650,314 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "secp256k1, inline",
+      "proof": "leanPCS",
+      "total": 722884,
+      "standard_ex_state": 527044,
+      "floor_ex_state": 146560,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 1165,
+      "validation_budget_used": 64000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "Groth16",
+      "total": 982495,
+      "standard_ex_state": 786655,
+      "floor_ex_state": 434592,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 6603,
+      "validation_budget_used": 47000,
+      "outside_model_frame_limits": [
+       "application frame needs 650,314 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": true
+     },
+     {
+      "signature": "leanSPHINCS, inline",
+      "proof": "leanPCS",
+      "total": 830900,
+      "standard_ex_state": 635060,
+      "floor_ex_state": 506176,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 6784,
+      "validation_budget_used": 82000,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "Groth16",
+      "total": 902723,
+      "standard_ex_state": 706883,
+      "floor_ex_state": 101584,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 931,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [
+       "application frame needs 650,314 execution gas, above the 500,000 limit fixed in gas_case"
+      ],
+      "computed_with_assertions_off": false
+     },
+     {
+      "signature": "leanSPHINCS, aggregated",
+      "proof": "leanPCS",
+      "total": 751128,
+      "standard_ex_state": 555288,
+      "floor_ex_state": 173168,
+      "state": 195840,
+      "floor_binds": false,
+      "content_bytes": 1112,
+      "validation_budget_used": null,
+      "outside_model_frame_limits": [],
+      "computed_with_assertions_off": false
+     }
+    ],
+    "state_gas_new_accounts_not_in_model": 183600
+   },
+   "mempool_budget": {
+    "groth16_check_gas": 235451,
+    "groth16_precompile_gas": 230200,
+    "groth16_check_fits": false,
+    "groth16_precompiles_alone_fit": false,
+    "leanpcs_check_plus_statement_allowance": 46013,
+    "leanpcs_fits": true,
+    "left_for_the_rest_of_the_validation_prefix": 53987,
+    "left_after_cold_access_to_the_piop_contract": 50987
+   }
+  }
+ ],
+ "medians_by_kind": [
+  {
+   "protocol": "tornado",
+   "kind": "relayer, via router",
+   "transactions": 3,
+   "mined_gas": 406812,
+   "amsterdam_receipt_gas": 521408,
+   "intrinsic_gas": 21896,
+   "verifier": 240666,
+   "state_gas_new_storage": 97920,
+   "state_gas_new_accounts": 0,
+   "everything_else": 160938,
+   "frame_estimates": {
+    "secp256k1, inline + Groth16": 525369,
+    "secp256k1, inline + leanPCS": 368559,
+    "leanSPHINCS, inline + Groth16": 633385,
+    "leanSPHINCS, inline + leanPCS": 589760,
+    "leanSPHINCS, aggregated + Groth16": 553613,
+    "leanSPHINCS, aggregated + leanPCS": 396803
+   }
+  },
+  {
+   "protocol": "tornado",
+   "kind": "relayer, via router, new recipient",
+   "transactions": 1,
+   "mined_gas": 437866,
+   "amsterdam_receipt_gas": 696686,
+   "intrinsic_gas": 21896,
+   "verifier": 240666,
+   "state_gas_new_storage": 97920,
+   "state_gas_new_accounts": 183600,
+   "everything_else": 152604,
+   "frame_estimates": {
+    "secp256k1, inline + Groth16": 517047,
+    "secp256k1, inline + leanPCS": 360237,
+    "leanSPHINCS, inline + Groth16": 625063,
+    "leanSPHINCS, inline + leanPCS": 589760,
+    "leanSPHINCS, aggregated + Groth16": 545291,
+    "leanSPHINCS, aggregated + leanPCS": 388481
+   }
+  },
+  {
+   "protocol": "tornado",
+   "kind": "direct, via router",
+   "transactions": 2,
+   "mined_gas": 349043.0,
+   "amsterdam_receipt_gas": 443363.0,
+   "intrinsic_gas": 21548.0,
+   "verifier": 240666.0,
+   "state_gas_new_storage": 97920.0,
+   "state_gas_new_accounts": 0.0,
+   "everything_else": 83229.0,
+   "frame_estimates": {
+    "secp256k1, inline + Groth16": 447324.0,
+    "secp256k1, inline + leanPCS": 290514.0,
+    "leanSPHINCS, inline + Groth16": 555340.0,
+    "leanSPHINCS, inline + leanPCS": 589760.0,
+    "leanSPHINCS, aggregated + Groth16": 475568.0,
+    "leanSPHINCS, aggregated + leanPCS": 318758.0
+   }
+  },
+  {
+   "protocol": "tornado",
+   "kind": "direct, to the pool",
+   "transactions": 2,
+   "mined_gas": 318621.5,
+   "amsterdam_receipt_gas": 410641.5,
+   "intrinsic_gas": 21210.0,
+   "verifier": 240666.0,
+   "state_gas_new_storage": 97920.0,
+   "state_gas_new_accounts": 0.0,
+   "everything_else": 50845.5,
+   "frame_estimates": {
+    "secp256k1, inline + Groth16": 414602.5,
+    "secp256k1, inline + leanPCS": 257792.5,
+    "leanSPHINCS, inline + Groth16": 522618.5,
+    "leanSPHINCS, inline + leanPCS": 587712.0,
+    "leanSPHINCS, aggregated + Groth16": 442846.5,
+    "leanSPHINCS, aggregated + leanPCS": 286036.5
+   }
+  },
+  {
+   "protocol": "railgun",
+   "kind": "1 in, 2 out",
+   "transactions": 3,
+   "mined_gas": 1057814,
+   "amsterdam_receipt_gas": 1335454,
+   "intrinsic_gas": 33608,
+   "verifier": 286772,
+   "state_gas_new_storage": 195840,
+   "state_gas_new_accounts": 0,
+   "everything_else": 819234,
+   "frame_estimates": {
+    "secp256k1, inline + Groth16": 1339415,
+    "secp256k1, inline + leanPCS": 1136499,
+    "leanSPHINCS, inline + Groth16": 1447431,
+    "leanSPHINCS, inline + leanPCS": 1244515,
+    "leanSPHINCS, aggregated + Groth16": 1367659,
+    "leanSPHINCS, aggregated + leanPCS": 1164743
+   }
+  },
+  {
+   "protocol": "railgun",
+   "kind": "2 in, 2 out",
+   "transactions": 3,
+   "mined_gas": 1056498,
+   "amsterdam_receipt_gas": 1407858,
+   "intrinsic_gas": 35356,
+   "verifier": 298690,
+   "state_gas_new_storage": 293760,
+   "state_gas_new_accounts": 0,
+   "everything_else": 780052,
+   "frame_estimates": {
+    "secp256k1, inline + Groth16": 1411819,
+    "secp256k1, inline + leanPCS": 1196985,
+    "leanSPHINCS, inline + Groth16": 1519835,
+    "leanSPHINCS, inline + leanPCS": 1305001,
+    "leanSPHINCS, aggregated + Groth16": 1440063,
+    "leanSPHINCS, aggregated + leanPCS": 1225229
+   }
+  },
+  {
+   "protocol": "railgun",
+   "kind": "1 in, 3 out",
+   "transactions": 3,
+   "mined_gas": 1083037,
+   "amsterdam_receipt_gas": 1360677,
+   "intrinsic_gas": 38892,
+   "verifier": 298702,
+   "state_gas_new_storage": 195840,
+   "state_gas_new_accounts": 0,
+   "everything_else": 827183,
+   "frame_estimates": {
+    "secp256k1, inline + Groth16": 1364638,
+    "secp256k1, inline + leanPCS": 1149792,
+    "leanSPHINCS, inline + Groth16": 1472654,
+    "leanSPHINCS, inline + leanPCS": 1257808,
+    "leanSPHINCS, aggregated + Groth16": 1392882,
+    "leanSPHINCS, aggregated + leanPCS": 1178036
+   }
+  },
+  {
+   "protocol": "railgun",
+   "kind": "2 in, 3 out",
+   "transactions": 1,
+   "mined_gas": 1164287,
+   "amsterdam_receipt_gas": 1508847,
+   "intrinsic_gas": 39404,
+   "verifier": 310620,
+   "state_gas_new_storage": 293760,
+   "state_gas_new_accounts": 0,
+   "everything_else": 865063,
+   "frame_estimates": {
+    "secp256k1, inline + Groth16": 1512808,
+    "secp256k1, inline + leanPCS": 1286044,
+    "leanSPHINCS, inline + Groth16": 1620824,
+    "leanSPHINCS, inline + leanPCS": 1394060,
+    "leanSPHINCS, aggregated + Groth16": 1541052,
+    "leanSPHINCS, aggregated + leanPCS": 1314288
+   }
+  },
+  {
+   "protocol": "privacy_pools",
+   "kind": "relay, ETH pool",
+   "transactions": 4,
+   "mined_gas": 641113.5,
+   "amsterdam_receipt_gas": 885723.0,
+   "intrinsic_gas": 24370.0,
+   "verifier": 235451.0,
+   "state_gas_new_storage": 195840.0,
+   "state_gas_new_accounts": 0.0,
+   "everything_else": 425642.5,
+   "frame_estimates": {
+    "secp256k1, inline + Groth16": 889684.0,
+    "secp256k1, inline + leanPCS": 738089.0,
+    "leanSPHINCS, inline + Groth16": 997700.0,
+    "leanSPHINCS, inline + leanPCS": 846105.0,
+    "leanSPHINCS, aggregated + Groth16": 917928.0,
+    "leanSPHINCS, aggregated + leanPCS": 766333.0
+   }
+  },
+  {
+   "protocol": "privacy_pools",
+   "kind": "relay, ETH pool, new recipient",
+   "transactions": 1,
+   "mined_gas": 652378,
+   "amsterdam_receipt_gas": 1054118,
+   "intrinsic_gas": 24364,
+   "verifier": 235451,
+   "state_gas_new_storage": 195840,
+   "state_gas_new_accounts": 183600,
+   "everything_else": 414863,
+   "frame_estimates": {
+    "secp256k1, inline + Groth16": 874479,
+    "secp256k1, inline + leanPCS": 722884,
+    "leanSPHINCS, inline + Groth16": 982495,
+    "leanSPHINCS, inline + leanPCS": 830900,
+    "leanSPHINCS, aggregated + Groth16": 902723,
+    "leanSPHINCS, aggregated + leanPCS": 751128
+   }
+  }
+ ]
+}

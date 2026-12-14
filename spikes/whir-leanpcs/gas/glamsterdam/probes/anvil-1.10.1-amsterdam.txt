@@ -1,0 +1,68 @@
+anvil Version: 1.10.1 | Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378 | Build Timestamp: 2026-11-26T19:03:37.081103000Z (1795719817) | Build Profile: build
+anvil/v1.10.1  --hardfork amsterdam  reports hardFork=Amsterdam
+probe                                           observed       pre      glam glam state block obs block pred  matches
+value transfer to existing EOA                     21000     21000     21000          0     21000      21000  both
+zero-value call to existing EOA                    15000     21000     15000          0     15000      15000  amsterdam
+value transfer to self                             12000     21000     12000          0     12000      12000  amsterdam
+value transfer creating a new account             204600     21000    204600     183600    204600     183600  amsterdam
+zero-value call to non-existent account            15000     21000     15000          0     15000      15000  amsterdam
+1000 nonzero calldata bytes to EOA                 79000     61000     79000          0     79000      79000  amsterdam
+1000 zero calldata bytes to EOA                    79000     31000     79000          0     79000      79000  amsterdam
+deploy store probe (8 bytes of code)              220102     54856    220102     195840    220102     195840  amsterdam
+deploy bal probe (6 bytes of code)                217010     54424    217010     192780    217010     192780  amsterdam
+deploy ext probe (6 bytes of code)                217010     54424    217010     192780    217010     192780  amsterdam
+deploy call probe (15 bytes of code)              230876     56320    230876     206550    230876     206550  amsterdam
+deploy fwd probe (24 bytes of code)               244780     58254    244780     220320    244780     220320  amsterdam
+SSTORE 0 -> 1 in a fresh slot                     125312     43392    125312      97920    125312      97920  amsterdam
+SSTORE 1 -> 2 in an existing slot                  27392     26292     27392          0     27392      27392  amsterdam
+SSTORE 2 -> 0 clearing a slot                      21904     21670     21904          0     21904      27380  amsterdam
+SSTORE 0 -> 1 in a fresh slot, gas limit 20,00    125312     43392    125312      97920    125312      97920  amsterdam
+BALANCE of a cold account                          18172     23772     18172          0     18172      18172  amsterdam
+EXTCODESIZE of a cold account                      18272     23772     18272          0     18272      18272  amsterdam
+STATICCALL to a cold account                       18186     23786     18186          0     18186      18186  amsterdam
+nested CALL whose callee writes a fresh slot      128729     46409    128729      97920    128729      97920  amsterdam
+step trace fresh_slot:
+    {"depth": 1, "gas": 984720, "gasCost": 3, "op": "PUSH1", "pc": 0, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 984717, "gasCost": 3, "op": "CALLDATALOAD", "pc": 2, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 984714, "gasCost": 3, "op": "PUSH1", "pc": 3, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 984711, "gasCost": 3, "op": "CALLDATALOAD", "pc": 5, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 984708, "gasCost": 12100, "op": "SSTORE", "pc": 6, "stateGasCost": 97920, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 874688, "gasCost": 0, "op": "STOP", "pc": 7, "stateGasReservoir": 0}
+step trace clear_slot:
+    {"depth": 1, "gas": 984732, "gasCost": 3, "op": "PUSH1", "pc": 0, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 984729, "gasCost": 3, "op": "CALLDATALOAD", "pc": 2, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 984726, "gasCost": 3, "op": "PUSH1", "pc": 3, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 984723, "gasCost": 3, "op": "CALLDATALOAD", "pc": 5, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 984720, "gasCost": 12100, "op": "SSTORE", "pc": 6, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 972620, "gasCost": 0, "op": "STOP", "pc": 7, "refund": 11616, "stateGasReservoir": 0}
+step trace fresh_slot_gas_limit_20m:
+    {"depth": 1, "gas": 16761936, "gasCost": 3, "op": "PUSH1", "pc": 0, "stateGasReservoir": 3222784}
+    {"depth": 1, "gas": 16761933, "gasCost": 3, "op": "CALLDATALOAD", "pc": 2, "stateGasReservoir": 3222784}
+    {"depth": 1, "gas": 16761930, "gasCost": 3, "op": "PUSH1", "pc": 3, "stateGasReservoir": 3222784}
+    {"depth": 1, "gas": 16761927, "gasCost": 3, "op": "CALLDATALOAD", "pc": 5, "stateGasReservoir": 3222784}
+    {"depth": 1, "gas": 16761924, "gasCost": 12100, "op": "SSTORE", "pc": 6, "stateGasCost": 97920, "stateGasReservoir": 3222784}
+    {"depth": 1, "gas": 16749824, "gasCost": 0, "op": "STOP", "pc": 7, "stateGasReservoir": 3124864}
+step trace nested_call_fresh_slot:
+    {"depth": 1, "gas": 984352, "gasCost": 3, "op": "PUSH1", "pc": 0, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 984349, "gasCost": 3, "op": "PUSH1", "pc": 2, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 984346, "gasCost": 3, "op": "PUSH1", "pc": 4, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 984343, "gasCost": 15, "op": "CALLDATACOPY", "pc": 6, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 984328, "gasCost": 3, "op": "PUSH1", "pc": 7, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 984325, "gasCost": 3, "op": "PUSH1", "pc": 9, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 984322, "gasCost": 3, "op": "PUSH1", "pc": 11, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 984319, "gasCost": 3, "op": "PUSH1", "pc": 13, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 984316, "gasCost": 3, "op": "PUSH1", "pc": 15, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 984313, "gasCost": 3, "op": "PUSH1", "pc": 17, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 984310, "gasCost": 3, "op": "CALLDATALOAD", "pc": 19, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 984307, "gasCost": 2, "op": "GAS", "pc": 20, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 984305, "gasCost": 968973, "op": "CALL", "pc": 21, "stateGasCost": 97920, "stateGasReservoir": 0}
+    {"depth": 2, "gas": 965973, "gasCost": 3, "op": "PUSH1", "pc": 0, "stateGasReservoir": 0}
+    {"depth": 2, "gas": 965970, "gasCost": 3, "op": "CALLDATALOAD", "pc": 2, "stateGasReservoir": 0}
+    {"depth": 2, "gas": 965967, "gasCost": 3, "op": "PUSH1", "pc": 3, "stateGasReservoir": 0}
+    {"depth": 2, "gas": 965964, "gasCost": 3, "op": "CALLDATALOAD", "pc": 5, "stateGasReservoir": 0}
+    {"depth": 2, "gas": 965961, "gasCost": 12100, "op": "SSTORE", "pc": 6, "stateGasCost": 97920, "stateGasReservoir": 0}
+    {"depth": 2, "gas": 855941, "gasCost": 0, "op": "STOP", "pc": 7, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 871273, "gasCost": 2, "op": "POP", "pc": 22, "stateGasReservoir": 0}
+    {"depth": 1, "gas": 871271, "gasCost": 0, "op": "STOP", "pc": 23, "stateGasReservoir": 0}
+receipt keys beyond the usual set: ['blockTimestamp']
+block keys: ['baseFeePerGas', 'blobGasUsed', 'blockAccessListHash', 'difficulty', 'excessBlobGas', 'extraData', 'gasLimit', 'gasUsed', 'hash', 'miner', 'mixHash', 'nonce', 'number', 'parentBeaconBlockRoot', 'parentHash', 'receiptsRoot', 'requestsHash', 'sha3Uncles', 'size', 'stateRoot', 'timestamp', 'totalDifficulty', 'transactions', 'transactionsRoot', 'uncles', 'withdrawals', 'withdrawalsRoot']
