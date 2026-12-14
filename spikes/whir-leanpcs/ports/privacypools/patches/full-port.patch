@@ -1,0 +1,635 @@
+diff --git a/src/contracts/Entrypoint.sol b/src/contracts/Entrypoint.sol
+--- a/src/contracts/Entrypoint.sol
++++ b/src/contracts/Entrypoint.sol
+@@ -54,6 +54,9 @@
+   /// @inheritdoc IEntrypoint
+   mapping(uint256 _precommitment => bool _used) public usedPrecommitments;
+ 
++  /// @notice Thrown when the EIP-8272 recent root contract refuses a root
++  error RootNotPublished();
++
+   /*///////////////////////////////////////////////////////////////
+                           INITIALIZATION
+   //////////////////////////////////////////////////////////////*/
+@@ -99,6 +102,10 @@
+     // Push new association set and update index
+     associationSets.push(AssociationSetData(_root, _ipfsCID, block.timestamp));
+     _index = associationSets.length - 1;
++
++    // Publish the ASP root to the EIP-8272 recent root contract (root source: this Entrypoint, salt 0)
++    (bool _published,) = Constants.RECENT_ROOT_ADDRESS.call(abi.encodePacked(bytes32(0), _root));
++    if (!_published) revert RootNotPublished();
+ 
+     emit RootUpdated(_root, _ipfsCID, block.timestamp);
+   }
+diff --git a/src/contracts/PrivacyPool.sol b/src/contracts/PrivacyPool.sol
+--- a/src/contracts/PrivacyPool.sol
++++ b/src/contracts/PrivacyPool.sol
+@@ -15,8 +15,6 @@
+ https://defi.sucks/
+ 
+ */
+-
+-import {PoseidonT4} from 'poseidon/PoseidonT4.sol';
+ 
+ import {Constants} from './lib/Constants.sol';
+ import {ProofLib} from './lib/ProofLib.sol';
+@@ -35,6 +33,9 @@
+   using ProofLib for ProofLib.WithdrawProof;
+   using ProofLib for ProofLib.RagequitProof;
+ 
++  /// @notice Index of the transaction frame that declares the PCS claims of a proof
++  uint8 internal constant PCS_CLAIMS_FRAME = 0;
++
+   /**
+    * @notice Does a series of sanity checks on the proof public signals
+    * @param _withdrawal The withdrawal data structure containing withdrawal details
+@@ -45,18 +46,18 @@
+     if (msg.sender != _withdrawal.processooor) revert InvalidProcessooor();
+ 
+     // Check the context matches to ensure its integrity
+-    if (_proof.context() != uint256(keccak256(abi.encode(_withdrawal, SCOPE))) % Constants.SNARK_SCALAR_FIELD) {
++    if (_proof.context() != uint256(keccak256(abi.encode(_withdrawal, SCOPE)))) {
+       revert ContextMismatch();
+     }
+ 
+     // Check the tree depth signals are less than the max tree depth
+     if (_proof.stateTreeDepth() > MAX_TREE_DEPTH || _proof.ASPTreeDepth() > MAX_TREE_DEPTH) revert InvalidTreeDepth();
+ 
+-    // Check the state root is known
+-    if (!_isKnownRoot(_proof.stateRoot())) revert UnknownStateRoot();
+-
+-    // Check the ASP root is the latest
+-    if (_proof.ASPRoot() != ENTRYPOINT.latestRoot()) revert IncorrectASPRoot();
++    // The state root and the ASP root are checked by the protocol before execution: the transaction's EIP-8272
++    // recent_root_verify frame proves (this pool's source, slot, stateRoot) and (the Entrypoint's source, slot,
++    // ASPRoot) are recent roots, and the pool's VERIFY frame checks that frame. The ASP root is then any recent root
++    // the Entrypoint published, no longer necessarily the latest one. A local chain has no frame transactions, so
++    // this build accepts both roots as given.
+     _;
+   }
+ 
+@@ -90,12 +91,12 @@
+     if (_value >= type(uint128).max) revert InvalidDepositValue();
+ 
+     // Compute label
+-    uint256 _label = uint256(keccak256(abi.encodePacked(SCOPE, ++nonce))) % Constants.SNARK_SCALAR_FIELD;
++    uint256 _label = uint256(keccak256(abi.encodePacked(SCOPE, ++nonce)));
+     // Store depositor
+     depositors[_label] = _depositor;
+ 
+-    // Compute commitment hash
+-    _commitment = PoseidonT4.hash([_value, _label, _precommitmentHash]);
++    // Compute commitment hash: Keccak-256
++    _commitment = uint256(keccak256(abi.encode(_value, _label, _precommitmentHash)));
+ 
+     // Insert commitment in state (revert if already present)
+     _insert(_commitment);
+@@ -111,11 +112,20 @@
+     Withdrawal memory _withdrawal,
+     ProofLib.WithdrawProof memory _proof
+   ) external validWithdrawal(_withdrawal, _proof) {
+-    // Verify proof with Groth16 verifier
+-    if (!WITHDRAWAL_VERIFIER.verifyProof(_proof.pA, _proof.pB, _proof.pC, _proof.pubSignals)) revert InvalidProof();
+-
+-    // Mark existing commitment nullifier as spent
+-    _spend(_proof.existingNullifierHash());
++    // Verify proof: the PIOP check of the leanPCS proof. Its public digest is Keccak-256 of the public signals in the
++    // circuit's order, then a zero flag byte (set by the circuit if any of its other checks fails)
++    if (
++      !_pcsVerify(
++        address(WITHDRAWAL_VERIFIER),
++        keccak256(abi.encodePacked(_proof.pubSignals, uint8(0))),
++        _proof.stateRoot(),
++        _proof.proof
++      )
++    ) revert InvalidProof();
++
++    // The nullifier is an EIP-8250 single-use nonce key of the pool: the protocol refuses a used key before execution
++    // and consumes it when the pool's VERIFY frame approves payment, so the contract no longer stores it. A local chain
++    // has no keyed nonces, so this build does not refuse a spent note by itself.
+ 
+     // Insert new commitment in state
+     _insert(_proof.newCommitmentHash());
+@@ -134,13 +144,16 @@
+     uint256 _label = _proof.label();
+     if (depositors[_label] != msg.sender) revert OnlyOriginalDepositor();
+ 
+-    // Verify proof with Groth16 verifier
+-    if (!RAGEQUIT_VERIFIER.verifyProof(_proof.pA, _proof.pB, _proof.pC, _proof.pubSignals)) revert InvalidProof();
++    // Verify proof: the PIOP check of the leanPCS proof
++    if (!_pcsVerify(address(RAGEQUIT_VERIFIER), keccak256(abi.encodePacked(_proof.pubSignals, uint8(0))), 0, _proof.proof)) {
++      revert InvalidProof();
++    }
+ 
+     // Check commitment exists in state
+     if (!_isInState(_proof.commitmentHash())) revert InvalidCommitment();
+ 
+-    // Mark existing commitment nullifier as spent
++    // Mark existing commitment nullifier as spent. Open design question: withdrawals now record their nullifiers as
++    // keyed nonces, which contracts cannot read, so this check no longer sees a note that was withdrawn.
+     _spend(_proof.nullifierHash());
+ 
+     // Transfer out funds to ragequitter
+@@ -162,6 +175,28 @@
+     dead = true;
+ 
+     emit PoolDied();
++  }
++
++  /*///////////////////////////////////////////////////////////////
++                          PROOF VERIFICATION
++  //////////////////////////////////////////////////////////////*/
++
++  /**
++   * @notice Runs the PIOP check of a leanPCS proof, which returns 1 only if the PCS claims it derives are declared in
++   * the transaction's claims frame; the block proves those claims in aggregate
++   * @param _verifier The PIOP verifier contract of the circuit
++   * @param _statement The public digest: hash of the public signals and the flag byte
++   * @param _root The state root the proof is about (zero for a ragequit, whose circuit has no tree)
++   * @param _proof The transcript the PIOP check reads
++   */
++  function _pcsVerify(
++    address _verifier,
++    bytes32 _statement,
++    uint256 _root,
++    bytes memory _proof
++  ) internal view returns (bool) {
++    (bool _ok, bytes memory _out) = _verifier.staticcall(abi.encodePacked(_statement, _root, _proof, PCS_CLAIMS_FRAME));
++    return _ok && _out.length == 32 && uint256(bytes32(_out)) == 1;
+   }
+ 
+   /*///////////////////////////////////////////////////////////////
+diff --git a/src/contracts/State.sol b/src/contracts/State.sol
+--- a/src/contracts/State.sol
++++ b/src/contracts/State.sol
+@@ -17,7 +17,7 @@
+ */
+ 
+ import {Constants} from './lib/Constants.sol';
+-import {InternalLeanIMT, LeanIMTData} from 'lean-imt/InternalLeanIMT.sol';
++import {KeccakLeanIMT, LeanIMTData} from './lib/KeccakLeanIMT.sol';
+ 
+ import {IEntrypoint} from 'interfaces/IEntrypoint.sol';
+ import {IState} from 'interfaces/IState.sol';
+@@ -29,7 +29,10 @@
+  * @custom:semver 0.1.0
+  */
+ abstract contract State is IState {
+-  using InternalLeanIMT for LeanIMTData;
++  using KeccakLeanIMT for LeanIMTData;
++
++  /// @notice Thrown when the EIP-8272 recent root contract refuses a root
++  error RootNotPublished();
+ 
+   /// @inheritdoc IState
+   uint32 public constant ROOT_HISTORY_SIZE = 64;
+@@ -86,7 +89,7 @@
+     // Store asset address
+     ASSET = _asset;
+     // Compute SCOPE
+-    SCOPE = uint256(keccak256(abi.encodePacked(address(this), block.chainid, _asset))) % Constants.SNARK_SCALAR_FIELD;
++    SCOPE = uint256(keccak256(abi.encodePacked(address(this), block.chainid, _asset)));
+ 
+     ENTRYPOINT = IEntrypoint(_entrypoint);
+     WITHDRAWAL_VERIFIER = IVerifier(_withdrawalVerifier);
+@@ -139,14 +142,10 @@
+ 
+     if (_merkleTree.depth > MAX_TREE_DEPTH) revert MaxTreeDepthReached();
+ 
+-    // Calculate the next index
+-    uint32 nextIndex = (currentRootIndex + 1) % ROOT_HISTORY_SIZE;
+-
+-    // Store the root at the next index
+-    roots[nextIndex] = _updatedRoot;
+-
+-    // Update currentRootIndex to point to the latest root
+-    currentRootIndex = nextIndex;
++    // Publish the root to the EIP-8272 recent root contract instead of the root history ring (root source: this pool,
++    // salt 0). Withdrawals prove the root through the transaction's recent_root_verify frame.
++    (bool _published,) = Constants.RECENT_ROOT_ADDRESS.call(abi.encodePacked(bytes32(0), _updatedRoot));
++    if (!_published) revert RootNotPublished();
+ 
+     emit LeafInserted(_merkleTree.size, _leaf, _updatedRoot);
+   }
+diff --git a/src/contracts/lib/Constants.sol b/src/contracts/lib/Constants.sol
+--- a/src/contracts/lib/Constants.sol
++++ b/src/contracts/lib/Constants.sol
+@@ -6,4 +6,8 @@
+     21_888_242_871_839_275_222_246_405_745_257_275_088_548_364_400_416_034_343_698_204_186_575_808_495_617;
+ 
+   address constant NATIVE_ASSET = 0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE;
++
++  /// @notice EIP-8272 recent root contract: roots written here can be verified by a frame transaction's
++  /// recent_root_verify frame
++  address constant RECENT_ROOT_ADDRESS = 0x8272D9679689Ea2f307140CdF9002D27dC00Ffff;
+ }
+diff --git a/src/contracts/lib/KeccakLeanIMT.sol b/src/contracts/lib/KeccakLeanIMT.sol
+new file mode 100644
+--- /dev/null
++++ b/src/contracts/lib/KeccakLeanIMT.sol
+@@ -0,0 +1,351 @@
++// SPDX-License-Identifier: MIT
++// InternalLeanIMT from @zk-kit/lean-imt.sol 2.0.0 (MIT, privacy-scaling-explorations/zk-kit.solidity), with its
++// node hash changed from Poseidon to Keccak-256. Library renamed so that it cannot be mistaken for the original.
++pragma solidity ^0.8.4;
++
++import {SNARK_SCALAR_FIELD} from "lean-imt/Constants.sol";
++
++struct LeanIMTData {
++    // Tracks the current number of leaves in the tree.
++    uint256 size;
++    // Represents the current depth of the tree, which can increase as new leaves are inserted.
++    uint256 depth;
++    // A mapping from each level of the tree to the node value of the last even position at that level.
++    // Used for efficient inserts, updates and root calculations.
++    mapping(uint256 => uint256) sideNodes;
++    // A mapping from leaf values to their respective indices in the tree.
++    // This facilitates checks for leaf existence and retrieval of leaf positions.
++    mapping(uint256 => uint256) leaves;
++}
++
++error WrongSiblingNodes();
++error LeafGreaterThanSnarkScalarField();
++error LeafCannotBeZero();
++error LeafAlreadyExists();
++error LeafDoesNotExist();
++
++/// @title Lean Incremental binary Merkle tree.
++/// @dev The LeanIMT is an optimized version of the BinaryIMT.
++/// This implementation eliminates the use of zeroes, and make the tree depth dynamic.
++/// When a node doesn't have the right child, instead of using a zero hash as in the BinaryIMT,
++/// the node's value becomes that of its left child. Furthermore, rather than utilizing a static tree depth,
++/// it is updated based on the number of leaves in the tree. This approach
++/// results in the calculation of significantly fewer hashes, making the tree more efficient.
++library KeccakLeanIMT {
++    /// @dev The node hash: Keccak-256 of the two children.
++    function _hash(uint256 left, uint256 right) internal pure returns (uint256 result) {
++        assembly {
++            mstore(0x00, left)
++            mstore(0x20, right)
++            result := keccak256(0x00, 0x40)
++        }
++    }
++
++    /// @dev Inserts a new leaf into the incremental merkle tree.
++    /// The function ensures that the leaf is valid according to the
++    /// constraints of the tree and then updates the tree's structure accordingly.
++    /// @param self: A storage reference to the 'LeanIMTData' struct.
++    /// @param leaf: The value of the new leaf to be inserted into the tree.
++    /// @return The new hash of the node after the leaf has been inserted.
++    function _insert(LeanIMTData storage self, uint256 leaf) internal returns (uint256) {
++        if (leaf == 0) {
++            revert LeafCannotBeZero();
++        } else if (_has(self, leaf)) {
++            revert LeafAlreadyExists();
++        }
++
++        uint256 index = self.size;
++
++        // Cache tree depth to optimize gas
++        uint256 treeDepth = self.depth;
++
++        // A new insertion can increase a tree's depth by at most 1,
++        // and only if the number of leaves supported by the current
++        // depth is less than the number of leaves to be supported after insertion.
++        if (2 ** treeDepth < index + 1) {
++            ++treeDepth;
++        }
++
++        self.depth = treeDepth;
++
++        uint256 node = leaf;
++
++        for (uint256 level = 0; level < treeDepth; ) {
++            if ((index >> level) & 1 == 1) {
++                node = _hash(self.sideNodes[level], node);
++            } else {
++                self.sideNodes[level] = node;
++            }
++
++            unchecked {
++                ++level;
++            }
++        }
++
++        self.size = ++index;
++
++        self.sideNodes[treeDepth] = node;
++        self.leaves[leaf] = index;
++
++        return node;
++    }
++
++    /// @dev Inserts many leaves into the incremental merkle tree.
++    /// The function ensures that the leaves are valid according to the
++    /// constraints of the tree and then updates the tree's structure accordingly.
++    /// @param self: A storage reference to the 'LeanIMTData' struct.
++    /// @param leaves: The values of the new leaves to be inserted into the tree.
++    /// @return The root after the leaves have been inserted.
++    function _insertMany(LeanIMTData storage self, uint256[] calldata leaves) internal returns (uint256) {
++        // Cache tree size to optimize gas
++        uint256 treeSize = self.size;
++
++        // Check that all the new values are correct to be added.
++        for (uint256 i = 0; i < leaves.length; ) {
++            if (leaves[i] == 0) {
++                revert LeafCannotBeZero();
++            } else if (_has(self, leaves[i])) {
++                revert LeafAlreadyExists();
++            }
++
++            self.leaves[leaves[i]] = treeSize + 1 + i;
++
++            unchecked {
++                ++i;
++            }
++        }
++
++        // Array to save the nodes that will be used to create the next level of the tree.
++        uint256[] memory currentLevelNewNodes;
++
++        currentLevelNewNodes = leaves;
++
++        // Cache tree depth to optimize gas
++        uint256 treeDepth = self.depth;
++
++        // Calculate the depth of the tree after adding the new values.
++        // Unlike the 'insert' function, we need a while here as
++        // N insertions can increase the tree's depth more than once.
++        while (2 ** treeDepth < treeSize + leaves.length) {
++            ++treeDepth;
++        }
++
++        self.depth = treeDepth;
++
++        // First index to change in every level.
++        uint256 currentLevelStartIndex = treeSize;
++
++        // Size of the level used to create the next level.
++        uint256 currentLevelSize = treeSize + leaves.length;
++
++        // The index where changes begin at the next level.
++        uint256 nextLevelStartIndex = currentLevelStartIndex >> 1;
++
++        // The size of the next level.
++        uint256 nextLevelSize = ((currentLevelSize - 1) >> 1) + 1;
++
++        for (uint256 level = 0; level < treeDepth; ) {
++            // The number of nodes for the new level that will be created,
++            // only the new values, not the entire level.
++            uint256 numberOfNewNodes = nextLevelSize - nextLevelStartIndex;
++            uint256[] memory nextLevelNewNodes = new uint256[](numberOfNewNodes);
++            for (uint256 i = 0; i < numberOfNewNodes; ) {
++                uint256 leftNode;
++
++                // Assign the left node using the saved path or the position in the array.
++                if ((i + nextLevelStartIndex) * 2 < currentLevelStartIndex) {
++                    leftNode = self.sideNodes[level];
++                } else {
++                    leftNode = currentLevelNewNodes[(i + nextLevelStartIndex) * 2 - currentLevelStartIndex];
++                }
++
++                uint256 rightNode;
++
++                // Assign the right node if the value exists.
++                if ((i + nextLevelStartIndex) * 2 + 1 < currentLevelSize) {
++                    rightNode = currentLevelNewNodes[(i + nextLevelStartIndex) * 2 + 1 - currentLevelStartIndex];
++                }
++
++                uint256 parentNode;
++
++                // Assign the parent node.
++                // If it has a right child the result will be the hash(leftNode, rightNode) if not,
++                // it will be the leftNode.
++                if (rightNode != 0) {
++                    parentNode = _hash(leftNode, rightNode);
++                } else {
++                    parentNode = leftNode;
++                }
++
++                nextLevelNewNodes[i] = parentNode;
++
++                unchecked {
++                    ++i;
++                }
++            }
++
++            // Update the `sideNodes` variable.
++            // If `currentLevelSize` is odd, the saved value will be the last value of the array
++            // if it is even and there are more than 1 element in `currentLevelNewNodes`, the saved value
++            // will be the value before the last one.
++            // If it is even and there is only one element, there is no need to save anything because
++            // the correct value for this level was already saved before.
++            if (currentLevelSize & 1 == 1) {
++                self.sideNodes[level] = currentLevelNewNodes[currentLevelNewNodes.length - 1];
++            } else if (currentLevelNewNodes.length > 1) {
++                self.sideNodes[level] = currentLevelNewNodes[currentLevelNewNodes.length - 2];
++            }
++
++            currentLevelStartIndex = nextLevelStartIndex;
++
++            // Calculate the next level startIndex value.
++            // It is the position of the parent node which is pos/2.
++            nextLevelStartIndex >>= 1;
++
++            // Update the next array that will be used to calculate the next level.
++            currentLevelNewNodes = nextLevelNewNodes;
++
++            currentLevelSize = nextLevelSize;
++
++            // Calculate the size of the next level.
++            // The size of the next level is (currentLevelSize - 1) / 2 + 1.
++            nextLevelSize = ((nextLevelSize - 1) >> 1) + 1;
++
++            unchecked {
++                ++level;
++            }
++        }
++
++        // Update tree size
++        self.size = treeSize + leaves.length;
++
++        // Update tree root
++        self.sideNodes[treeDepth] = currentLevelNewNodes[0];
++
++        return currentLevelNewNodes[0];
++    }
++
++    /// @dev Updates the value of an existing leaf and recalculates hashes
++    /// to maintain tree integrity.
++    /// @param self: A storage reference to the 'LeanIMTData' struct.
++    /// @param oldLeaf: The value of the leaf that is to be updated.
++    /// @param newLeaf: The new value that will replace the oldLeaf in the tree.
++    /// @param siblingNodes: An array of sibling nodes that are necessary to recalculate the path to the root.
++    /// @return The new hash of the updated node after the leaf has been updated.
++    function _update(
++        LeanIMTData storage self,
++        uint256 oldLeaf,
++        uint256 newLeaf,
++        uint256[] calldata siblingNodes
++    ) internal returns (uint256) {
++        if (newLeaf >= SNARK_SCALAR_FIELD) {
++            revert LeafGreaterThanSnarkScalarField();
++        } else if (!_has(self, oldLeaf)) {
++            revert LeafDoesNotExist();
++        } else if (_has(self, newLeaf)) {
++            revert LeafAlreadyExists();
++        }
++
++        uint256 index = _indexOf(self, oldLeaf);
++        uint256 node = newLeaf;
++        uint256 oldRoot = oldLeaf;
++
++        uint256 lastIndex = self.size - 1;
++        uint256 i = 0;
++
++        // Cache tree depth to optimize gas
++        uint256 treeDepth = self.depth;
++
++        for (uint256 level = 0; level < treeDepth; ) {
++            if ((index >> level) & 1 == 1) {
++                if (siblingNodes[i] >= SNARK_SCALAR_FIELD) {
++                    revert LeafGreaterThanSnarkScalarField();
++                }
++
++                node = _hash(siblingNodes[i], node);
++                oldRoot = _hash(siblingNodes[i], oldRoot);
++
++                unchecked {
++                    ++i;
++                }
++            } else {
++                if (index >> level != lastIndex >> level) {
++                    if (siblingNodes[i] >= SNARK_SCALAR_FIELD) {
++                        revert LeafGreaterThanSnarkScalarField();
++                    }
++
++                    node = _hash(node, siblingNodes[i]);
++                    oldRoot = _hash(oldRoot, siblingNodes[i]);
++
++                    unchecked {
++                        ++i;
++                    }
++                } else {
++                    self.sideNodes[i] = node;
++                }
++            }
++
++            unchecked {
++                ++level;
++            }
++        }
++
++        if (oldRoot != _root(self)) {
++            revert WrongSiblingNodes();
++        }
++
++        self.sideNodes[treeDepth] = node;
++
++        if (newLeaf != 0) {
++            self.leaves[newLeaf] = self.leaves[oldLeaf];
++        }
++
++        self.leaves[oldLeaf] = 0;
++
++        return node;
++    }
++
++    /// @dev Removes a leaf from the tree by setting its value to zero.
++    /// This function utilizes the update function to set the leaf's value
++    /// to zero and update the tree's state accordingly.
++    /// @param self: A storage reference to the 'LeanIMTData' struct.
++    /// @param oldLeaf: The value of the leaf to be removed.
++    /// @param siblingNodes: An array of sibling nodes required for updating the path to the root after removal.
++    /// @return The new root hash of the tree after the leaf has been removed.
++    function _remove(
++        LeanIMTData storage self,
++        uint256 oldLeaf,
++        uint256[] calldata siblingNodes
++    ) internal returns (uint256) {
++        return _update(self, oldLeaf, 0, siblingNodes);
++    }
++
++    /// @dev Checks if a leaf exists in the tree.
++    /// @param self: A storage reference to the 'LeanIMTData' struct.
++    /// @param leaf: The value of the leaf to check for existence.
++    /// @return A boolean value indicating whether the leaf exists in the tree.
++    function _has(LeanIMTData storage self, uint256 leaf) internal view returns (bool) {
++        return self.leaves[leaf] != 0;
++    }
++
++    /// @dev Retrieves the index of a given leaf in the tree.
++    /// @param self: A storage reference to the 'LeanIMTData' struct.
++    /// @param leaf: The value of the leaf whose index is to be found.
++    /// @return The index of the specified leaf within the tree. If the leaf is not present, the function
++    /// reverts with a custom error.
++    function _indexOf(LeanIMTData storage self, uint256 leaf) internal view returns (uint256) {
++        if (self.leaves[leaf] == 0) {
++            revert LeafDoesNotExist();
++        }
++
++        return self.leaves[leaf] - 1;
++    }
++
++    /// @dev Retrieves the root of the tree from the 'sideNodes' mapping using the
++    /// current tree depth.
++    /// @param self: A storage reference to the 'LeanIMTData' struct.
++    /// @return The root hash of the tree.
++    function _root(LeanIMTData storage self) internal view returns (uint256) {
++        return self.sideNodes[self.depth];
++    }
++}
+diff --git a/src/contracts/lib/ProofLib.sol b/src/contracts/lib/ProofLib.sol
+--- a/src/contracts/lib/ProofLib.sol
++++ b/src/contracts/lib/ProofLib.sol
+@@ -12,11 +12,9 @@
+   //////////////////////////////////////////////////////////////*/
+ 
+   /**
+-   * @notice Struct containing Groth16 proof elements and public signals for withdrawal verification
++   * @notice Struct containing a leanPCS proof and public signals for withdrawal verification
+    * @dev The public signals array must match the order of public inputs/outputs in the circuit
+-   * @param pA First elliptic curve point (π_A) of the Groth16 proof, encoded as two field elements
+-   * @param pB Second elliptic curve point (π_B) of the Groth16 proof, encoded as 2x2 matrix of field elements
+-   * @param pC Third elliptic curve point (π_C) of the Groth16 proof, encoded as two field elements
++   * @param proof The transcript the PIOP check reads (the PCS openings are proven in aggregate by the block)
+    * @param pubSignals Array of public inputs and outputs:
+    *        - [0] newCommitmentHash: Hash of the new commitment being created
+    *        - [1] existingNullifierHash: Hash of the nullifier being spent
+@@ -28,9 +26,7 @@
+    *        - [7] context: Context value for the withdrawal operation
+    */
+   struct WithdrawProof {
+-    uint256[2] pA;
+-    uint256[2][2] pB;
+-    uint256[2] pC;
++    bytes proof;
+     uint256[8] pubSignals;
+   }
+ 
+@@ -111,11 +107,9 @@
+   //////////////////////////////////////////////////////////////*/
+ 
+   /**
+-   * @notice Struct containing Groth16 proof elements and public signals for ragequit verification
++   * @notice Struct containing a leanPCS proof and public signals for ragequit verification
+    * @dev The public signals array must match the order of public inputs/outputs in the circuit
+-   * @param pA First elliptic curve point (π_A) of the Groth16 proof, encoded as two field elements
+-   * @param pB Second elliptic curve point (π_B) of the Groth16 proof, encoded as 2x2 matrix of field elements
+-   * @param pC Third elliptic curve point (π_C) of the Groth16 proof, encoded as two field elements
++   * @param proof The transcript the PIOP check reads (the PCS openings are proven in aggregate by the block)
+    * @param pubSignals Array of public inputs and outputs:
+    *        - [0] commitmentHash: Hash of the commitment being ragequit
+    *        - [1] nullifierHash: Nullifier hash of commitment being ragequit
+@@ -123,9 +117,7 @@
+    *        - [3] label: Label of commitment
+    */
+   struct RagequitProof {
+-    uint256[2] pA;
+-    uint256[2][2] pB;
+-    uint256[2] pC;
++    bytes proof;
+     uint256[4] pubSignals;
+   }
+ 

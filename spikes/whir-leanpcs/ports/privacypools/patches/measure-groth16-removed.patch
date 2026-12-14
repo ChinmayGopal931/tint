@@ -1,0 +1,13 @@
+diff --git a/src/contracts/PrivacyPool.sol b/src/contracts/PrivacyPool.sol
+--- a/src/contracts/PrivacyPool.sol
++++ b/src/contracts/PrivacyPool.sol
+@@ -111,8 +111,7 @@
+     Withdrawal memory _withdrawal,
+     ProofLib.WithdrawProof memory _proof
+   ) external validWithdrawal(_withdrawal, _proof) {
+-    // Verify proof with Groth16 verifier
+-    if (!WITHDRAWAL_VERIFIER.verifyProof(_proof.pA, _proof.pB, _proof.pC, _proof.pubSignals)) revert InvalidProof();
++    // Measurement only: the Groth16 verifier is not called
+ 
+     // Mark existing commitment nullifier as spent
+     _spend(_proof.existingNullifierHash());

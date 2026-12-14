@@ -1,0 +1,205 @@
+diff --git a/src/contracts/PrivacyPool.sol b/src/contracts/PrivacyPool.sol
+--- a/src/contracts/PrivacyPool.sol
++++ b/src/contracts/PrivacyPool.sol
+@@ -33,6 +33,9 @@
+   using ProofLib for ProofLib.WithdrawProof;
+   using ProofLib for ProofLib.RagequitProof;
+ 
++  /// @notice Index of the transaction frame that declares the PCS claims of a proof
++  uint8 internal constant PCS_CLAIMS_FRAME = 0;
++
+   /**
+    * @notice Does a series of sanity checks on the proof public signals
+    * @param _withdrawal The withdrawal data structure containing withdrawal details
+@@ -43,7 +46,7 @@
+     if (msg.sender != _withdrawal.processooor) revert InvalidProcessooor();
+ 
+     // Check the context matches to ensure its integrity
+-    if (_proof.context() != uint256(keccak256(abi.encode(_withdrawal, SCOPE))) % Constants.SNARK_SCALAR_FIELD) {
++    if (_proof.context() != uint256(keccak256(abi.encode(_withdrawal, SCOPE)))) {
+       revert ContextMismatch();
+     }
+ 
+@@ -88,12 +91,12 @@
+     if (_value >= type(uint128).max) revert InvalidDepositValue();
+ 
+     // Compute label
+-    uint256 _label = uint256(keccak256(abi.encodePacked(SCOPE, ++nonce))) % Constants.SNARK_SCALAR_FIELD;
++    uint256 _label = uint256(keccak256(abi.encodePacked(SCOPE, ++nonce)));
+     // Store depositor
+     depositors[_label] = _depositor;
+ 
+-    // Compute commitment hash: Keccak-256, reduced into the BN254 scalar field for as long as a Groth16 proof checks it
+-    _commitment = uint256(keccak256(abi.encode(_value, _label, _precommitmentHash))) % Constants.SNARK_SCALAR_FIELD;
++    // Compute commitment hash: Keccak-256
++    _commitment = uint256(keccak256(abi.encode(_value, _label, _precommitmentHash)));
+ 
+     // Insert commitment in state (revert if already present)
+     _insert(_commitment);
+@@ -109,8 +112,16 @@
+     Withdrawal memory _withdrawal,
+     ProofLib.WithdrawProof memory _proof
+   ) external validWithdrawal(_withdrawal, _proof) {
+-    // Verify proof with Groth16 verifier
+-    if (!WITHDRAWAL_VERIFIER.verifyProof(_proof.pA, _proof.pB, _proof.pC, _proof.pubSignals)) revert InvalidProof();
++    // Verify proof: the PIOP check of the leanPCS proof. Its public digest is Keccak-256 of the public signals in the
++    // circuit's order, then a zero flag byte (set by the circuit if any of its other checks fails)
++    if (
++      !_pcsVerify(
++        address(WITHDRAWAL_VERIFIER),
++        keccak256(abi.encodePacked(_proof.pubSignals, uint8(0))),
++        _proof.stateRoot(),
++        _proof.proof
++      )
++    ) revert InvalidProof();
+ 
+     // Mark existing commitment nullifier as spent
+     _spend(_proof.existingNullifierHash());
+@@ -132,8 +143,10 @@
+     uint256 _label = _proof.label();
+     if (depositors[_label] != msg.sender) revert OnlyOriginalDepositor();
+ 
+-    // Verify proof with Groth16 verifier
+-    if (!RAGEQUIT_VERIFIER.verifyProof(_proof.pA, _proof.pB, _proof.pC, _proof.pubSignals)) revert InvalidProof();
++    // Verify proof: the PIOP check of the leanPCS proof
++    if (!_pcsVerify(address(RAGEQUIT_VERIFIER), keccak256(abi.encodePacked(_proof.pubSignals, uint8(0))), 0, _proof.proof)) {
++      revert InvalidProof();
++    }
+ 
+     // Check commitment exists in state
+     if (!_isInState(_proof.commitmentHash())) revert InvalidCommitment();
+@@ -160,6 +173,28 @@
+     dead = true;
+ 
+     emit PoolDied();
++  }
++
++  /*///////////////////////////////////////////////////////////////
++                          PROOF VERIFICATION
++  //////////////////////////////////////////////////////////////*/
++
++  /**
++   * @notice Runs the PIOP check of a leanPCS proof, which returns 1 only if the PCS claims it derives are declared in
++   * the transaction's claims frame; the block proves those claims in aggregate
++   * @param _verifier The PIOP verifier contract of the circuit
++   * @param _statement The public digest: hash of the public signals and the flag byte
++   * @param _root The state root the proof is about (zero for a ragequit, whose circuit has no tree)
++   * @param _proof The transcript the PIOP check reads
++   */
++  function _pcsVerify(
++    address _verifier,
++    bytes32 _statement,
++    uint256 _root,
++    bytes memory _proof
++  ) internal view returns (bool) {
++    (bool _ok, bytes memory _out) = _verifier.staticcall(abi.encodePacked(_statement, _root, _proof, PCS_CLAIMS_FRAME));
++    return _ok && _out.length == 32 && uint256(bytes32(_out)) == 1;
+   }
+ 
+   /*///////////////////////////////////////////////////////////////
+diff --git a/src/contracts/State.sol b/src/contracts/State.sol
+--- a/src/contracts/State.sol
++++ b/src/contracts/State.sol
+@@ -86,7 +86,7 @@
+     // Store asset address
+     ASSET = _asset;
+     // Compute SCOPE
+-    SCOPE = uint256(keccak256(abi.encodePacked(address(this), block.chainid, _asset))) % Constants.SNARK_SCALAR_FIELD;
++    SCOPE = uint256(keccak256(abi.encodePacked(address(this), block.chainid, _asset)));
+ 
+     ENTRYPOINT = IEntrypoint(_entrypoint);
+     WITHDRAWAL_VERIFIER = IVerifier(_withdrawalVerifier);
+diff --git a/src/contracts/lib/KeccakLeanIMT.sol b/src/contracts/lib/KeccakLeanIMT.sol
+--- a/src/contracts/lib/KeccakLeanIMT.sol
++++ b/src/contracts/lib/KeccakLeanIMT.sol
+@@ -32,13 +32,12 @@
+ /// it is updated based on the number of leaves in the tree. This approach
+ /// results in the calculation of significantly fewer hashes, making the tree more efficient.
+ library KeccakLeanIMT {
+-    /// @dev The node hash: Keccak-256 of the two children, reduced into the BN254 scalar field for as long as a
+-    /// Groth16 proof checks the tree.
++    /// @dev The node hash: Keccak-256 of the two children.
+     function _hash(uint256 left, uint256 right) internal pure returns (uint256 result) {
+         assembly {
+             mstore(0x00, left)
+             mstore(0x20, right)
+-            result := mod(keccak256(0x00, 0x40), SNARK_SCALAR_FIELD)
++            result := keccak256(0x00, 0x40)
+         }
+     }
+ 
+@@ -49,9 +48,7 @@
+     /// @param leaf: The value of the new leaf to be inserted into the tree.
+     /// @return The new hash of the node after the leaf has been inserted.
+     function _insert(LeanIMTData storage self, uint256 leaf) internal returns (uint256) {
+-        if (leaf >= SNARK_SCALAR_FIELD) {
+-            revert LeafGreaterThanSnarkScalarField();
+-        } else if (leaf == 0) {
++        if (leaf == 0) {
+             revert LeafCannotBeZero();
+         } else if (_has(self, leaf)) {
+             revert LeafAlreadyExists();
+@@ -105,9 +102,7 @@
+ 
+         // Check that all the new values are correct to be added.
+         for (uint256 i = 0; i < leaves.length; ) {
+-            if (leaves[i] >= SNARK_SCALAR_FIELD) {
+-                revert LeafGreaterThanSnarkScalarField();
+-            } else if (leaves[i] == 0) {
++            if (leaves[i] == 0) {
+                 revert LeafCannotBeZero();
+             } else if (_has(self, leaves[i])) {
+                 revert LeafAlreadyExists();
+diff --git a/src/contracts/lib/ProofLib.sol b/src/contracts/lib/ProofLib.sol
+--- a/src/contracts/lib/ProofLib.sol
++++ b/src/contracts/lib/ProofLib.sol
+@@ -12,11 +12,9 @@
+   //////////////////////////////////////////////////////////////*/
+ 
+   /**
+-   * @notice Struct containing Groth16 proof elements and public signals for withdrawal verification
++   * @notice Struct containing a leanPCS proof and public signals for withdrawal verification
+    * @dev The public signals array must match the order of public inputs/outputs in the circuit
+-   * @param pA First elliptic curve point (π_A) of the Groth16 proof, encoded as two field elements
+-   * @param pB Second elliptic curve point (π_B) of the Groth16 proof, encoded as 2x2 matrix of field elements
+-   * @param pC Third elliptic curve point (π_C) of the Groth16 proof, encoded as two field elements
++   * @param proof The transcript the PIOP check reads (the PCS openings are proven in aggregate by the block)
+    * @param pubSignals Array of public inputs and outputs:
+    *        - [0] newCommitmentHash: Hash of the new commitment being created
+    *        - [1] existingNullifierHash: Hash of the nullifier being spent
+@@ -28,9 +26,7 @@
+    *        - [7] context: Context value for the withdrawal operation
+    */
+   struct WithdrawProof {
+-    uint256[2] pA;
+-    uint256[2][2] pB;
+-    uint256[2] pC;
++    bytes proof;
+     uint256[8] pubSignals;
+   }
+ 
+@@ -111,11 +107,9 @@
+   //////////////////////////////////////////////////////////////*/
+ 
+   /**
+-   * @notice Struct containing Groth16 proof elements and public signals for ragequit verification
++   * @notice Struct containing a leanPCS proof and public signals for ragequit verification
+    * @dev The public signals array must match the order of public inputs/outputs in the circuit
+-   * @param pA First elliptic curve point (π_A) of the Groth16 proof, encoded as two field elements
+-   * @param pB Second elliptic curve point (π_B) of the Groth16 proof, encoded as 2x2 matrix of field elements
+-   * @param pC Third elliptic curve point (π_C) of the Groth16 proof, encoded as two field elements
++   * @param proof The transcript the PIOP check reads (the PCS openings are proven in aggregate by the block)
+    * @param pubSignals Array of public inputs and outputs:
+    *        - [0] commitmentHash: Hash of the commitment being ragequit
+    *        - [1] nullifierHash: Nullifier hash of commitment being ragequit
+@@ -123,9 +117,7 @@
+    *        - [3] label: Label of commitment
+    */
+   struct RagequitProof {
+-    uint256[2] pA;
+-    uint256[2][2] pB;
+-    uint256[2] pC;
++    bytes proof;
+     uint256[4] pubSignals;
+   }
+ 

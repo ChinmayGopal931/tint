@@ -1,0 +1,110 @@
+diff --git a/src/contracts/Entrypoint.sol b/src/contracts/Entrypoint.sol
+--- a/src/contracts/Entrypoint.sol
++++ b/src/contracts/Entrypoint.sol
+@@ -54,6 +54,9 @@
+   /// @inheritdoc IEntrypoint
+   mapping(uint256 _precommitment => bool _used) public usedPrecommitments;
+ 
++  /// @notice Thrown when the EIP-8272 recent root contract refuses a root
++  error RootNotPublished();
++
+   /*///////////////////////////////////////////////////////////////
+                           INITIALIZATION
+   //////////////////////////////////////////////////////////////*/
+@@ -99,6 +102,10 @@
+     // Push new association set and update index
+     associationSets.push(AssociationSetData(_root, _ipfsCID, block.timestamp));
+     _index = associationSets.length - 1;
++
++    // Publish the ASP root to the EIP-8272 recent root contract (root source: this Entrypoint, salt 0)
++    (bool _published,) = Constants.RECENT_ROOT_ADDRESS.call(abi.encodePacked(bytes32(0), _root));
++    if (!_published) revert RootNotPublished();
+ 
+     emit RootUpdated(_root, _ipfsCID, block.timestamp);
+   }
+diff --git a/src/contracts/PrivacyPool.sol b/src/contracts/PrivacyPool.sol
+--- a/src/contracts/PrivacyPool.sol
++++ b/src/contracts/PrivacyPool.sol
+@@ -53,11 +53,11 @@
+     // Check the tree depth signals are less than the max tree depth
+     if (_proof.stateTreeDepth() > MAX_TREE_DEPTH || _proof.ASPTreeDepth() > MAX_TREE_DEPTH) revert InvalidTreeDepth();
+ 
+-    // Check the state root is known
+-    if (!_isKnownRoot(_proof.stateRoot())) revert UnknownStateRoot();
+-
+-    // Check the ASP root is the latest
+-    if (_proof.ASPRoot() != ENTRYPOINT.latestRoot()) revert IncorrectASPRoot();
++    // The state root and the ASP root are checked by the protocol before execution: the transaction's EIP-8272
++    // recent_root_verify frame proves (this pool's source, slot, stateRoot) and (the Entrypoint's source, slot,
++    // ASPRoot) are recent roots, and the pool's VERIFY frame checks that frame. The ASP root is then any recent root
++    // the Entrypoint published, no longer necessarily the latest one. A local chain has no frame transactions, so
++    // this build accepts both roots as given.
+     _;
+   }
+ 
+@@ -123,8 +123,9 @@
+       )
+     ) revert InvalidProof();
+ 
+-    // Mark existing commitment nullifier as spent
+-    _spend(_proof.existingNullifierHash());
++    // The nullifier is an EIP-8250 single-use nonce key of the pool: the protocol refuses a used key before execution
++    // and consumes it when the pool's VERIFY frame approves payment, so the contract no longer stores it. A local chain
++    // has no keyed nonces, so this build does not refuse a spent note by itself.
+ 
+     // Insert new commitment in state
+     _insert(_proof.newCommitmentHash());
+@@ -151,7 +152,8 @@
+     // Check commitment exists in state
+     if (!_isInState(_proof.commitmentHash())) revert InvalidCommitment();
+ 
+-    // Mark existing commitment nullifier as spent
++    // Mark existing commitment nullifier as spent. Open design question: withdrawals now record their nullifiers as
++    // keyed nonces, which contracts cannot read, so this check no longer sees a note that was withdrawn.
+     _spend(_proof.nullifierHash());
+ 
+     // Transfer out funds to ragequitter
+diff --git a/src/contracts/State.sol b/src/contracts/State.sol
+--- a/src/contracts/State.sol
++++ b/src/contracts/State.sol
+@@ -30,6 +30,9 @@
+  */
+ abstract contract State is IState {
+   using KeccakLeanIMT for LeanIMTData;
++
++  /// @notice Thrown when the EIP-8272 recent root contract refuses a root
++  error RootNotPublished();
+ 
+   /// @inheritdoc IState
+   uint32 public constant ROOT_HISTORY_SIZE = 64;
+@@ -139,14 +142,10 @@
+ 
+     if (_merkleTree.depth > MAX_TREE_DEPTH) revert MaxTreeDepthReached();
+ 
+-    // Calculate the next index
+-    uint32 nextIndex = (currentRootIndex + 1) % ROOT_HISTORY_SIZE;
+-
+-    // Store the root at the next index
+-    roots[nextIndex] = _updatedRoot;
+-
+-    // Update currentRootIndex to point to the latest root
+-    currentRootIndex = nextIndex;
++    // Publish the root to the EIP-8272 recent root contract instead of the root history ring (root source: this pool,
++    // salt 0). Withdrawals prove the root through the transaction's recent_root_verify frame.
++    (bool _published,) = Constants.RECENT_ROOT_ADDRESS.call(abi.encodePacked(bytes32(0), _updatedRoot));
++    if (!_published) revert RootNotPublished();
+ 
+     emit LeafInserted(_merkleTree.size, _leaf, _updatedRoot);
+   }
+diff --git a/src/contracts/lib/Constants.sol b/src/contracts/lib/Constants.sol
+--- a/src/contracts/lib/Constants.sol
++++ b/src/contracts/lib/Constants.sol
+@@ -6,4 +6,8 @@
+     21_888_242_871_839_275_222_246_405_745_257_275_088_548_364_400_416_034_343_698_204_186_575_808_495_617;
+ 
+   address constant NATIVE_ASSET = 0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE;
++
++  /// @notice EIP-8272 recent root contract: roots written here can be verified by a frame transaction's
++  /// recent_root_verify frame
++  address constant RECENT_ROOT_ADDRESS = 0x8272D9679689Ea2f307140CdF9002D27dC00Ffff;
+ }
