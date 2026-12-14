@@ -1,0 +1,26 @@
+HOST page_bytes=16384 threads=4
+SIZE case=full30 shape=1,1,0,30 rows=4109303 digest_bytes=117
+SIZE case=full31 shape=1,1,0,31 rows=4223443 digest_bytes=117
+SIZE case=full shape=1,1,0,32 rows=4337583 digest_bytes=117
+SIZE case=change28 shape=1,2,0,28 rows=4112462 digest_bytes=149
+SIZE case=change29 shape=1,2,0,29 rows=4226602 digest_bytes=149
+SIZE case=change30 shape=1,2,0,30 rows=4340742 digest_bytes=149
+SIZE case=change31 shape=1,2,0,31 rows=4454882 digest_bytes=149
+SIZE case=change shape=1,2,0,32 rows=4569022 digest_bytes=149
+SIZE case=one_mmr shape=1,2,0,mmr rows=7072709 digest_bytes=149
+SIZE case=two_merkle shape=2,2,0,32 rows=8676905 digest_bytes=201
+SIZE case=two_mmr shape=2,2,0,mmr rows=12511513 digest_bytes=201
+START case=membership seed=1 swap_pages=300771608,334163754
+RESULT part=membership index=0 rows=3878631 log=22 setup_ns=311922375 witness_ns=65967167 reduction_ns=8121473625 opening_ns=3415705833 verify_ns=31765875 witness_bytes=284120 wiring_bytes=285112 copy_bytes=342648 calldata=273 frame_bytes=97 claims=3 execution=15753 old_model_gas=31680 peak_rss=2748153856
+END case=membership seed=1 swap_pages=300788069,334285198
+START case=withdrawal seed=1 swap_pages=300788097,334285198
+RESULT part=withdrawal index=0 rows=3992689 log=22 setup_ns=243511125 witness_ns=24725833 reduction_ns=4973199750 opening_ns=3081260875 verify_ns=8708833 witness_bytes=285208 wiring_bytes=285144 copy_bytes=343160 calldata=273 frame_bytes=97 claims=3 execution=15753 old_model_gas=31680 peak_rss=4122116096
+END case=withdrawal seed=1 swap_pages=300812879,334294598
+START case=change seed=1 swap_pages=300812911,334294598
+RESULT part=full index=0 rows=4569022 log=23 setup_ns=496949000 witness_ns=41724792 reduction_ns=20344269000 opening_ns=26312577542 verify_ns=34005500 witness_bytes=296072 wiring_bytes=296168 copy_bytes=355016 calldata=273 frame_bytes=97 claims=3 execution=16013 old_model_gas=31680 peak_rss=5478105088
+END case=change seed=1 swap_pages=301261034,335007858
+START case=two_mmr seed=1 swap_pages=301435527,335062354
+RESULT part=input index=0 rows=6838328 log=23 setup_ns=537367666 witness_ns=92143916 reduction_ns=23022997833 opening_ns=22793628291 verify_ns=16466833 witness_bytes=295848 wiring_bytes=296936 copy_bytes=355272 calldata=273 frame_bytes=97 claims=3 execution=16013 old_model_gas=31680 peak_rss=4404887552
+RESULT part=input index=1 rows=6838328 log=23 setup_ns=0 witness_ns=1072766791 reduction_ns=47334065291 opening_ns=18061229708 verify_ns=17120292 witness_bytes=296232 wiring_bytes=296904 copy_bytes=355560 calldata=273 frame_bytes=97 claims=3 execution=16013 old_model_gas=31680 peak_rss=5378277376
+RESULT part=balance index=0 rows=690571 log=20 setup_ns=599346792 witness_ns=12189459 reduction_ns=5921470542 opening_ns=843745959 verify_ns=10132542 witness_bytes=251736 wiring_bytes=250776 copy_bytes=306552 calldata=273 frame_bytes=97 claims=3 execution=15252 old_model_gas=31680 peak_rss=5378277376
+END case=two_mmr seed=1 swap_pages=303160856,337110482
