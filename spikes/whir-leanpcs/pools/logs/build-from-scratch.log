@@ -1,0 +1,208 @@
+# LEANPCS_SOURCE=<local mirror of leanEthereum/leanPCS> sh build.sh <empty directory>   (2026-12-14T18:53:56Z)
+Working directory <dir>/pools.439wFwa8/compare-leanpcs.xjfsMSMO
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling typenum v1.20.1
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.9
+   Compiling subtle v2.6.1
+   Compiling const-oid v0.9.6
+   Compiling autocfg v1.5.1
+   Compiling once_cell v1.21.4
+   Compiling zerocopy v0.8.63
+   Compiling getrandom v0.2.17
+   Compiling rand_core v0.6.4
+   Compiling paste v1.0.15
+   Compiling syn v2.0.119
+   Compiling syn v3.0.9
+   Compiling zeroize_derive v1.5.0
+   Compiling zeroize v1.9.1
+   Compiling ff v0.13.1
+   Compiling base16ct v0.2.0
+   Compiling group v0.13.0
+   Compiling num-traits v0.2.19
+   Compiling hybrid-array v0.4.15
+   Compiling cpufeatures v0.2.17
+   Compiling unicode-segmentation v1.13.3
+   Compiling der v0.7.10
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.6
+   Compiling digest v0.10.7
+   Compiling crypto-bigint v0.5.5
+   Compiling hmac v0.12.1
+   Compiling ppv-lite86 v0.2.21
+   Compiling sec1 v0.7.3
+   Compiling elliptic-curve v0.13.8
+   Compiling spki v0.7.3
+   Compiling rfc6979 v0.4.0
+   Compiling signature v2.2.0
+   Compiling sha2 v0.10.9
+   Compiling convert_case v0.10.0
+   Compiling ecdsa v0.16.9
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling alloy-rlp-derive v0.3.17
+   Compiling cpufeatures v0.3.1
+   Compiling winnow v1.0.4
+   Compiling hashbrown v0.17.1
+   Compiling equivalent v1.0.3
+   Compiling unicode-xid v0.2.6
+   Compiling ruint v1.21.1
+   Compiling bytes v1.12.1
+   Compiling indexmap v2.14.2
+   Compiling alloy-rlp v0.3.17
+   Compiling toml_parser v1.1.5+spec-1.1.0
+   Compiling derive_more-impl v2.1.1
+   Compiling digest v0.11.3
+   Compiling keccak v0.2.2
+   Compiling toml_datetime v1.1.2+spec-1.1.0
+   Compiling foldhash v0.2.0
+   Compiling ruint-macro v1.2.1
+   Compiling toml_edit v0.25.17+spec-1.1.0
+   Compiling sha3 v0.11.0
+   Compiling k256 v0.13.4
+   Compiling num-integer v0.1.47
+   Compiling const-hex v1.19.3
+   Compiling itoa v1.0.18
+   Compiling either v1.19.0
+   Compiling rustversion v1.0.23
+   Compiling derive_more v2.1.1
+   Compiling proc-macro-crate v3.5.0
+   Compiling num_enum_derive v0.7.6
+   Compiling alloy-primitives v1.7.3
+   Compiling num-bigint v0.4.8
+   Compiling radium v0.7.0
+   Compiling num_enum v0.7.6
+   Compiling rand_chacha v0.3.1
+   Compiling tap v1.0.1
+   Compiling wyz v0.5.1
+   Compiling rand v0.8.8
+   Compiling enum-ordinalize-derive v4.4.2
+   Compiling thiserror v2.0.21
+   Compiling funty v2.0.0
+   Compiling enum-ordinalize v4.4.2
+   Compiling bitvec v1.1.1
+   Compiling ark-std v0.5.0
+   Compiling thiserror-impl v2.0.21
+   Compiling ark-serialize-derive v0.5.0
+   Compiling ahash v0.8.12
+   Compiling arrayvec v0.7.8
+   Compiling ark-serialize v0.5.0
+   Compiling revm-primitives v20.2.1
+   Compiling revm-bytecode v6.2.2
+   Compiling ark-ff-macros v0.5.0
+   Compiling educe v0.6.0
+   Compiling itertools v0.13.0
+   Compiling ark-ff-asm v0.5.0
+   Compiling allocator-api2 v0.2.21
+   Compiling getrandom v0.3.4
+   Compiling bitflags v2.13.2
+   Compiling hashbrown v0.15.5
+   Compiling revm-state v7.0.5
+   Compiling ark-ff v0.5.0
+   Compiling auto_impl v1.4.0
+   Compiling serde_core v1.0.229
+   Compiling revm-database-interface v7.0.5
+   Compiling rand_core v0.9.5
+   Compiling alloy-eip7702 v0.6.3
+   Compiling alloy-eip2930 v0.2.4
+   Compiling num-rational v0.4.2
+   Compiling num-iter v0.1.46
+   Compiling num-complex v0.4.6
+   Compiling serde v1.0.229
+   Compiling num v0.4.3
+   Compiling revm-context-interface v9.0.0
+   Compiling rand_chacha v0.9.0
+   Compiling primeorder v0.13.6
+   Compiling serde_derive v1.0.229
+   Compiling tracing-core v0.1.36
+   Compiling hex v0.4.3
+   Compiling p256 v0.13.2
+   Compiling aurora-engine-modexp v1.3.0
+   Compiling rand v0.9.5
+   Compiling ripemd v0.1.3
+   Compiling derive-where v1.7.0
+   Compiling tracing-attributes v0.1.31
+   Compiling parallel v0.1.0 (<dir>/pools.439wFwa8/compare-leanpcs.xjfsMSMO/crates/vendor/leanvm-c445e3d5/parallel)
+   Compiling pin-project-lite v0.2.17
+   Compiling arrayref v0.3.9
+   Compiling tracing v0.1.44
+   Compiling revm-context v8.0.4
+   Compiling primitives v0.1.0 (<dir>/pools.439wFwa8/compare-leanpcs.xjfsMSMO/crates/vendor/leanvm-c445e3d5/primitives)
+   Compiling revm-interpreter v24.0.0
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling revm-database v7.0.5
+   Compiling cc v1.10.0
+   Compiling ark-poly v0.5.0
+   Compiling regex-syntax v0.8.11
+   Compiling ark-ec v0.5.0
+   Compiling tikv-jemalloc-sys v0.7.1+5.3.1-0-g81034ce1f1373e37dc865038e1bc8eeecf559ce8
+   Compiling fiat_shamir v0.1.0 (<dir>/pools.439wFwa8/compare-leanpcs.xjfsMSMO/crates/vendor/leanvm-c445e3d5/fiat_shamir)
+   Compiling regex-automata v0.4.18
+   Compiling log v0.4.35
+   Compiling lazy_static v1.5.1
+   Compiling sharded-slab v0.1.7
+   Compiling ark-bn254 v0.5.0
+   Compiling ark-bls12-381 v0.5.0
+   Compiling tracing-log v0.2.0
+   Compiling revm-precompile v25.0.0
+   Compiling matchers v0.2.0
+   Compiling pcs v0.1.0 (<dir>/pools.439wFwa8/compare-leanpcs.xjfsMSMO/crates/vendor/leanvm-c445e3d5/pcs)
+   Compiling revm-handler v8.1.0
+   Compiling revm-inspector v8.1.0
+   Compiling revm v27.1.0
+   Compiling evm_link v0.1.0 (<dir>/pools.439wFwa8/compare-leanpcs.xjfsMSMO/crates/evm_link)
+   Compiling thread_local v1.1.10
+   Compiling verifier v0.1.0 (<dir>/pools.439wFwa8/compare-leanpcs.xjfsMSMO/crates/vendor/leanvm-c445e3d5/verifier)
+   Compiling nu-ansi-term v0.50.3
+   Compiling smallvec v1.16.4
+   Compiling tracing-subscriber v0.3.23
+   Compiling pcs_claim v0.1.0 (<dir>/pools.439wFwa8/compare-leanpcs.xjfsMSMO/crates/pcs_claim)
+   Compiling skew-mmr v0.1.0 (https://github.com/Robert-MacWha/skew-mmr?rev=828dacc363dd1d9126c7b0f0c70217fc7ecaff9a#828dacc3)
+   Compiling ansi_term v0.12.1
+   Compiling quotient v0.1.0 (<dir>/pools.439wFwa8/compare-leanpcs.xjfsMSMO/crates/membership/quotient)
+   Compiling tracing-forest v0.3.1
+   Compiling evm v0.1.0 (<dir>/pools.439wFwa8/compare-leanpcs.xjfsMSMO/crates/membership/evm)
+   Compiling tikv-jemallocator v0.7.0
+   Compiling bench v0.1.0 (<dir>/pools.439wFwa8/compare-leanpcs.xjfsMSMO/crates/vendor/leanvm-c445e3d5/bench)
+    Finished `release` profile [optimized] target(s) in 1m 28s
+   Compiling quotient v0.1.0 (<dir>/pools.439wFwa8/compare-leanpcs.xjfsMSMO/crates/membership/quotient)
+   Compiling evm v0.1.0 (<dir>/pools.439wFwa8/compare-leanpcs.xjfsMSMO/crates/membership/evm)
+    Finished `release` profile [optimized] target(s) in 14.32s
+   Compiling syn v3.0.9
+   Compiling syn v2.0.119
+   Compiling const-oid v0.10.2
+   Compiling evm_link v0.1.0 (<dir>/pools.439wFwa8/compare-leanpcs.xjfsMSMO/crates/evm_link)
+   Compiling digest v0.11.3
+   Compiling sha3 v0.11.0
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling thiserror v2.0.21
+   Compiling tracing-attributes v0.1.31
+   Compiling serde v1.0.229
+   Compiling tracing v0.1.44
+   Compiling primitives v0.1.0 (<dir>/pools.439wFwa8/compare-leanpcs.xjfsMSMO/crates/vendor/leanvm-c445e3d5/primitives)
+   Compiling fiat_shamir v0.1.0 (<dir>/pools.439wFwa8/compare-leanpcs.xjfsMSMO/crates/vendor/leanvm-c445e3d5/fiat_shamir)
+   Compiling tracing-subscriber v0.3.23
+   Compiling pcs v0.1.0 (<dir>/pools.439wFwa8/compare-leanpcs.xjfsMSMO/crates/vendor/leanvm-c445e3d5/pcs)
+   Compiling tracing-forest v0.3.1
+   Compiling pcs_claim v0.1.0 (<dir>/pools.439wFwa8/compare-leanpcs.xjfsMSMO/crates/pcs_claim)
+   Compiling bench v0.1.0 (<dir>/pools.439wFwa8/compare-leanpcs.xjfsMSMO/crates/vendor/leanvm-c445e3d5/bench)
+   Compiling quotient v0.1.0 (<dir>/pools.439wFwa8/compare-leanpcs.xjfsMSMO/crates/membership/quotient)
+    Finished `release` profile [optimized] target(s) in 28.20s
+  Executable unittests src/lib.rs (target/release/deps/quotient-e1c8e648024e5eaf)
+<dir>/pools.439wFwa8/compare-leanpcs.xjfsMSMO
+# build.sh exit status: 0
+# In the checkout: cargo test --release --locked -p quotient --lib pools:: -- --test-threads 2
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 39 filtered out; finished in 3.81s
+# target/release/examples/pool_rows | diff rows.csv -
+identical to rows.csv
+# LEANVM_NUM_THREADS=4 target/release/examples/pool_proofs tornado 2 1; railgun 1 2 2 1; privacy-pools 2 2 1
+RESULT circuit=tornado shape=2 hashes=5 permutations=6 rows=685926 log=20 digest_bytes=192 build_ns=2570209 setup_ns=60446084 witness_ns=5663083 reduction_ns=633008500 opening_ns=404863125 verify_reduction_ns=28625 verify_openings_ns=7241416 witness_bytes=250680 wiring_bytes=250360 copy_bytes=308216 calldata=273 frame_bytes=97 claims=3 execution=15252 draft_model_gas=31680 peak_rss=1870282752
+RESULT circuit=railgun shape=1x2,2 hashes=10 permutations=11 rows=1253459 log=21 digest_bytes=161 build_ns=4250541 setup_ns=113363750 witness_ns=11558000 reduction_ns=1492686500 opening_ns=952122750 verify_reduction_ns=28250 verify_openings_ns=7484208 witness_bytes=261352 wiring_bytes=263272 copy_bytes=319464 calldata=273 frame_bytes=97 claims=3 execution=15493 draft_model_gas=31680 peak_rss=2834268160
+RESULT circuit=privacy-pools shape=2,2 hashes=10 permutations=11 rows=1258373 log=21 digest_bytes=257 build_ns=4448750 setup_ns=114519625 witness_ns=11036958 reduction_ns=1281277916 opening_ns=1086610333 verify_reduction_ns=44166 verify_openings_ns=7856958 witness_bytes=263560 wiring_bytes=262792 copy_bytes=321736 calldata=273 frame_bytes=97 claims=3 execution=15493 draft_model_gas=31680 peak_rss=3439656960
+# done 2026-12-14T18:56:47Z

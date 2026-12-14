@@ -1,0 +1,8 @@
+diff --git a/crates/membership/quotient/src/lib.rs b/crates/membership/quotient/src/lib.rs
+--- a/crates/membership/quotient/src/lib.rs
++++ b/crates/membership/quotient/src/lib.rs
+@@ -17,3 +17,4 @@ pub mod protocol;
+ pub mod statement;
+ pub mod transcript;
+ pub mod tint;
++pub mod pools;

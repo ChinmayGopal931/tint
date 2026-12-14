@@ -1,0 +1,38 @@
+# cargo test --release --locked -p quotient --lib pools:: -- --nocapture --test-threads 2   (2026-12-14T18:42:20Z)
+
+running 26 tests
+test pools::privacy_pools::tests::a_declared_depth_above_the_maximum_is_rejected ... ok
+test pools::privacy_pools::tests::a_wrong_amount_is_rejected ... ok
+test pools::privacy_pools::tests::a_wrong_nullifier_is_rejected ... ok
+Privacy Pools withdrawal, depths 32 and 32: 8152857 rows, 2^23
+test pools::privacy_pools::tests::counts ... ok
+test pools::privacy_pools::tests::a_wrong_merkle_path_is_rejected ... ok
+test pools::privacy_pools::tests::honest_withdrawals_reach_the_contract_statement ... ok
+test pools::privacy_pools::tests::the_unused_hash_changes_nothing_but_the_counts ... ok
+test pools::privacy_pools::tests::the_proof_is_bound_to_the_public_signals ... ok
+test pools::railgun::tests::a_wrong_nullifier_is_rejected ... ok
+test pools::railgun::tests::an_out_of_range_output_is_rejected ... ok
+test pools::railgun::tests::a_wrong_merkle_path_is_rejected ... ok
+RAILGUN 1 x 2, depth 16: 2851447 rows, 2^22
+RAILGUN 2 x 2, depth 16: 5019556 rows, 2^23
+RAILGUN 1 x 3, depth 16: 2966035 rows, 2^22
+RAILGUN 2 x 3, depth 16: 5134144 rows, 2^23
+test pools::railgun::tests::counts ... ok
+test pools::railgun::tests::honest_transfers_reach_the_contract_statement ... ok
+test pools::railgun::tests::the_proof_is_bound_to_the_public_signals ... ok
+test pools::railgun::tests::the_spending_key_is_needed ... ok
+test pools::railgun::tests::an_unbalanced_transfer_is_rejected ... ok
+test pools::tests::integers ... ok
+test pools::railgun::tests::with_tree_gives_every_input_the_same_root ... ok
+test pools::tests::keccak_matches_at_every_length_used ... ok
+test pools::tornado::tests::a_wrong_nullifier_is_rejected ... ok
+Tornado Cash withdrawal, depth 20: 2740446 rows, 2^22
+test pools::tornado::tests::counts ... ok
+test pools::tornado::tests::a_wrong_merkle_path_is_rejected ... ok
+test pools::tornado::tests::honest_withdrawals_reach_the_contract_statement ... ok
+test pools::trees::tests::fixed_tree_paths_reach_its_root ... ok
+test pools::trees::tests::lean_tree_proofs_reach_its_root ... ok
+test pools::tornado::tests::the_proof_is_bound_to_recipient_relayer_fee_and_refund ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 39 filtered out; finished in 3.48s
+

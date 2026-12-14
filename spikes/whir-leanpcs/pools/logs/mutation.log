@@ -1,0 +1,10 @@
+NOTICED: RAILGUN balance check removed. Failing tests: pools::railgun::tests::an_out_of_range_output_is_rejected, pools::railgun::tests::an_unbalanced_transfer_is_rejected
+NOTICED: RAILGUN later inputs need not share the first root. Failing tests: pools::railgun::tests::a_wrong_merkle_path_is_rejected, pools::railgun::tests::an_unbalanced_transfer_is_rejected
+NOTICED: RAILGUN output range widened from 120 to 128 bits. Failing tests: pools::railgun::tests::an_out_of_range_output_is_rejected
+NOTICED: Privacy Pools nullifier inequality removed. Failing tests: pools::privacy_pools::tests::a_wrong_nullifier_is_rejected
+NOTICED: Privacy Pools depth bound removed. Failing tests: pools::privacy_pools::tests::a_declared_depth_above_the_maximum_is_rejected
+NOTICED: Privacy Pools zero sibling no longer skips its level. Failing tests: pools::privacy_pools::tests::a_declared_depth_above_the_maximum_is_rejected, pools::privacy_pools::tests::a_wrong_merkle_path_is_rejected, pools::privacy_pools::tests::a_wrong_nullifier_is_rejected, pools::privacy_pools::tests::honest_withdrawals_reach_the_contract_statement
+NOTICED: Flag byte disconnected from the checks. Failing tests: pools::privacy_pools::tests::a_declared_depth_above_the_maximum_is_rejected, pools::privacy_pools::tests::a_wrong_nullifier_is_rejected, pools::railgun::tests::a_wrong_merkle_path_is_rejected, pools::railgun::tests::an_out_of_range_output_is_rejected, pools::railgun::tests::an_unbalanced_transfer_is_rejected
+NOTICED: Tornado Cash digest no longer covers the recipient. Failing tests: pools::tornado::tests::honest_withdrawals_reach_the_contract_statement
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 39 filtered out; finished in 3.65s
+exit 0

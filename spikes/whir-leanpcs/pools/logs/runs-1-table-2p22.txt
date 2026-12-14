@@ -1,0 +1,37 @@
+HOST page_bytes=16384 threads=4 date=2026-12-14T18:43:04Z
+START case=tornado:20 fixture=1 date=18:43:04 swap_pages=305834263,340046338 free_pages=111401 inactive_pages=164595 swap_used=11913.31M
+RESULT circuit=tornado shape=20 hashes=23 permutations=24 rows=2740446 log=22 digest_bytes=192 build_ns=10573542 setup_ns=232657125 witness_ns=20603292 reduction_ns=5711203083 opening_ns=2957507500 verify_reduction_ns=39500 verify_openings_ns=11932667 witness_bytes=284632 wiring_bytes=284952 copy_bytes=343992 calldata=273 frame_bytes=97 claims=3 execution=15753 draft_model_gas=31680 peak_rss=3261431808
+TIME max_rss=3261431808 peak_footprint=6284219360
+END case=tornado:20 fixture=1 date=18:43:14 swap_pages=305835047,340117166 free_pages=293422 inactive_pages=142522 swap_used=13012.00M
+START case=railgun:1:2:16 fixture=1 date=18:43:29 swap_pages=305845396,340117166 free_pages=82400 inactive_pages=229994 swap_used=12859.69M
+RESULT circuit=railgun shape=1x2,16 hashes=24 permutations=25 rows=2851447 log=22 digest_bytes=161 build_ns=11524709 setup_ns=266723292 witness_ns=21157375 reduction_ns=5129492583 opening_ns=3198787958 verify_reduction_ns=47458 verify_openings_ns=8460167 witness_bytes=284952 wiring_bytes=285304 copy_bytes=343608 calldata=273 frame_bytes=97 claims=3 execution=15753 draft_model_gas=31680 peak_rss=3833872384
+TIME max_rss=3833872384 peak_footprint=6286709728
+END case=railgun:1:2:16 fixture=1 date=18:43:38 swap_pages=305855629,340153070 free_pages=293058 inactive_pages=130805 swap_used=13252.69M
+START case=railgun:1:3:16 fixture=1 date=18:43:53 swap_pages=305865141,340153070 free_pages=94285 inactive_pages=222087 swap_used=13108.69M
+RESULT circuit=railgun shape=1x3,16 hashes=25 permutations=26 rows=2966035 log=22 digest_bytes=193 build_ns=12906333 setup_ns=243222000 witness_ns=26466625 reduction_ns=5298004500 opening_ns=5155913750 verify_reduction_ns=42542 verify_openings_ns=8797375 witness_bytes=285368 wiring_bytes=284376 copy_bytes=343608 calldata=273 frame_bytes=97 claims=3 execution=15753 draft_model_gas=31680 peak_rss=3520069632
+TIME max_rss=3520069632 peak_footprint=6289495032
+END case=railgun:1:3:16 fixture=1 date=18:44:04 swap_pages=305879463,340213102 free_pages=284230 inactive_pages=157086 swap_used=13830.69M
+START case=tornado:20 fixture=2 date=18:44:19 swap_pages=305885909,340213102 free_pages=69573 inactive_pages=213578 swap_used=13702.69M
+RESULT circuit=tornado shape=20 hashes=23 permutations=24 rows=2740446 log=22 digest_bytes=192 build_ns=9605417 setup_ns=233330292 witness_ns=20489583 reduction_ns=4927515834 opening_ns=2647985459 verify_reduction_ns=35417 verify_openings_ns=8274750 witness_bytes=283864 wiring_bytes=283928 copy_bytes=343160 calldata=273 frame_bytes=97 claims=3 execution=15753 draft_model_gas=31680 peak_rss=4248862720
+TIME max_rss=4248862720 peak_footprint=6284202976
+END case=tornado:20 fixture=2 date=18:44:27 swap_pages=305886616,340213102 free_pages=295193 inactive_pages=140949 swap_used=13694.69M
+START case=railgun:1:2:16 fixture=2 date=18:44:42 swap_pages=305906257,340213102 free_pages=131536 inactive_pages=206426 swap_used=13390.62M
+RESULT circuit=railgun shape=1x2,16 hashes=24 permutations=25 rows=2851447 log=22 digest_bytes=161 build_ns=11255917 setup_ns=245394167 witness_ns=20910834 reduction_ns=4415753292 opening_ns=2650387917 verify_reduction_ns=30458 verify_openings_ns=30721458 witness_bytes=284664 wiring_bytes=284536 copy_bytes=344024 calldata=273 frame_bytes=97 claims=3 execution=15753 draft_model_gas=31680 peak_rss=4393107456
+TIME max_rss=4393107456 peak_footprint=6286955512
+END case=railgun:1:2:16 fixture=2 date=18:44:50 swap_pages=305910061,340231266 free_pages=296819 inactive_pages=124202 swap_used=13610.38M
+START case=railgun:1:3:16 fixture=2 date=18:45:05 swap_pages=305915460,340231266 free_pages=143617 inactive_pages=233108 swap_used=13530.38M
+RESULT circuit=railgun shape=1x3,16 hashes=25 permutations=26 rows=2966035 log=22 digest_bytes=193 build_ns=10768500 setup_ns=242549917 witness_ns=21901750 reduction_ns=3656535875 opening_ns=1663182583 verify_reduction_ns=33708 verify_openings_ns=8218000 witness_bytes=284536 wiring_bytes=284984 copy_bytes=342712 calldata=273 frame_bytes=97 claims=3 execution=15753 draft_model_gas=31680 peak_rss=5163679744
+TIME max_rss=5163679744 peak_footprint=6289396704
+END case=railgun:1:3:16 fixture=2 date=18:45:11 swap_pages=305915684,340231266 free_pages=341883 inactive_pages=126438 swap_used=13530.38M
+START case=tornado:20 fixture=3 date=18:45:26 swap_pages=305918270,340231266 free_pages=218127 inactive_pages=193120 swap_used=13490.38M
+RESULT circuit=tornado shape=20 hashes=23 permutations=24 rows=2740446 log=22 digest_bytes=192 build_ns=11627958 setup_ns=273944791 witness_ns=20337208 reduction_ns=3802736416 opening_ns=1813526625 verify_reduction_ns=31041 verify_openings_ns=8216000 witness_bytes=283224 wiring_bytes=284952 copy_bytes=342936 calldata=273 frame_bytes=97 claims=3 execution=15753 draft_model_gas=31680 peak_rss=4477042688
+TIME max_rss=4477435904 peak_footprint=6284104696
+END case=tornado:20 fixture=3 date=18:45:32 swap_pages=305919803,340231266 free_pages=315626 inactive_pages=196140 swap_used=13466.38M
+START case=railgun:1:2:16 fixture=3 date=18:45:47 swap_pages=305922897,340231266 free_pages=259453 inactive_pages=195097 swap_used=13418.38M
+RESULT circuit=railgun shape=1x2,16 hashes=24 permutations=25 rows=2851447 log=22 digest_bytes=161 build_ns=11071584 setup_ns=241111208 witness_ns=20468917 reduction_ns=3686716083 opening_ns=2210318708 verify_reduction_ns=37541 verify_openings_ns=8410375 witness_bytes=285688 wiring_bytes=285304 copy_bytes=342744 calldata=273 frame_bytes=97 claims=3 execution=15753 draft_model_gas=31680 peak_rss=4496343040
+TIME max_rss=4496343040 peak_footprint=6285054968
+END case=railgun:1:2:16 fixture=3 date=18:45:53 swap_pages=305923379,340231266 free_pages=302108 inactive_pages=168099 swap_used=13418.38M
+START case=railgun:1:3:16 fixture=3 date=18:46:09 swap_pages=305924087,340231266 free_pages=228301 inactive_pages=188443 swap_used=13394.38M
+RESULT circuit=railgun shape=1x3,16 hashes=25 permutations=26 rows=2966035 log=22 digest_bytes=193 build_ns=12426084 setup_ns=239892541 witness_ns=20555916 reduction_ns=3422038000 opening_ns=1704265209 verify_reduction_ns=35834 verify_openings_ns=8198584 witness_bytes=286232 wiring_bytes=284312 copy_bytes=344376 calldata=273 frame_bytes=97 claims=3 execution=15753 draft_model_gas=31680 peak_rss=4867145728
+TIME max_rss=4867145728 peak_footprint=6289445880
+END case=railgun:1:3:16 fixture=3 date=18:46:14 swap_pages=305924207,340231266 free_pages=327834 inactive_pages=127370 swap_used=13394.38M
